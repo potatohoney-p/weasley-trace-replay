@@ -149,6 +149,10 @@ class ReplayState:
         self._digest = hashlib.sha256()
         self._count = 0
         self._usage_steps: set[str] = set()
+        # Derived index, not state: running tool calls per step. It is outside
+        # self._state, so snapshots and reports are unchanged, and resume
+        # rebuilds it by replaying the prefix. Updated only after a commit.
+        self._pending: dict[str, int] = {}
 
     def append(self, event: dict) -> None:
         """Validate and append exactly one event without partial mutation."""
@@ -156,7 +160,7 @@ class ReplayState:
             _validate(event, self._count)
             encoded = _canonical(event)
             candidate = _stage(self._state, event)
-            _transition(candidate, event)
+            _transition(candidate, event, self._pending)
             digest = self._digest.copy()
             digest.update(encoded)
             digest.update(b"\n")
@@ -164,8 +168,17 @@ class ReplayState:
             raise TraceError(f"event {self._count}: {exc}") from exc
         self._state, self._digest = candidate, digest
         self._count += 1
-        if event["type"] == "usage":
+        kind = event["type"]
+        if kind == "usage":
             self._usage_steps.add(event["step"])
+        elif kind == "tool_started":
+            self._pending[event["step"]] = self._pending.get(event["step"], 0) + 1
+        elif kind == "tool_finished":
+            remaining = self._pending[event["step"]] - 1
+            if remaining:
+                self._pending[event["step"]] = remaining
+            else:
+                del self._pending[event["step"]]
 
     def extend(self, events: Iterable[dict]) -> None:
         """Append in order; each event, not the whole iterable, is atomic."""
@@ -249,7 +262,12 @@ def _stage(state: dict, event: dict) -> dict:
     return candidate
 
 
-def _transition(state: dict, event: dict) -> None:
+def _transition(state: dict, event: dict, pending: dict[str, int]) -> None:
+    """Apply one lifecycle transition to a staged state.
+
+    ``pending`` maps a step to its number of running tool calls in the
+    committed state. It is read here and never mutated.
+    """
     kind = event["type"]
     steps, calls, active = state["steps"], state["tools"], state["active"]
     _require(state["status"] == "running", "events after terminal run")
@@ -285,8 +303,8 @@ def _transition(state: dict, event: dict) -> None:
                 state["usage"][key] += event[key]
                 _require(state["usage"][key] <= 2**53 - 1, "aggregate usage exceeds exact integer range")
         elif kind == "step_finished":
-            _require(not any(c["step"] == step and c["status"] == "running" for c in calls.values()),
-                     "step has unfinished tools")
+            # O(1): a scan of every recorded call here made replay quadratic.
+            _require(not pending.get(step), "step has unfinished tools")
             steps[step]["status"] = event["status"]
             del active[actor]
     elif kind == "run_finished":
