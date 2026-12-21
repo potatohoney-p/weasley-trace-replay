@@ -5,6 +5,10 @@ on:
   # Also verify main after each merge, so main has its own check-runs.
   push:
     branches: [main]
+  # Weekly on main too: runner images, Python patch releases and the
+  # setuptools build backend fetched from PyPI change while main does not.
+  schedule:
+    - cron: '23 5 * * 1'
   workflow_dispatch:
 
 permissions:

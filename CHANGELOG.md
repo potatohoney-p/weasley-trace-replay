@@ -20,8 +20,9 @@ Added
 - `snapshot --output PATH` writes the snapshot as UTF-8 to a new file, so the
   resume example works where shell redirection re-encodes output (Windows
   PowerShell 5.1). Trace and snapshot readers accept one leading UTF-8 BOM.
-- CI runs on pushes to `main` and on manual dispatch, measures library
-  coverage, and runs ruff with the pyflakes and pycodestyle error rules.
+- CI runs on pushes to `main`, weekly on `main` and on manual dispatch,
+  measures library coverage, and runs ruff with the pyflakes and pycodestyle
+  error rules.
 - `experiments/perf_compare.py` measures one evaluator across several source
   trees; the scaling and history-storage records were re-measured before and
   after `62b02b2`.
