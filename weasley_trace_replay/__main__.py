@@ -1,6 +1,7 @@
 """Offline replay, comparison, snapshot creation, and verified-prefix resume."""
 
 import argparse
+import contextlib
 import json
 import sys
 import tempfile
@@ -9,6 +10,27 @@ from pathlib import Path
 from .replay import TraceError, compare, read_events, read_snapshot, replay, resume, snapshot
 from .actor_traces import compare_actor_traces
 from .policy import compare_with_policy, read_policy
+
+
+def _write_new_file(path: str, text: str) -> None:
+    """Write UTF-8 bytes to a file that must not exist yet; remove it on failure.
+
+    Writing bytes directly avoids shell redirection re-encoding the output (for
+    example to UTF-16 in Windows PowerShell 5.1). Existing files are never replaced.
+    """
+    data = text.encode("utf-8")
+    try:
+        stream = open(path, "xb")
+    except (ValueError, UnicodeError) as exc:
+        # NUL names and names the filesystem cannot encode fail before I/O.
+        raise TraceError("invalid output path") from exc
+    try:
+        with stream:
+            stream.write(data)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            Path(path).unlink()
+        raise
 
 
 def main(argv=None) -> int:
@@ -29,6 +51,8 @@ def main(argv=None) -> int:
                             help="also require exact recorded actor-local event sequences")
     snapshot_parser = commands.add_parser("snapshot", help="snapshot a valid nonempty prefix to stdout")
     snapshot_parser.add_argument("prefix")
+    snapshot_parser.add_argument("--output", help="write the snapshot as UTF-8 to this new file instead of "
+                                                  "stdout; an existing path is rejected")
     resume_parser = commands.add_parser("resume", help="verify the full prefix, then append a suffix")
     resume_parser.add_argument("snapshot")
     resume_parser.add_argument("prefix")
@@ -66,6 +90,9 @@ def main(argv=None) -> int:
             result = replay(read_events(args.trace), allow_partial=args.allow_partial, report_version=args.report_version)
         elif args.command == "snapshot":
             result = snapshot(read_events(args.prefix))
+            if args.output is not None:
+                _write_new_file(args.output, json.dumps(result, sort_keys=True, indent=2) + "\n")
+                return 0
         elif args.command == "resume":
             result = resume(read_snapshot(args.snapshot), read_events(args.prefix),
                             read_events(args.suffix), allow_partial=args.allow_partial, report_version=args.report_version)

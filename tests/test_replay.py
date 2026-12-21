@@ -243,6 +243,40 @@ class FileAndCliTests(unittest.TestCase):
             list(read_events(self.path, max_line_bytes=limit))
         self.assertEqual(list(read_events(self.path, max_line_bytes=limit + 1)), data[:2])
 
+    def test_leading_utf8_bom_is_ignored_and_not_counted(self):
+        data = sample()
+        bom = b"\xef\xbb\xbf"
+        body = b"\r\n".join(json.dumps(e).encode("utf-8") for e in data) + b"\r\n"
+        self.path.write_bytes(bom + body)
+        self.assertEqual(list(read_events(self.path)), data)
+        self.assertEqual(replay(read_events(self.path)), replay(data))
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            self.assertEqual(main(["replay", str(self.path)]), 0)
+            self.assertEqual(main(["snapshot", str(self.path)]), 0)
+        # The BOM is outside the first line's byte limit.
+        self.path.write_bytes(bom + self.padded(data[0], 65536) + b"\n")
+        self.assertEqual(list(read_events(self.path)), data[:1])
+
+    def test_misplaced_repeated_or_non_utf8_byte_order_marks_fail_closed(self):
+        data = sample()
+        bom = b"\xef\xbb\xbf"
+        lines = [json.dumps(e).encode("utf-8") for e in data]
+        text = "\n".join(json.dumps(e) for e in data)
+        for raw in (bom + bom + b"\n".join(lines),                    # only one BOM is ignored
+                    lines[0] + b"\n" + bom + b"\n".join(lines[1:]),  # BOM on a later line
+                    bom, bom + b"\n" + b"\n".join(lines),            # blank first line
+                    b"\xff\xfe" + text.encode("utf-16-le"),
+                    b"\xfe\xff" + text.encode("utf-16-be")):
+            self.path.write_bytes(raw)
+            with self.subTest(raw=raw[:8]):
+                with self.assertRaises(TraceError):
+                    list(read_events(self.path))
+                stderr = io.StringIO()
+                with redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+                    self.assertEqual(main(["replay", str(self.path)]), 2)
+                self.assertEqual(json.loads(stderr.getvalue()), {"error": "invalid_or_unreadable_trace"})
+
     def test_cli_difference_and_invalid_input_have_distinct_exit_codes(self):
         self.write(sample())
         second = Path(self.temp.name) / "candidate.jsonl"

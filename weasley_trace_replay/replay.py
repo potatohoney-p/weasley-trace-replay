@@ -63,6 +63,11 @@ def _open_input(path: str | Path):
         raise TraceError("invalid input path") from exc
 
 
+# Some Windows tools (PowerShell 5.1 redirection with a UTF-8 profile, Notepad)
+# prefix UTF-8 files with a byte-order mark. One BOM at offset 0 is not content.
+_UTF8_BOM = b"\xef\xbb\xbf"
+
+
 def _line_content_length(raw: bytes) -> int:
     """Length of one physical line without its "\\n" or "\\r\\n" terminator."""
     if raw.endswith(b"\r\n"):
@@ -77,16 +82,20 @@ def read_events(path: str | Path, *, max_line_bytes: int = 65536) -> Iterator[di
 
     ``max_line_bytes`` bounds each line's bytes excluding its "\\n" or "\\r\\n"
     terminator, so a line of exactly that many bytes is accepted whether or not
-    it is the final line.
+    it is the final line. One UTF-8 byte-order mark at the start of the file is
+    ignored and not counted; any other BOM or encoding fails closed.
     """
     _require(type(max_line_bytes) is int and max_line_bytes > 0, "invalid line limit")
+    # Room for the limit plus a CRLF terminator. A longer line yields a chunk
+    # whose content exceeds the limit; it is rejected before reading the rest.
+    chunk = max_line_bytes + 2
     with _open_input(path) as stream:
         number = 0
-        # Room for the limit plus a CRLF terminator. A longer line yields a chunk
-        # whose content exceeds the limit; it is rejected before reading the rest.
-        while raw := stream.readline(max_line_bytes + 2):
+        while raw := stream.readline(chunk + (len(_UTF8_BOM) if number == 0 else 0)):
             number += 1
             try:
+                if number == 1 and raw.startswith(_UTF8_BOM):
+                    raw = raw[len(_UTF8_BOM):]
                 _require(_line_content_length(raw) <= max_line_bytes, "line exceeds size limit")
                 event = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,
                                    parse_constant=_constant, parse_float=_float)
@@ -396,10 +405,13 @@ def read_snapshot(path: str | Path, *, max_bytes: int = 16 * 1024 * 1024) -> dic
 
     Reading is NOT verification. Use from_snapshot() or resume() with the prefix.
     Increase max_bytes explicitly for larger histories; state is not compacted.
+    One leading UTF-8 byte-order mark is ignored and not counted toward max_bytes.
     """
     _require(type(max_bytes) is int and max_bytes > 0, "invalid snapshot size limit")
     with _open_input(path) as stream:
-        raw = stream.read(max_bytes + 1)
+        raw = stream.read(len(_UTF8_BOM) + max_bytes + 1)
+    if raw.startswith(_UTF8_BOM):
+        raw = raw[len(_UTF8_BOM):]
     try:
         _require(len(raw) <= max_bytes, "snapshot exceeds size limit")
         saved = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,

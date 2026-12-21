@@ -8,6 +8,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
+from unittest.mock import patch
 
 from demos.causal_campaign import SEEDS, _number, graph, oracle, records, schedule
 from weasley_trace_replay import (
@@ -306,6 +307,114 @@ class SnapshotFileAndCliTests(unittest.TestCase):
             target.write_bytes(original)
         with redirect_stderr(io.StringIO()):
             self.assertEqual(main(["snapshot", str(self.directory / "PRIVATE_DO_NOT_ECHO")]), 2)
+
+    def test_bom_prefixed_crlf_snapshot_resumes_like_powershell_output(self):
+        # Windows PowerShell redirection with a UTF-8 profile writes a BOM and CRLF.
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            self.assertEqual(main(["snapshot", str(self.prefix)]), 0)
+        text = stdout.getvalue().replace("\n", "\r\n")
+        self.saved.write_bytes(b"\xef\xbb\xbf" + text.encode("utf-8"))
+        self.assertEqual(read_snapshot(self.saved), snapshot(sample()[:3]))
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            self.assertEqual(main(["resume", str(self.saved), str(self.prefix), str(self.suffix)]), 0)
+        self.assertEqual(stderr.getvalue(), "")
+        self.assertEqual(json.loads(stdout.getvalue()), replay(sample()))
+
+    def test_snapshot_bom_is_not_counted_and_other_encodings_fail_closed(self):
+        original = self.saved.read_bytes()
+        self.saved.write_bytes(b"\xef\xbb\xbf" + original)
+        self.assertEqual(read_snapshot(self.saved, max_bytes=len(original)), snapshot(sample()[:3]))
+        with self.assertRaises(TraceError):
+            read_snapshot(self.saved, max_bytes=len(original) - 1)
+        text = original.decode("ascii")
+        for raw in (b"\xef\xbb\xbf\xef\xbb\xbf" + original,     # only one BOM is ignored
+                    original[:1] + b"\xef\xbb\xbf" + original[1:],  # never inside the document
+                    b"\xef\xbb\xbf",
+                    b"\xff\xfe" + text.encode("utf-16-le"),       # PowerShell 5.1 default `>`
+                    b"\xfe\xff" + text.encode("utf-16-be")):
+            self.saved.write_bytes(raw)
+            with self.subTest(raw=raw[:8]), self.assertRaises(TraceError):
+                read_snapshot(self.saved)
+        args = ["resume", str(self.saved), str(self.prefix), str(self.suffix)]
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with redirect_stdout(stdout), redirect_stderr(stderr):
+            self.assertEqual(main(args), 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertEqual(json.loads(stderr.getvalue()), {"error": "invalid_or_unreadable_trace"})
+
+    def test_snapshot_output_option_writes_stdout_json_to_a_new_file(self):
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            self.assertEqual(main(["snapshot", str(self.prefix)]), 0)
+        target = self.directory / "written.json"
+        stdout_after = io.StringIO()
+        with redirect_stdout(stdout_after):
+            self.assertEqual(main(["snapshot", str(self.prefix), "--output", str(target)]), 0)
+        self.assertEqual(stdout_after.getvalue(), "")
+        self.assertEqual(target.read_bytes(), stdout.getvalue().encode("utf-8"))
+        self.assertEqual(read_snapshot(target), snapshot(sample()[:3]))
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            self.assertEqual(main(["resume", str(target), str(self.prefix), str(self.suffix)]), 0)
+        self.assertEqual(json.loads(stdout.getvalue()), replay(sample()))
+
+    def test_snapshot_output_never_replaces_files_and_errors_stay_content_free(self):
+        existing = self.directory / "PRIVATE_DO_NOT_ECHO.json"
+        existing.write_bytes(b"existing evidence\n")
+        missing_parent = self.directory / "PRIVATE_DO_NOT_ECHO" / "snapshot.json"
+        invalid_prefix = self.directory / "invalid.jsonl"
+        invalid_prefix.write_text("PRIVATE_DO_NOT_ECHO", encoding="utf-8")
+        not_created = self.directory / "not-created.json"
+        cases = [
+            (self.prefix, existing), (self.prefix, missing_parent),
+            (self.prefix, self.directory), (self.prefix, "PRIVATE_DO_NOT_ECHO\x00.json"),
+            (invalid_prefix, not_created),
+        ]
+        for prefix, target in cases:
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with self.subTest(target=str(target)), redirect_stdout(stdout), redirect_stderr(stderr):
+                self.assertEqual(main(["snapshot", str(prefix), "--output", str(target)]), 2)
+            self.assertEqual(stdout.getvalue(), "")
+            self.assertEqual(json.loads(stderr.getvalue()), {"error": "invalid_or_unreadable_trace"})
+        self.assertEqual(existing.read_bytes(), b"existing evidence\n")
+        self.assertFalse(missing_parent.parent.exists())
+        self.assertFalse(not_created.exists())
+
+    def test_failed_output_write_removes_the_new_file(self):
+        target = self.directory / "partial.json"
+
+        class FailingWrite(io.BytesIO):
+            def write(self, data):
+                raise OSError("disk full PRIVATE_DO_NOT_ECHO")
+
+        real_open = open
+
+        def fake_open(path, mode="r", *args, **kwargs):
+            if mode == "xb":
+                real_open(path, mode).close()  # create the file, then fail the write
+                return FailingWrite()
+            return real_open(path, mode, *args, **kwargs)
+
+        stderr = io.StringIO()
+        with patch("weasley_trace_replay.__main__.open", fake_open, create=True), \
+                redirect_stdout(io.StringIO()), redirect_stderr(stderr):
+            self.assertEqual(main(["snapshot", str(self.prefix), "--output", str(target)]), 2)
+        self.assertEqual(json.loads(stderr.getvalue()), {"error": "invalid_or_unreadable_trace"})
+        self.assertFalse(target.exists())
+
+    def test_readme_snapshot_resume_example_files_compose_the_completed_trace(self):
+        root = Path(__file__).resolve().parents[1] / "examples"
+        prefix, suffix = root / "interrupted.jsonl", root / "completed-suffix.jsonl"
+        completed = list(read_events(root / "completed.jsonl"))
+        self.assertEqual(list(read_events(prefix)) + list(read_events(suffix)), completed)
+        target = self.directory / "readme-snapshot.json"
+        stdout = io.StringIO()
+        with redirect_stdout(stdout):
+            self.assertEqual(main(["snapshot", str(prefix), "--output", str(target)]), 0)
+            self.assertEqual(main(["resume", str(target), str(prefix), str(suffix)]), 0)
+        self.assertEqual(json.loads(stdout.getvalue()), replay(completed))
 
     def test_snapshot_reader_rejects_torn_nonfinite_duplicate_and_oversized_json(self):
         original = self.saved.read_bytes()

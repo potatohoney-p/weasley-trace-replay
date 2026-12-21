@@ -149,15 +149,24 @@ to Sierra Research under the [upstream MIT license](examples/tau2/LICENSE).
 ## Verified snapshots and incremental replay
 
 ```sh
-python -m weasley_trace_replay snapshot examples/interrupted.jsonl > snapshot.json
-# suffix.jsonl must contain only the remaining events, with their original seq.
-python -m weasley_trace_replay resume snapshot.json examples/interrupted.jsonl suffix.jsonl
+python -m weasley_trace_replay snapshot examples/interrupted.jsonl --output snapshot.json
+# The suffix holds only the remaining events, with their original seq (3-11).
+python -m weasley_trace_replay resume snapshot.json examples/interrupted.jsonl examples/completed-suffix.jsonl
 ```
 
+The resume command prints the same report as `replay examples/completed.jsonl`
+(checked in `tests/test_snapshots.py`).
 `snapshot` accepts any nonempty valid prefix, including completed/failed/cancelled
 runs. `resume` requires a terminal result unless `--allow-partial` is supplied.
 Both print JSON to stdout; malformed snapshots and traces use the same content-free
 error and exit 2 as replay. A terminal snapshot accepts an empty suffix only.
+
+`snapshot --output PATH` writes the same JSON as UTF-8 to a new file instead of
+stdout. An existing PATH is never replaced (exit 2). Prefer it to shell
+redirection on Windows: in Windows PowerShell 5.1, `>` re-encodes output as
+UTF-16LE, which the readers reject. Trace and snapshot readers accept UTF-8 with
+or without one leading byte-order mark (for example from
+`Out-File -Encoding utf8`); a BOM anywhere else, or another encoding, exits 2.
 
 ```python
 from weasley_trace_replay import ReplayState, read_snapshot, serialize_snapshot, snapshot
