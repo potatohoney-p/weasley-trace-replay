@@ -67,6 +67,15 @@ files, tests, examples and commits are not extra capability or repository units.
 
    The historical tau2 adapter is a separate first compatibility slice; it does
    not provide live runtime integration or general tau2 coverage.
+3. **Remove the step-finish scan.** `step_finished` checks for pending calls by
+   scanning every recorded call, which made replay superlinear in
+   [bench/RESULTS.md](bench/RESULTS.md) (62.5% of profiled replay time at 32,770
+   events). Track pending calls per step instead, keep atomic rejection, and
+   re-run `python -m bench` plus the before/after protocol in
+   `experiments/perf_compare.py`.
+4. **One real, sanitized runtime trace.** Capture a reviewed trace from a live
+   runtime through an adapter, replay and diff it, and record what the contract
+   loses. All current evidence is synthetic or one historical simulated episode.
 
 Snapshots are not constant-time restarts, authenticity/attestation, agent process
 recovery, or opaque checkpoint restoration. Prefix replay and growing history

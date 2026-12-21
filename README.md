@@ -2,325 +2,292 @@
 
 [![Offline replay checks](https://github.com/potatohoney-p/weasley-trace-replay/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/potatohoney-p/weasley-trace-replay/actions/workflows/test.yml?query=branch%3Amain)
 
-Offline lifecycle replay and differential testing for multi-agent traces.
-Reconstruct what completed, failed, or remained unfinished; compare two runs
-without executing a model or repeating a tool side effect.
+Weasley Trace Replay validates recorded multi-agent run traces offline, rebuilds
+what completed, failed or was left unfinished, and reports exactly which
+recorded outcomes differ between two runs, without executing a model, tool or
+side effect.
 
-This is an offline research toolkit. It is not a runtime, benchmark runner,
-or claim about any model's quality. Lifecycle demos are synthetic; one reviewed
-historical tau2 benchmark episode supplies an external compatibility fixture.
+It is a research toolkit in pure Python (3.11+, standard library only). It is
+not an agent runtime and makes no claim about any model's quality. The
+evaluation data is synthetic, plus one attributed historical tau2-bench episode.
 
-## Run the working demo
+## 30-second demo
 
-Python 3.11+; no runtime dependencies or API keys.
+From a checkout (no install, no API keys, no network):
 
 ```sh
-python -m unittest discover -s tests -v
-python -m demos.experiment
-python -m demos.causal_campaign
-python -m weasley_trace_replay replay examples/completed.jsonl
 python -m weasley_trace_replay replay examples/interrupted.jsonl --allow-partial
 python -m weasley_trace_replay diff examples/completed.jsonl examples/drift.jsonl
+python -m bench --check
 ```
 
-The last command intentionally exits **1** and identifies a changed tool output
-digest. Exit **0** means valid replay/equivalent comparison; **2** means an invalid
-or unreadable trace. Omit `--allow-partial` to reject traces without a terminal
-run event. Library callers receive detailed positional `TraceError` diagnostics;
-the CLI deliberately emits a content-free error code.
+The first command replays a run that stopped after 3 events and lists the
+work it left unfinished (exit 0):
 
-Optional local installation: `python -m pip install --no-deps .` provides the
-`weasley-trace-replay` command. Installation may fetch the build backend;
-the commands above work directly from the checkout without installation.
-
-## What it demonstrates
-
-- A strict versioned JSONL contract, with contiguous sequence numbers and explicit
-  run, actor, step, and call identity. Malformed, mixed, duplicated, or out-of-order
-  events cannot silently turn into successes.
-- Deterministic incremental state reconstruction and versioned snapshots. Resume
-  replays and verifies the supplied prefix, then appends only new suffix events.
-  No invented completion, background work, tool execution, or network request occurs.
-- Differential testing that tolerates independent actor interleavings while
-  locating changes to tool outcomes, checkpoint digests, usage, and terminal state.
-
-For growing histories, the opt-in library backend
-`weasley_trace_replay.sqlite_history.SQLiteReplayState` keeps exact steps, calls
-and checkpoints in a new SQLite file. Appends avoid growing Python history maps;
-full reports and snapshots still materialize the history. See the
-[API, failure contract and resource protocol](experiments/history-storage.md).
-This does not compact history or resume a runtime process.
-
-## Explicit resource comparison policies
-
-Default `compare(left, right)` and `diff` still compare recorded observations
-exactly (apart from run identity/interleaving metadata, as before). Opt into a
-versioned token policy only when your experiment justifies a specific tolerance:
-
-```json
-{"policy_version": 1, "usage_tolerances": {"input_tokens": 8, "output_tokens": 2}}
+```text
+  "status": "running",
+  ...
+  "unfinished_tools": [
+    "researcher-call"
+  ],
 ```
 
-```sh
-python -m weasley_trace_replay diff baseline.jsonl candidate.jsonl --policy policy.json
+The second compares a run with a variant whose search tool returned a
+different result, and exits **1** with the changed observation:
+
+```text
+  "changes": [
+    {
+      "after": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "before": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "/tools/researcher-call/digest"
+    }
+  ],
+  "equivalent": false
 ```
 
-`usage_tolerances` is an explicit allowlist of the two aggregate token fields.
-Each nonnegative integer is an **absolute, symmetric** tolerance: a change is
-accepted iff `abs(candidate - baseline) <= tolerance`. Unlisted fields remain
-exact; zero permits no difference. There are no percentages, automatic estimates,
-or inferred budgets. Missing or malformed **report usage fields** are rejected,
-never treated as zero. Replay has always initialized aggregate usage to zero:
-by default (report v1), a valid trace with no usage events and one with explicit
-0/0 usage compare the same. Opt-in report v2 distinguishes recorded usage-event
-presence as described below, but does not prove measurements are complete or true.
-Only these token fields can be tolerated: actor/step/call identity, outcomes,
-tool result digests, checkpoints and unfinished work retain exact comparison.
+The third recomputes the deterministic benchmark below (612 labelled trace
+pairs, plus determinism checks in fresh processes) and confirms it matches the
+committed results, in a few seconds:
 
-The policy result separates `exact_equivalent` from policy `equivalent`, includes
-all rejected `changes` and all `tolerated_changes` (with delta and configured
-limit), and records `policy_sha256`. Exit 0 means acceptance under that policy,
-not exact equality or semantic equivalence; exit 1 means remaining drift; exit 2
-means invalid/unreadable input. Errors remain content-free. Policies are strict
-JSON with duplicate/unknown fields rejected and a default 64 KiB reader limit.
-
-Library callers use `compare_with_policy(left, right, policy)` on reports returned
-by replay/resume and `read_policy(path)`. The digest hashes ASCII canonical JSON
-(sorted keys, compact separators, escaped non-ASCII, no trailing newline).
-Key order/whitespace do not affect it. An absent allowlist entry and an explicit
-zero entry have distinct policy digests even though both enforce exactness.
-This digest identifies the supplied policy, not its author or appropriateness.
-
-The resource-policy examples are synthetic. A permissive tolerance can accept a large
-usage difference; choosing it is the caller's responsibility. Acceptance does not
-establish task quality, tokenizer correctness, cost, speed, real runtime behavior,
-or authenticity. The API validates policy and usage, not arbitrary hand-made report
-provenance or the entire report schema; use replay-produced reports.
-
-## Recorded usage-event presence (opt-in report v2)
-
-```sh
-python -m weasley_trace_replay replay examples/interrupted.jsonl --allow-partial --report-version 2
-python -m weasley_trace_replay diff examples/completed.jsonl examples/drift.jsonl --report-version 2
+```text
+  "passed": true
 ```
 
-Library callers pass `report_version=2` to `replay`, `resume`, or
-`ReplayState.report`. The v2 report adds `usage_observation` with sorted
-`recorded_steps` and `unrecorded_steps` lists partitioning all started step IDs.
-A step is recorded when at least one valid `usage` event appeared, even if both
-counts were zero. A step without such an event remains unrecorded, including in
-partial, cancelled, or failed traces. No token count is invented or estimated.
+Exit codes: **0** valid replay or equivalent runs, **1** a difference was
+found, **2** invalid or unreadable input (the CLI error never echoes input
+content). Snapshots, verified resume, token tolerance policies and the other
+commands are in the [usage reference](docs/usage.md).
 
-Comparison requires matching report versions. V2 compares this partition exactly;
-resource policies cannot tolerate its changes. A zero-usage event removed from
-one step is therefore visible even when aggregate usage is unchanged. The default
-v1 reports and CLI output are unchanged. Both traces omitting usage still compare
-equal: equivalence is not a requirement that measurements exist. Repeated usage
-events on an already recorded step do not change presence (their tokens still
-sum normally). Neither presence nor an empty unrecorded list proves full billing
-coverage, real provider activity, correct tokenization, or authenticity.
+## Why
 
-Trace events and snapshots remain v1. Presence is not serialized into the v1
-snapshot: verified-prefix resume reconstructs it by replaying the required prefix,
-then updates it from the suffix. Existing snapshots remain usable. This retains
-prefix replay costs and is not constant-time process recovery.
+Agent runs are concurrent and often interrupted, and the usual ways of checking
+whether a change altered a run each fail in a specific way. On the same seeded
+pairs ([bench/RESULTS.md](bench/RESULTS.md)):
 
-## Historical tau2 episode adapter
+- **Diffing raw trace logs** flags benign scheduling as change: a byte diff
+  reported 36 of 48 valid controls (different cross-actor interleavings or a
+  renamed run) as different, and it cannot tell an invalid trace from a real
+  change.
+- **Checking only the final outcome** misses drift that does not flip pass or
+  fail: a final-status comparison caught 72 of 360 injected faults (the failed
+  steps and truncated runs) and none of the changed tool results, checkpoints
+  or token counts.
+- **Comparing events as an unordered set** accepts impossible histories: it
+  called 48 of 156 invalid traces equivalent (results recorded before their
+  call, steps finished while their tools were pending) and missed 36 swapped
+  checkpoints.
 
-```sh
-python -m demos.tau2_compatibility
+Trace Replay validates the lifecycle first, then compares the reconstructed
+state, so scheduling noise, invalid histories and real drift are three
+different answers (exit 0, 2 and 1).
+
+## Results
+
+The benchmark numbers below are from [bench/RESULTS.md](bench/RESULTS.md), generated by
+`python -m bench` at commit
+[`7ee731f`](https://github.com/potatohoney-p/weasley-trace-replay/commit/7ee731f3608103fa64d7dfa397f9e21a7caea76a)
+(clean tree) on macOS 27.2.1, arm64, Apple M6, CPython 3.12.16. The traces are
+synthetic, generated from seed 20261221. No model was run.
+
+**Differential detection** on 612 labelled pairs from 12 seeded base runs
+(2-4 actors, 44-150 events each). Deterministic; CI recomputes it on Ubuntu and
+Windows with Python 3.11 and 3.14 (`python -m bench --check`). k/n with a 95%
+Wilson interval:
+
+| Method | False alarms on 48 valid controls | 360 valid faults detected | 156 invalid traces rejected | Invalid traces called equivalent |
+| --- | --- | --- | --- | --- |
+| `diff` (this project) | 0/48 (0.0-7.4%) | 360/360 (98.9-100%) | 156/156 (97.6-100%) | 0/156 |
+| Byte diff of the files | 36/48 (61.2-85.1%) | 360/360 | 0/156 | 0/156 |
+| Unordered event multiset | 0/48 | 324/360 (86.5-92.7%) | 0/156 | 48/156 (24.1-38.4%) |
+| Final run status only | 0/48 | 72/360 (16.2-24.4%) | 0/156 | 144/156 (87.0-95.5%) |
+
+`diff` also reported each of the 360 faults at its expected report path, for
+example `/tools/<call>/digest`. Full detection is expected by construction,
+because every fault changes a value the replay report records; the benchmark
+shows that nothing is lost, that valid reorderings stay silent, and what simpler
+checks miss. By design, `diff` does not observe 48 other valid changes
+(the order in which one actor receives concurrent results, and tokens moved
+between steps with the same total); `diff --actor-traces` flags all 48. The
+[per-operator table](bench/RESULTS.md#per-operator) lists every fault and
+invalid-trace kind.
+
+**Determinism.** Every input gave one report hash over 5 in-process runs, and
+the CLI gave byte-identical output (after line-ending normalization) in fresh
+processes under `PYTHONHASHSEED` 0, 1, 4242 and `random`, equal to the library
+rendering.
+
+**Replay cost** (machine-specific; median of n = 10 after 2 warmup rounds,
+interquartile range in brackets; the host had a load average of 3.7-6.0 from
+other jobs):
+
+| Events | `replay` (parsed events) | File to report | Events/s, file to report |
+| --- | --- | --- | --- |
+| 130 | 0.480 ms [0.475-0.485] | 0.776 ms [0.770-0.785] | 167,629 |
+| 2,050 | 9.56 ms [9.47-9.59] | 14.12 ms [14.06-14.13] | 145,174 |
+| 32,770 | 772 ms [768-776] | 825 ms [823-829] | 39,711 |
+
+Replay is superlinear in history size: 3.7 µs per event at 130 events, 23.6 µs
+at 32,770 (log-log slope 1.74 between the two largest sizes). A profile at
+32,770 events puts 62.5% of profiled replay time in the step-finish check, which scans
+every recorded tool call. See [Limitations](#limitations).
+
+**Other evidence in this repository**
+
+- Exhaustive check of all 252 order-preserving interleavings of two five-event
+  actors, plus three known mutations: [experiments/README.md](experiments/README.md),
+  output in [experiments/result.json](experiments/result.json).
+- Seeded causal-graph campaign: 1,068 interrupted prefixes across 12 schedules
+  match an independent state oracle; 60 planted invalid traces are rejected and
+  48 observational drifts detected:
+  [experiments/causal-campaign.md](experiments/causal-campaign.md),
+  [experiments/causal-result.json](experiments/causal-result.json).
+- Snapshot and verified resume give the same full report as replay at all
+  1,080 boundaries of those schedules (`tests/test_snapshots.py`).
+- Same-session before/after for the append-staging change `62b02b2`: median
+  replay of a 2,050-event history went from 898 ms to 10.0 ms (n = 10 each,
+  non-overlapping ranges):
+  [experiments/perf-refresh-2026-12/README.md](experiments/perf-refresh-2026-12/README.md).
+- One historical tau2-bench episode converted, replayed, resumed at every prefix
+  and checked for a counterfactual tool-output change:
+  [experiments/tau2-compatibility.md](experiments/tau2-compatibility.md).
+- Unit tests cover 98.12% of library lines and branches (210 tests at
+  `fc42893`): [experiments/coverage.md](experiments/coverage.md).
+
+## Design
+
+```text
+baseline.jsonl, candidate.jsonl
+        |  each file separately, one event at a time
+        v
+read_events      bounded lines, strict JSON (no duplicate keys, NaN or Infinity)
+        |
+        v
+ReplayState      validate the v1 contract
+  .append        -> stage only the containers this event can change
+                 -> apply the lifecycle transition
+                 -> commit state and the running SHA-256
+                 (a rejected event changes nothing)
+        |
+        v
+report           steps, tool calls, checkpoints, usage, unfinished work
+        |
+        v
+compare          default; or with a token policy; or --actor-traces
+        |
+        v
+exit 0: equivalent       exit 1: changes, each with its report path
+(a rejected event or an unreadable file stops the command earlier with exit 2)
+
+snapshot(prefix) -> resume(snapshot, prefix, suffix): replay the whole prefix,
+                    require every saved field to match, then append the suffix
 ```
 
-This offline acceptance command maps one pinned historical June 2025 tau2
-episode, checks a literal independent replay oracle, verifies every nonempty
-prefix resume, and detects a counterfactual tool-output change. Native call
-identity and explicit outcome are preserved; exact UTF-8 output text is hashed.
-No tool or provider is executed. The narrow supported profile rejects missing,
-duplicate, orphan or ambiguous calls and unsupported conversation terminals.
+The trace contract (event types, fields, lifecycle rules) is specified in
+[docs/design.md](docs/design.md). Three decisions shape the tool:
 
-Use `weasley_trace_replay.tau2.adapt_episode(read_episode(path))` to obtain events,
-provenance, a loss ledger and derived-field declarations. This first adapter
-does not support arbitrary tau2 episodes. Completion means a supported recorded
-conversation boundary, not task resolution or a verified human transfer.
-Incomplete usage is omitted: replay v1's zero aggregate means **unreported** here.
-Replay alone cannot detect argument-only or final-assistant-text-only changes.
-See the [protocol, source verification and limitations](experiments/tau2-compatibility.md).
-The [minimized fixture and provenance](examples/tau2/provenance.json) are attributed
-to Sierra Research under the [upstream MIT license](examples/tau2/LICENSE).
+1. **A strict, content-free event contract.** Events carry identifiers,
+   statuses, SHA-256 digests and token counts only. Unknown fields, duplicate
+   JSON keys and non-finite numbers are rejected, and CLI errors never echo
+   input. *Tradeoff:* runtime logs need an adapter that projects them into the
+   contract, and a change that lives only in prompt text or tool arguments is
+   invisible to replay.
+2. **Compare reconstructed observations, not traces.** `diff` compares per-call
+   outcomes and result digests, per-step checkpoint sequences, aggregate usage
+   and unfinished work, and ignores run identity and cross-actor order.
+   *Tradeoff:* benign interleavings compare equal (0/48 false alarms above),
+   but actor-local order and per-step token attribution are not observed; the
+   opt-in `--actor-traces` mode and the exact `trace_sha256` cover those
+   questions.
+3. **Verify snapshots by replaying their prefix; never trust saved state.**
+   Resume replays the entire original prefix and requires the count, digest and
+   every state field to match before appending new events. *Tradeoff:* resume
+   costs a full prefix replay rather than constant time, and snapshots are not
+   authenticated: someone who edits both prefix and snapshot consistently has
+   made a new valid trace.
 
-## Verified snapshots and incremental replay
+Each append is atomic: a rejected event leaves state, count and hash unchanged.
+The price is that state lives in memory and some transitions copy or scan
+history, which the replay cost table above shows.
 
-```sh
-python -m weasley_trace_replay snapshot examples/interrupted.jsonl --output snapshot.json
-# The suffix holds only the remaining events, with their original seq (3-11).
-python -m weasley_trace_replay resume snapshot.json examples/interrupted.jsonl examples/completed-suffix.jsonl
-```
+**Related repositories (same owner).** Trace Replay imports none of them.
 
-The resume command prints the same report as `replay examples/completed.jsonl`
-(checked in `tests/test_snapshots.py`).
-`snapshot` accepts any nonempty valid prefix, including completed/failed/cancelled
-runs. `resume` requires a terminal result unless `--allow-partial` is supplied.
-Both print JSON to stdout; malformed snapshots and traces use the same content-free
-error and exit 2 as replay. A terminal snapshot accepts an empty suffix only.
+- [weasley-agent-bench](https://github.com/potatohoney-p/weasley-agent-bench):
+  offline task contracts and paired result comparison; original work, like this
+  repository.
+- [weasley-subagents](https://github.com/potatohoney-p/weasley-subagents): a
+  modified fork of [pi-subagents](https://github.com/nicobailon/pi-subagents)
+  (Nico Bailon, MIT). The synthetic Subagents adapter here follows its
+  lifecycle semantics, which were written upstream.
+- [weasley-assistant](https://github.com/potatohoney-p/weasley-assistant): a
+  modified fork of [waku-agent](https://github.com/ShenSeanChen/waku-agent)
+  (Sean Chen, MIT). The synthetic Assistant adapter here follows its graph
+  engine's observer protocol, which is waku-agent code.
+- [weasley-deepmind](https://github.com/potatohoney-p/weasley-deepmind) (a
+  memory server; a modified fork of
+  [AnchorMind](https://github.com/JinHo-von-Choi/anchormind) by Jinho Choi,
+  imported while it was Apache-2.0) and
+  [weasley-autoresearch](https://github.com/potatohoney-p/weasley-autoresearch)
+  (an experiment loop; a modified fork of
+  [pi-autoresearch](https://github.com/davebcn87/pi-autoresearch), MIT).
+  Neither is used here, and weasley-deepmind is unrelated to Google DeepMind.
 
-`snapshot --output PATH` writes the same JSON as UTF-8 to a new file instead of
-stdout. An existing PATH is never replaced (exit 2). Prefer it to shell
-redirection on Windows: in Windows PowerShell 5.1, `>` re-encodes output as
-UTF-16LE, which the readers reject. Trace and snapshot readers accept UTF-8 with
-or without one leading byte-order mark (for example from
-`Out-File -Encoding utf8`); a BOM anywhere else, or another encoding, exits 2.
+**Reference documentation**
 
-```python
-from weasley_trace_replay import ReplayState, read_snapshot, serialize_snapshot, snapshot
-
-saved = snapshot(prefix_events)
-serialized = serialize_snapshot(saved)  # canonical strict snapshot JSON
-cursor = ReplayState.from_snapshot(saved, prefix_events)
-cursor.extend(suffix_events)
-report = cursor.report()                # identical to full replay
-```
-
-The convenience `resume(saved, prefix, suffix, allow_partial=False)` returns that
-same report. `read_snapshot(path)` parses and validates shape, but does not verify
-the recorded history. Verification requires the entire original prefix: its
-version, count, canonical event digest, and every saved state field must agree
-with fresh replay. The reconstructed SHA-256 context then hashes the suffix;
-a saved digest is never used as a hash seed.
-
-This is a verified replay boundary, not constant-time restart or an authenticated
-checkpoint. Prefix replay still costs time; each incremental append stages only the containers it may mutate for atomic
-rejection. Usage events do not traverse historical steps or tools. History still
-grows without compaction; changed history maps are shallow-copied and some
-transitions still scan history. This is not constant-time or bounded-state replay. Snapshots do
-not restore a real agent process, replay tools, or recover opaque checkpoint data.
-Anyone who can edit both prefix and snapshot can produce a new consistent pair.
-
-## Design and evidence
-
-The [scaling evaluator](experiments/scaling.md) measures deterministic histories
-of 130, 514, and 2,050 events in fresh worker processes. It records separate timing
-and Python-allocation samples for replay and verified-prefix resume, gated by an
-independent full-report oracle. Run `python -m demos.scaling` for the documented
-baseline protocol. This is measurement groundwork for bounded-state work; replay
-still retains history, and verified resume still replays its prefix. In a
-same-session comparison on one shared macOS arm64 host (CPython 3.12), the
-median replay of the synthetic 2,050-event history took 898 ms with the code
-before commit `62b02b2` (stage only affected containers) and 10.0 ms after it,
-over 10 samples each with non-overlapping ranges
-([before/after record](experiments/perf-refresh-2026-12/README.md)).
-
-[CI](.github/workflows/test.yml) runs the unit tests, the causal campaign, the
-interleaving experiment and an installed-wheel check on pull requests, on every
-push to `main` and on manual dispatch, on Ubuntu and Windows with Python 3.11 and
-3.14. A separate CI job
-measures line and branch coverage of the library; local measurements on Windows
-(205 unit tests) and macOS (210) both found 98.12%
-([coverage record](experiments/coverage.md)). A lint
-job runs ruff with the pyflakes and pycodestyle error rules selected in
-`pyproject.toml`. No type checker is configured yet: mypy with default settings
-does not pass on the library ([static checks](experiments/coverage.md#static-checks)).
-
-See [the contract and design rationale](docs/design.md),
-[the reproducible experiment](experiments/README.md), and [roadmap](ROADMAP.md).
-The synthetic experiment exhaustively enumerates all 252 order-preserving
-interleavings of two five-event actors and checks three known output mutations.
-The seeded [causal campaign](experiments/causal-campaign.md) adds 3–5 actors,
-repeated steps, parallel tools, cross-actor dependencies, independent state
-oracles, every-prefix cancellation, and failure reduction. It checks 1,068
-interrupted prefixes across 12 schedules, rejects 60 planted invalid traces, and
-detects 48 observational drifts. Injected-bug self-tests verify that the harness
-itself detects regressions. Both experiments measure replay invariants, not agent
-accuracy or performance. Snapshot tests additionally cover exact full-report
-parity at all 1,080 boundaries (1,068 interrupted and 12 terminal) of those same
-schedules, cancellation snapshots at every interrupted boundary, hostile inputs,
-historical identity reuse, and atomic rejected appends.
-
-Existing Weasley Assistant tracing records runtime-specific JSONL and displays
-it as a timeline. Subagents owns execution and recovery; DeepMind owns durable
-memory; AutoResearch optimizes measured experiments. This project supplies a
-separate, provider-independent event contract and observational differential
-oracle. It does not import those runtimes or repackage their code.
+- [docs/usage.md](docs/usage.md): every command, snapshots and verified resume,
+  token tolerance policies, report v2, JSONL report output, actor-local
+  comparison, SQLite history, input limits and the installed-wheel check.
+- [docs/adapters.md](docs/adapters.md): the historical tau2 episode adapter and
+  the two synthetic runtime adapters.
+- [docs/design.md](docs/design.md): contract v1, lifecycle rules and the
+  snapshot trust boundary.
+- [experiments/README.md](experiments/README.md): the experiments and
+  measurement records; [ROADMAP.md](ROADMAP.md),
+  [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
 
 ## Limitations
 
-Replay inputs must use this contract. The narrow historical tau2 adapter above
-is the only external conversion; there is no automatic sanitizer or general
-legacy trace importer. Prompt text, tool arguments, raw results, URLs, and free-form
-metadata are forbidden fields, but identifiers and hashes can still disclose
-information. Review any future real trace before sharing it.
+- **No real runtime traces yet.** All evaluation traces are synthetic, apart
+  from one historical, simulated tau2-bench episode. No trace from a live
+  agent runtime, including the related repositories above, has been captured
+  or replayed. There is no general log importer.
+- **Only what the contract records can differ.** Prompt text, tool arguments
+  and raw outputs are not part of a trace, so changes confined to them are not
+  detected (the tau2 adapter documents this for argument-only and
+  final-text-only changes). Digests of low-entropy values can be guessed;
+  content minimization is not anonymization.
+- **Default comparison ignores some valid changes** (actor-local result order,
+  per-step token attribution), as measured above. Use `--actor-traces` when
+  they matter.
+- **Replay keeps the full history in memory and is superlinear.** The
+  step-finish check scans all recorded calls, and staging copies history maps.
+  There is no compaction; the optional SQLite history avoids growing Python maps
+  during append but still materializes full reports and snapshots.
+- **Resume is not constant time** (it replays the prefix) and snapshots are not
+  authenticated.
+- **Timing comes from one shared machine.** The replay cost numbers were measured
+  on one macOS host with other jobs running; CI checks only the deterministic
+  results.
+- **Input bounds:** 64 KiB per trace line and 16 MiB per snapshot by default.
+- **No type checker gate:** mypy with default settings reports errors on the
+  library ([static checks](experiments/coverage.md#static-checks)). The package
+  is at version 0.1.0 with no release or published package.
 
-Observational equivalence requires stable actor/step/call identifiers and compares
-only recorded evidence. It does not prove unrecorded side effects are equivalent,
-validate model reasoning, or replace a real tokenizer. Checkpoints are opaque
-digests; the tool does not restore application state from them. A failed tool can
-be handled inside a successful step; a failed step cannot end a completed run.
+## Credits
 
-EOF without a final newline is accepted if the last JSON object is complete.
-Torn JSON is rejected even in partial mode. Each input line is bounded, by default
-to 65,536 bytes not counting its `\n` or `\r\n` terminator (boundary tests in
-`tests/test_replay.py`), while the reconstructed step/tool maps grow with the
-trace. Snapshot reads are capped at 16 MiB by default, including in the CLI;
-library callers may explicitly increase `read_snapshot(max_bytes=...)`.
-Bounded-state compaction remains future work.
+- The bundled tau2-bench excerpt in [`examples/tau2/`](examples/tau2/) is
+  Copyright (c) 2025 Sierra Research, used under its MIT license; see
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It is test data only and is
+  not in the built wheel.
+- The synthetic Subagents and Assistant adapters document lifecycle semantics
+  written upstream in [pi-subagents](https://github.com/nicobailon/pi-subagents)
+  (Nico Bailon, MIT) and [waku-agent](https://github.com/ShenSeanChen/waku-agent)
+  (Sean Chen, MIT). No code from either project is included.
+- Runtime: the Python standard library only. Build: setuptools. CI only:
+  coverage.py and ruff on GitHub Actions. Rates in the benchmark use the Wilson
+  score interval.
 
 ## License
 
-Licensed under the [MIT License](LICENSE). The tau2-bench excerpt in
-`examples/tau2/` is Copyright (c) 2025 Sierra Research under its own MIT license;
-see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), which also names the
-upstream projects of the sibling repositories referenced by the synthetic adapters.
-
-## Synthetic Subagents adapter
-
-The opt-in `weasley_trace_replay.subagents.adapt_synthetic_subagents` library
-function converts a reviewed synthetic lifecycle/message projection into replay
-events, with explicit losses and derived identities. See the
-[bounded input contract and source pin](docs/subagents-adapter.md). It does not
-accept arbitrary production logs or execute a runtime/provider.
-
-### Synthetic Assistant graph adapter
-
-`weasley_trace_replay.assistant.adapt_synthetic_assistant` converts a reviewed,
-content-minimized graph lifecycle projection into v1 events. It validates node
-visits, concurrent starts, terminal paths and incomplete prefixes without guessing
-tool identities or measurements. See [the source pin, input contract, loss ledger
-and runnable example](docs/assistant-adapter.md). This is not live trace capture.
-
-## Installed distribution validation
-
-CI also builds a wheel and runs `python scripts/check_installed.py dist` on every
-supported OS/Python matrix entry. The checker requires exactly one wheel, creates
-a temporary virtual environment, installs that artifact with `--no-index --no-deps`,
-and runs the installed console entry point outside the checkout with `PYTHONPATH`
-and `PYTHONHOME` removed. An isolated `python -I` import must resolve inside the new
-environment; module and console replay outputs must agree. It covers synthetic
-replay, exact/policy comparison, partial traces, snapshots, verified resume, and
-content-free invalid-input exit codes. This validates distribution wiring, not a
-real runtime, performance result, release publication, or all possible inputs.
-
-To reproduce, build with `python -m pip wheel --no-deps --wheel-dir dist .`, then
-run `python scripts/check_installed.py dist`. Building may fetch the declared
-setuptools build dependency; installation and smoke cases do not fetch packages.
-Use a fresh output directory (or pass one wheel path) rather than selecting an
-arbitrary artifact from a directory containing multiple wheels.
-
-## Incremental report output
-
-`replay --report-format jsonl` validates into temporary disk history and streams
-individual v1 observations without materializing full report maps. Default JSON
-output remains unchanged. Require exit 0 and the terminal completion record;
-partial output is not a report. The library exposes `SQLiteReplayState.iter_report`.
-See [the transport, cleanup and resource contract](docs/incremental-report.md).
-This does not stream snapshots or add real-agent performance evidence. Combining
-`--report-format jsonl` with `--report-version 2` is rejected with exit 2.
-
-## Optional actor-local trace fidelity
-
-`diff --actor-traces` additionally requires exact recorded event sequences per
-actor while ignoring global interleaving and run identity. This can detect local
-call-order changes that intentionally compare equal under the default observation
-oracle. It is stricter even for overlapping calls and usage segmentation, not a
-causal or semantic equivalence claim. It cannot be combined with `--policy`.
-It uses v1 observations; combining it with `--report-version 2` is rejected with
-exit 2 rather than silently discarding the requested version.
-See [the contract and synthetic examples](docs/actor-traces.md).
+[MIT](LICENSE), Copyright (c) 2026 potatohoney-p. Third-party material keeps
+its own license; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

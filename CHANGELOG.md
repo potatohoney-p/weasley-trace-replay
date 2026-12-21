@@ -1,0 +1,79 @@
+# Changelog
+
+No version has been tagged, released or published. `pyproject.toml` has said
+`0.1.0` since the first commit, so everything below is unreleased work toward
+that version. Commit hashes refer to this repository.
+
+## Unreleased (0.1.0)
+
+### 2026-12: evidence, packaging and documentation
+
+Added
+
+- `python -m bench` (also `make bench`): an offline benchmark that scores the
+  default `diff`, `diff --actor-traces` and three baselines (byte diff,
+  unordered events, final status only) on 612 seeded synthetic trace pairs,
+  checks determinism across fresh processes and hash seeds, and times replay
+  from 130 to 32,770 events. Results are in `bench/RESULTS.md` and
+  `bench/results/`; `python -m bench --check` reproduces the deterministic part
+  and runs in CI.
+- `snapshot --output PATH` writes the snapshot as UTF-8 to a new file, so the
+  resume example works where shell redirection re-encodes output (Windows
+  PowerShell 5.1). Trace and snapshot readers accept one leading UTF-8 BOM.
+- CI runs on pushes to `main` and on manual dispatch, measures library
+  coverage, and runs ruff with the pyflakes and pycodestyle error rules.
+- `experiments/perf_compare.py` measures one evaluator across several source
+  trees; the scaling and history-storage records were re-measured before and
+  after `62b02b2`.
+- `THIRD_PARTY_NOTICES.md`, and upstream credit for the projects behind the
+  two synthetic adapters' source pins.
+- `docs/usage.md`, `docs/adapters.md`, `CONTRIBUTING.md`, this changelog, a
+  `Makefile`, and package metadata (readme, authors, URLs, classifiers, SPDX
+  license expression).
+
+Fixed
+
+- The per-line input limit applies to line content, not to the `\n` or `\r\n`
+  terminator, so a line of exactly the limit is accepted everywhere.
+- The incremental-export demo hashes newline-normalized source text, so CRLF
+  checkouts record the same source hashes.
+
+Changed
+
+- The README now leads with a demo, the benchmark results, the design and its
+  limitations; detailed reference sections moved to `docs/usage.md` and
+  `docs/adapters.md`.
+
+### 2026-10-20 to 2026-10-29: initial development
+
+Merged through pull requests #1 (`312ef81`, made public under the MIT License
+on 2026-10-21) and #16 (`86fe8b5`).
+
+Added
+
+- Strict versioned JSONL trace contract, deterministic lifecycle replay,
+  differential comparison, and the exhaustive two-actor interleaving experiment
+  (`42f2aaa`).
+- Seeded causal-graph campaign with independent oracles and failure reduction
+  (`855cebc`).
+- Verified prefix-bound replay snapshots and resume (`88a84cc`).
+- Explicit absolute token tolerance policies (`90b2b9b`).
+- Opt-in report v2 with recorded usage-event presence (`2a2f356`).
+- Replay scaling evaluator (`4a9fe77`).
+- Exact SQLite replay history (`5a03c2c`) and incremental JSONL report output
+  from it (`38c5178`).
+- Adapter for one pinned historical tau2-bench episode (`a784f60`).
+- Synthetic Subagents (`3249671`) and Assistant (`04f199e`) lifecycle adapters.
+- Installed-wheel CLI validation outside the checkout (`ce898d1`).
+- Opt-in actor-local trace comparison, `diff --actor-traces` (`b4ca8e0`).
+
+Fixed
+
+- Malformed input paths raise a content-free trace error (`c81505c`).
+- The campaign keeps its failure evidence when saving artifacts fails
+  (`e87bd49`).
+- Comparison evidence is detached from the compared reports (`37ebd7d`).
+
+Performance
+
+- Appends stage only the containers an event can change (`62b02b2`).

@@ -16,7 +16,11 @@ count, and the scope being timed. Each repetition checks report parity and
 expected usage/counts. Compare the trace digests across implementations too.
 No wall-clock threshold is used in CI.
 
-Observed locally on Python 3.12.14, Linux 6.18.55 x86_64 (glibc 2.41) (three repetitions, median seconds):
+Observed locally on Python 3.12.14, Linux 6.18.55 x86_64 (glibc 2.41) (three repetitions, median seconds).
+The raw output of this run is not in the repository, so treat these numbers
+as a historical observation. Running the script reproduces the digests below;
+for current replay timing with recorded provenance see
+[bench/RESULTS.md](../bench/RESULTS.md):
 
 - 100 historical steps: baseline 0.147293; selective staging 0.001961.
 - 500 historical steps: baseline 0.703612; selective staging 0.001992.
