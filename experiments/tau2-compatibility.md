@@ -167,6 +167,13 @@ Acceptance output includes fixture/source file hashes, source identity, trace an
 report hashes, the output-drift difference, loss ledger and scope limitations.
 The [recorded local validation](tau2-validation.json) contains the base comparison,
 full-suite results, verified source hashes and isolated PR7 compatibility results.
+Its `revalidation` entry records a 2026-12-21 rerun of both acceptance commands
+(with and without `--sqlite`) at commit `fc428936d60314a6f61c2f8027bca35181eb5de4`
+on macOS 27.2.1 (arm64) with CPython 3.12.16: both passed with the same report
+and trace hashes, facts and output drift as the original validation. The
+`validated_sources` now hold that commit's source hashes; the October values,
+which predate later `replay.py` and `sqlite_history.py` changes, are kept in
+`revalidation.previous_validated_sources`.
 Source file hashes use UTF-8 text with newline normalization; the fixture canonical
 hash is portable across checkout line endings. CI validation is tracked on the PR.
 There are no performance numbers or provider-quality scores. This validates one

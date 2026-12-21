@@ -26,7 +26,7 @@
     "validated_sources": {
       "demos/tau2_compatibility.py": "7258d3974bec60e1cc6a2a622024d90a82909d5038096677b5aa13a2f66fd500",
       "examples/tau2/provenance.json": "4a9f12abaf7f61d0ff2b58fba91ee42bb00578231b23efaa7b5117584ab4b749",
-      "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
+      "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
       "weasley_trace_replay/tau2.py": "0c1ac31706b0eb8be8e704133227ea3ff5718de2a154fc560fe64f0a7be27787"
     }
   },
@@ -61,6 +61,39 @@
   },
   "protocol": "tau2-episode-compatibility-v1",
   "recorded_at_kst": "2026-10-23T01:43:02+09:00",
+  "revalidation": {
+    "code_commit": "fc428936d60314a6f61c2f8027bca35181eb5de4",
+    "commands": [
+      "python -m demos.tau2_compatibility",
+      "python -m demos.tau2_compatibility --sqlite"
+    ],
+    "environment": {
+      "cpu": "Apple M6",
+      "machine": "arm64",
+      "os": "macOS 27.2.1",
+      "python": "3.12.16",
+      "sqlite": "3.55.0",
+      "system": "Darwin"
+    },
+    "note": "validated_sources now hold the SHA-256 of each file's newline-normalized UTF-8 text at code_commit, as printed by both commands (equal to the SHA-256 of the git blob contents). The other fields of this record describe the original validation at base_commit and are unchanged.",
+    "previous_validated_sources": {
+      "acceptance": {
+        "demos/tau2_compatibility.py": "7258d3974bec60e1cc6a2a622024d90a82909d5038096677b5aa13a2f66fd500",
+        "examples/tau2/provenance.json": "4a9f12abaf7f61d0ff2b58fba91ee42bb00578231b23efaa7b5117584ab4b749",
+        "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
+        "weasley_trace_replay/tau2.py": "0c1ac31706b0eb8be8e704133227ea3ff5718de2a154fc560fe64f0a7be27787"
+      },
+      "sqlite_acceptance": {
+        "demos/tau2_compatibility.py": "7258d3974bec60e1cc6a2a622024d90a82909d5038096677b5aa13a2f66fd500",
+        "examples/tau2/provenance.json": "4a9f12abaf7f61d0ff2b58fba91ee42bb00578231b23efaa7b5117584ab4b749",
+        "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
+        "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000",
+        "weasley_trace_replay/tau2.py": "0c1ac31706b0eb8be8e704133227ea3ff5718de2a154fc560fe64f0a7be27787"
+      }
+    },
+    "recorded_at_utc": "2026-12-21T11:54:12Z",
+    "result": "both commands exited 0 with passed=true; report_sha256, trace_sha256, facts and the counterfactual output drift equal the values recorded above, and the --sqlite run reported sqlite_parity=passed"
+  },
   "scope": "One historical adapter capability. No provider calls, benchmark rerun, real-human transfer, agent recovery, or performance claim. CI results are recorded separately on the PR.",
   "source_verification": {
     "artifact_bytes": 7599444,
@@ -90,8 +123,8 @@
     "validated_sources": {
       "demos/tau2_compatibility.py": "7258d3974bec60e1cc6a2a622024d90a82909d5038096677b5aa13a2f66fd500",
       "examples/tau2/provenance.json": "4a9f12abaf7f61d0ff2b58fba91ee42bb00578231b23efaa7b5117584ab4b749",
-      "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-      "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000",
+      "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+      "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2",
       "weasley_trace_replay/tau2.py": "0c1ac31706b0eb8be8e704133227ea3ff5718de2a154fc560fe64f0a7be27787"
     }
   },
