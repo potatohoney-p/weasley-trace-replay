@@ -1,10 +1,10 @@
 {
   "format": "weasley-trace-replay/tau2-airline-copy",
-  "format_version": 1,
+  "format_version": 2,
   "nature": "Recorded third-party data: trajectories of real models (agent and user simulator) in tau2-bench's simulated airline environment, recorded by Sierra Research in June 2025. The customers, reservations and airline database are simulated by tau2-bench. Nothing was re-run for this repository.",
-  "content": "episodes.jsonl: 100 episodes, trial 0 of each of the 50 airline tasks for two recorded agents, gpt-4.1-2025-04-14 and o4-mini-2025-04-16, with gpt-4.1-2025-04-14 as the user simulator in both. Per episode: simulation id, task id, trial, seed, termination reason, the assistant's tool calls in order (name, arguments, recorded error flag) and the reward fields tau2-bench recorded.",
+  "content": "episodes.jsonl: 100 episodes, trial 0 of each of the 50 airline tasks for two recorded agents, gpt-4.1-2025-04-14 and o4-mini-2025-04-16, with gpt-4.1-2025-04-14 as the user simulator in both. episodes-trials-1-3.jsonl: 300 episodes in the same format, trials 1, 2 and 3 of the same tasks for the same agents. Per episode: simulation id, task id, trial, seed, termination reason, the assistant's tool calls in order (name, arguments, recorded error flag) and the reward fields tau2-bench recorded.",
+  "trials": "Upstream recorded 4 trials per task. Trial t used the same simulation seed for both agents, and each trial used a different seed: 626729, 373753, 361454 and 1567 for trials 0 to 3.",
   "not_included": [
-    "trials 1-3",
     "dialogue text",
     "tool outputs",
     "native tool-call identifiers",
@@ -15,20 +15,33 @@
   ],
   "copied_from": {
     "repository": "https://github.com/potatohoney-p/weasley-agent-bench",
-    "commit": "a64728bb3bcdf79d09af58c999e6de5530d2462a",
     "files": {
-      "episodes.jsonl": "bench/data/tau2-airline/episodes.jsonl",
-      "LICENSE": "bench/data/tau2-airline/LICENSE"
+      "episodes.jsonl": {
+        "commit": "a64728bb3bcdf79d09af58c999e6de5530d2462a",
+        "path": "bench/data/tau2-airline/episodes.jsonl"
+      },
+      "episodes-trials-1-3.jsonl": {
+        "commit": "7830f64c67fc292b66bc981a7ae7f735b7a26b42",
+        "path": "bench/data/tau2-airline/episodes-trials-1-3.jsonl"
+      },
+      "LICENSE": {
+        "commit": "a64728bb3bcdf79d09af58c999e6de5530d2462a",
+        "path": "bench/data/tau2-airline/LICENSE"
+      }
     },
-    "documentation": "bench/data/tau2-airline/README.md and SOURCE.json at that commit describe the extraction; scripts/extract_tau2_airline.py there rebuilds the excerpt from the two upstream result files and verifies their SHA-256 first.",
+    "documentation": "bench/data/tau2-airline/README.md and SOURCE.json at commit 7830f64 describe the extraction; scripts/extract_tau2_airline.py there rebuilds the excerpt from the two upstream result files and verifies their SHA-256 first.",
     "modified": false
   },
   "file_sha256_lf": {
     "episodes.jsonl": "19f04a0d58fc49ccf11641d5df8d58beeb928d9c1cd93cfea426712c70446cd3",
+    "episodes-trials-1-3.jsonl": "99b40ab433a109fb24f0b988eea9eb842ada1218003a4e1e25cdd7ff12482e38",
     "LICENSE": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe"
   },
-  "episodes_canonical_sha256": "72dc4b48fc8fe2a75f85dd5750c513f52cde0ce49c83c2f82e7706708851c7ed",
-  "canonicalization": "SHA-256 of Python json.dumps(list of the 100 parsed episode objects in file order, sort_keys=True, ensure_ascii=True, separators=(',', ':'), allow_nan=False) encoded as UTF-8. It equals canonical_sha256['episodes.jsonl'] in weasley-agent-bench's SOURCE.json and does not depend on checkout line endings.",
+  "canonical_sha256": {
+    "episodes.jsonl": "72dc4b48fc8fe2a75f85dd5750c513f52cde0ce49c83c2f82e7706708851c7ed",
+    "episodes-trials-1-3.jsonl": "cefdb684ec12cedb849b0bb3475982de909c1d789e919a01f6cc150769a41b8e"
+  },
+  "canonicalization": "SHA-256 of Python json.dumps(list of the parsed episode objects of one file in file order, sort_keys=True, ensure_ascii=True, separators=(',', ':'), allow_nan=False) encoded as UTF-8. Each equals canonical_sha256 for that file in weasley-agent-bench's SOURCE.json, and does not depend on checkout line endings.",
   "upstream": {
     "project": "https://github.com/sierra-research/tau2-bench",
     "revision": "05736c27219b769d0be507574dd3135010916644",
@@ -37,16 +50,37 @@
         "agent": "gpt-4.1-2025-04-14",
         "path": "data/tau2/results/final/gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json",
         "bytes": 8790399,
-        "sha256": "31d19e79b8ddc5934a60701f913ff5fefb41dee5e68f7b813c26254ab2e2d5c8"
+        "sha256": "31d19e79b8ddc5934a60701f913ff5fefb41dee5e68f7b813c26254ab2e2d5c8",
+        "recorded_settings": {
+          "agent_llm_args": {
+            "temperature": 0.0
+          },
+          "user_llm": "gpt-4.1-2025-04-14",
+          "user_llm_args": {
+            "temperature": 0.0
+          },
+          "num_trials": 4
+        }
       },
       {
         "agent": "o4-mini-2025-04-16",
         "path": "data/tau2/results/final/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json",
         "bytes": 7599444,
-        "sha256": "6a3a354c9bce42b52905af096e9cea6f555548acbb17b567fd403c356df7b4ec"
+        "sha256": "6a3a354c9bce42b52905af096e9cea6f555548acbb17b567fd403c356df7b4ec",
+        "recorded_settings": {
+          "agent_llm_args": {
+            "reasoning_effort": "high"
+          },
+          "user_llm": "gpt-4.1-2025-04-14",
+          "user_llm_args": {
+            "temperature": 0.0
+          },
+          "num_trials": 4
+        }
       }
     ],
-    "license": "MIT License, Copyright (c) 2025 Sierra Research. LICENSE in this directory is the upstream LICENSE file at that revision, byte for byte; it is also identical to examples/tau2/LICENSE."
+    "license": "MIT License, Copyright (c) 2025 Sierra Research. LICENSE in this directory is the upstream LICENSE file at that revision, byte for byte; it is also identical to examples/tau2/LICENSE.",
+    "settings_source": "the info block of each upstream result file, as recorded in weasley-agent-bench's SOURCE.json"
   },
   "write_tools": {
     "names": [

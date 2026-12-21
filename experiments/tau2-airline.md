@@ -1,4 +1,4 @@
-# 100 recorded tau2-bench airline episodes: replay, resume and two-agent comparison
+# 400 recorded tau2-bench airline episodes: replay, resume and run-to-run comparison
 
 **Evidence label: recorded third-party data.** The episodes are runs of real
 models (agent and user simulator) in tau2-bench's simulated airline
@@ -12,29 +12,32 @@ python -m demos.tau2_airline            # prints the result JSON
 python -m demos.tau2_airline --check    # recomputes it and compares with tau2-airline-result.json
 ```
 
-The run is deterministic, offline and takes under a second. CI runs the
+The run is deterministic and offline and takes a few seconds. CI runs the
 `--check` form on Ubuntu and Windows. Output:
 [`tau2-airline-result.json`](tau2-airline-result.json).
 
 ## Data
 
-[`examples/tau2-airline/episodes.jsonl`](../examples/tau2-airline/episodes.jsonl)
-is copied unmodified from
+[`examples/tau2-airline/`](../examples/tau2-airline/provenance.json) holds two
+files copied unmodified from
 [weasley-agent-bench](https://github.com/potatohoney-p/weasley-agent-bench)
-(commit `a64728b`), which extracted it from two tau2-bench result files at
-upstream commit `05736c2` (MIT, Copyright (c) 2025 Sierra Research). The copy,
-its pinned canonical digest, the upstream file hashes and the write-tool list
-are in [`provenance.json`](../examples/tau2-airline/provenance.json); the loader
-refuses the file if the digest differs.
+(`episodes.jsonl` at commit `a64728b`, `episodes-trials-1-3.jsonl` at
+`7830f64`), which extracted them from two tau2-bench result files at upstream
+commit `05736c2` (MIT, Copyright (c) 2025 Sierra Research). The copies, their
+pinned canonical digests, the upstream file hashes and the write-tool list are
+in [`provenance.json`](../examples/tau2-airline/provenance.json); the loader
+refuses a file whose digest differs.
 
-- 100 episodes: trial 0 of each of the 50 airline tasks, for two recorded
-  agents, gpt-4.1-2025-04-14 (here "baseline") and o4-mini-2025-04-16
+- 400 episodes: all 4 recorded trials of each of the 50 airline tasks, for two
+  recorded agents, gpt-4.1-2025-04-14 (here "baseline") and o4-mini-2025-04-16
   ("candidate"), with gpt-4.1-2025-04-14 as the user simulator in both.
-- Per episode: IDs, seed, termination reason (`user_stop` in all 100), the
+- Trial t used the same simulation seed for both agents; each trial used a
+  different seed (626729, 373753, 361454 and 1567). So two trials of one agent
+  are reruns with a different seed, not identical repeats.
+- Per episode: IDs, seed, termination reason (`user_stop` in all 400), the
   assistant's tool calls in order (name, arguments, recorded error flag) and the
   reward fields tau2-bench recorded.
-- Not in the data: dialogue text, tool outputs, native call IDs, token usage,
-  and trials 1-3.
+- Not in the data: dialogue text, tool outputs, native call IDs and token usage.
 
 The tasks predate later tau2-bench task fixes; upstream keeps these results as a
 historical record. Nothing here measures either model today.
@@ -64,58 +67,75 @@ the source rows and sets them beside the comparison.
 
 ## What is checked
 
-1. **Every episode against a literal oracle.** For each of the 100 episodes,
+1. **Every episode against a literal oracle.** For each of the 400 episodes,
    the oracle in `demos/tau2_airline.py` writes the expected events and the
    expected replay report at every event boundary directly from the source row,
    without calling the adapter or replay. The adapter's events must equal the
    oracle's, and the replay report must equal the oracle's report.
-2. **Replay and verified resume at every boundary.** At each of the 1,776 event
-   boundaries (100 episodes, 688 tool calls), `replay(prefix, allow_partial=True)`
-   must equal the oracle, and a snapshot of the prefix, serialized and parsed
-   again, must resume with the remaining events to exactly the full report.
-3. **Two-agent comparison per task.** For each of the 50 tasks, the two agents'
-   recorded runs are compared with `compare()`, once on the full traces and once
-   on the write calls only. Write calls are the six airline tools that change
-   the database in tau2-bench (`book_reservation`, `cancel_reservation`,
-   `send_certificate`, `update_reservation_baggages`,
-   `update_reservation_flights`, `update_reservation_passengers`). Each change
-   path is classified as a call present in one run only, a different tool at the
-   same position, the same tool with different arguments, or a different error
-   flag; no other path occurred.
+2. **Replay and verified resume at every boundary.** At each of the 6,728 event
+   boundaries (400 episodes, 2,564 tool calls),
+   `replay(prefix, allow_partial=True)` must equal the oracle, and a snapshot of
+   the prefix, serialized and parsed again, must resume with the remaining
+   events to exactly the full report.
+3. **Pairs of recorded runs of the same task**, compared with `compare()`:
+   the two agents in the same trial (200 pairs), and every two trials of one
+   agent (6 per task, 300 pairs per agent). Each pair is compared once on the
+   full traces and once on the write calls only: the six airline tools that
+   change the database in tau2-bench (`book_reservation`,
+   `cancel_reservation`, `send_certificate`, `update_reservation_baggages`,
+   `update_reservation_flights`, `update_reservation_passengers`).
 
 ## Results
 
-All 100 episodes were accepted and replayed to `completed`. At all 1,776
+All 400 episodes were accepted and replayed to `completed`. At all 6,728
 boundaries the partial replay equalled the oracle and the verified resume
 equalled full replay. The single episode used earlier by the
-[one-episode compatibility check](tau2-compatibility.md) (task 46, o4-mini) is
-one of these 100; both adapters give it the same tool and status.
+[one-episode compatibility check](tau2-compatibility.md) (task 46, o4-mini,
+trial 0) is one of these 400; both adapters give it the same tool and status.
 
-**How often do the two recorded runs of a task differ?** (50 task pairs)
+**How often do two recorded runs of the same task differ?**
 
-| Comparison | Equivalent | Different |
-| --- | --- | --- |
-| Final run status only | 50 | 0 |
-| Full traces (`compare`) | 2 | 48 |
-| Write calls only (`compare` on the write-call projection) | 24 | 26 |
+| Pairs of runs of one task | Pairs | Final status differs | Full traces differ | Write calls differ |
+| --- | ---: | ---: | ---: | ---: |
+| The two agents, same trial | 200 | 0 | 190 | 106 |
+| gpt-4.1, two of its trials | 300 | 0 | 241 | 130 |
+| o4-mini, two of its trials | 300 | 0 | 272 | 129 |
 
-On the full traces, 39 of the 50 pairs made a different number of calls. The
-first differing call position had a median of 2 (range 0-24; position 0 in 9
-pairs). Across the 48 differing pairs the changes were: 136 calls present in
-one run only, 102 positions with a different tool, 19 with the same tool and
-different arguments, and 2 with a different error flag.
+Over its 4 trials of a task, gpt-4.1 (temperature 0 for agent and user
+simulator, per the recorded settings in
+[`provenance.json`](../examples/tau2-airline/provenance.json)) produced 4 different full traces in 26 of
+the 50 tasks and the same full trace in all 4 trials in 2; its write calls were
+the same in all 4 trials in 21 tasks. For o4-mini the counts are 35, 1 and 19.
+The trials differ in simulation seed, so this measures rerun-to-rerun variation
+of the recorded setup, not the agent alone.
 
-**Write calls against the outcome tau2-bench recorded.**
+**Write calls against the outcome tau2-bench recorded** (all 800 pairs):
 
-- In all 24 pairs whose write calls were equivalent, the two runs also had the
-  same recorded database match and the same recorded reward (24 of 24).
-- In all 12 pairs whose recorded database match differed, the write calls
-  differed (12 of 12), and in all 12 the first write call already differed
-  (position 0).
-- The recorded reward was equal in 39 pairs. In 37 of them the full traces
-  differed, and in 15 the write calls differed: 12 where neither run was
-  rewarded and 3 where both were. In those 3 the reward hides a behavioural
-  difference that the trace comparison reports:
+- In all 435 pairs with equivalent write calls (170 for gpt-4.1, 171 for
+  o4-mini, 94 across agents), the recorded database match was equal. The
+  recorded reward was equal in 433 of them; in the other 2 (task 11, o4-mini
+  trial 1 against two other runs) the database part of the reward was 1.0 on
+  both sides and the reward differed in tau2-bench's communicate check, which
+  depends on dialogue that the data does not contain.
+- In all 190 pairs whose recorded database match differed (62, 65 and 63), the
+  write calls differed.
+- Equal reward does not mean equal behaviour: the write calls differed in 68 of
+  the 238 gpt-4.1 trial pairs with equal reward, 66 of 236 for o4-mini, and 47
+  of 140 across agents.
+
+**Detail for the two agents in trial 0** (50 pairs; per-task records are in the
+result file):
+
+- Full traces differ in 48 pairs and write calls in 26; 39 pairs made a
+  different number of calls. The first differing call position had a median of
+  2 (range 0-24; position 0 in 9 pairs). Across the 48 differing pairs the
+  changes were: 136 calls present in one run only, 102 positions with a
+  different tool, 19 with the same tool and different arguments, and 2 with a
+  different error flag; no other path occurred.
+- In all 12 pairs whose recorded database match differed, the first write call
+  already differed (position 0).
+- In 3 pairs both runs were rewarded but the write calls differed, so the
+  reward hides a difference that the comparison reports:
   - task 13: gpt-4.1's only write call (`update_reservation_flights`) has the
     error flag set; o4-mini made no write call;
   - task 22: both made the same three write calls in the same order; the
@@ -125,11 +145,13 @@ different arguments, and 2 with a different error flag.
     different arguments, and it then called `book_reservation` again; gpt-4.1
     called it once.
 
-**Reading these numbers.** The first bullet is what one should expect if the
-recorded database outcome depends only on the write calls and their order, so
-it is a consistency check on real recorded data rather than a discovery. The
-useful output is the localisation: which call, at which position, and of which
-kind, made two runs with the same or different reward differ.
+**Reading these numbers.** That equivalent write calls came with equal recorded
+database outcomes in all 435 pairs is what one should expect if the database
+outcome depends only on the write calls and their order, so it is a
+consistency check of the projection on real recorded data rather than a
+discovery. The useful outputs are the rates at which reruns and agents diverge,
+and the localisation: which call, at which position and of which kind made two
+runs with the same or different reward differ.
 
 ## Limits
 
@@ -141,10 +163,10 @@ kind, made two runs with the same or different reward differ.
   position, so change counts overstate how different two runs are; the first
   differing position is the more robust signal. An alignment-based comparison is
   not implemented.
-- **Trial 0 only.** The two runs of a task are two different agents, so this
-  says nothing about how often one agent's repeated runs differ.
 - **No tool outputs.** A changed tool result is invisible here; only names,
   arguments, error flags and order are compared.
+- **Trials differ in seed**, so trial-to-trial variation mixes the agent's own
+  variation with that of the seeded simulation.
 - **Rewards are copied, not recomputed**, and the tasks are the June 2025
   versions.
 - This is recorded third-party benchmark data, not a trace captured from a live

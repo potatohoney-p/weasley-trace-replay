@@ -11,12 +11,13 @@ that version. Commit hashes refer to this repository.
 Added
 
 - `tau2.adapt_call_record` (profile `tau2-recorded-calls-v1`) and
-  `python -m demos.tau2_airline`: 100 recorded tau2-bench airline episodes
-  (recorded third-party data, copied unmodified from weasley-agent-bench, MIT)
-  are checked against a literal oracle, replayed and resumed at all 1,776 event
-  boundaries, and compared per task between the two recorded agents.
-  `--check` compares with `experiments/tau2-airline-result.json` and runs in
-  CI (`7e06dc2`).
+  `python -m demos.tau2_airline`: 400 recorded tau2-bench airline episodes
+  (recorded third-party data, copied unmodified from weasley-agent-bench, MIT;
+  2 agents, 50 tasks, 4 trials) are checked against a literal oracle, replayed
+  and resumed at all 6,728 event boundaries, and compared per task: the two
+  agents in one trial, and two trials of one agent. `--check` compares with
+  `experiments/tau2-airline-result.json` and runs in CI (`7e06dc2` for trial 0,
+  extended to all 4 trials afterwards).
 - `python -m bench` (also `make bench`): an offline benchmark that scores
   `diff` and `diff --actor-traces` (both with `--allow-partial`) and three
   baselines (byte diff, unordered events, final status only) on 612 seeded

@@ -35,8 +35,8 @@ jobs:
         # discarded. No files are written.
         run: python -m bench --check
       - name: Reproduce the recorded tau2-bench airline comparison
-        # 100 recorded third-party episodes: literal oracle, replay and verified
-        # resume at every boundary, and the per-task comparison of two agents.
+        # 400 recorded third-party episodes: literal oracle, replay and verified
+        # resume at every boundary, and per-task comparisons of recorded runs.
         # Compares with experiments/tau2-airline-result.json; writes nothing.
         run: python -m demos.tau2_airline --check
       - run: python -m demos.experiment

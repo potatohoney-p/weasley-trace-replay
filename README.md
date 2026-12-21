@@ -9,7 +9,7 @@ side effect.
 
 It is a research toolkit in pure Python (3.11+, standard library only). It is
 not an agent runtime and makes no claim about any model's quality. The
-benchmark data is synthetic; a second experiment replays and compares 100
+benchmark data is synthetic; a second experiment replays and compares 400
 recorded tau2-bench airline episodes of two real models (recorded third-party
 data, MIT, Sierra Research).
 
@@ -151,31 +151,35 @@ copy-on-write staging (see [Limitations](#limitations)).
 tau2-bench's simulated airline environment, recorded by Sierra Research in June
 2025; from
 [experiments/tau2-airline-result.json](experiments/tau2-airline-result.json),
-recomputed in CI by `python -m demos.tau2_airline --check`). 100 episodes,
-trial 0 of 50 airline tasks for gpt-4.1-2025-04-14 and o4-mini-2025-04-16, each
-reduced to its ordered tool calls (name, arguments, error flag) by the
-[`tau2-recorded-calls-v1` adapter](docs/adapters.md#recorded-tau2-tool-call-adapter-100-airline-episodes).
-All 100 match a literal oracle written from the source rows, and replay and
-verified resume agree with it at all 1,776 event boundaries. Comparing the two
-agents' runs of each task:
+recomputed in CI by `python -m demos.tau2_airline --check`). 400 episodes: 4
+recorded trials of 50 airline tasks for gpt-4.1-2025-04-14 and
+o4-mini-2025-04-16, each reduced to its ordered tool calls (name, arguments,
+error flag) by the
+[`tau2-recorded-calls-v1` adapter](docs/adapters.md#recorded-tau2-tool-call-adapter-400-airline-episodes).
+All 400 match a literal oracle written from the source rows, and replay and
+verified resume agree with it at all 6,728 event boundaries. How often two
+recorded runs of the same task differ:
 
-| 50 task pairs | Equivalent | Different |
-| --- | --- | --- |
-| Final run status only | 50 | 0 |
-| Full traces | 2 | 48 |
-| Write calls only (the 6 tools that change the database) | 24 | 26 |
+| Pairs of runs of one task | Pairs | Final status differs | Full traces differ | Write calls differ |
+| --- | ---: | ---: | ---: | ---: |
+| The two agents, same trial | 200 | 0 | 190 | 106 |
+| gpt-4.1, two of its trials | 300 | 0 | 241 | 130 |
+| o4-mini, two of its trials | 300 | 0 | 272 | 129 |
 
-- All 24 pairs with equivalent write calls had the same recorded database match
-  and reward. All 12 pairs whose recorded database match differed had different
-  write calls, already at the first write.
-- In 3 pairs both runs were rewarded but the write calls differed: a failed
-  write in one run, a failed and retried booking, and a different payment
-  argument. The reward does not show these differences; the comparison names
-  the call, position and kind.
+- In all 435 pairs with equivalent write calls (the 6 tools that change the
+  database), the recorded database match was equal; in all 190 pairs whose
+  recorded database match differed, the write calls differed. This is the
+  expected consistency, now checked on real recorded runs.
+- Equal reward does not mean equal behaviour: write calls differed in 68 of 238
+  gpt-4.1 trial pairs with equal reward (66 of 236 for o4-mini). In trial 0, 3
+  pairs where both agents were rewarded differ by a failed write, a failed and
+  retried booking, and a different payment argument; the comparison names the
+  call, position and kind.
+- gpt-4.1 at temperature 0 produced 4 different full traces over its 4 trials
+  in 26 of 50 tasks (trials differ in simulation seed).
 - Limits: one agent and one step per episode with calls in sequence, so
-  concurrency is not exercised; calls are aligned by position; no tool outputs;
-  trial 0 only, so the two runs are different agents, not repeats. Details in
-  [experiments/tau2-airline.md](experiments/tau2-airline.md).
+  concurrency is not exercised; calls are aligned by position; no tool outputs.
+  Details in [experiments/tau2-airline.md](experiments/tau2-airline.md).
 
 **Other evidence in this repository**
 
@@ -284,7 +288,7 @@ history map before it is applied, which the replay cost table above shows.
   token tolerance policies, report v2, JSONL report output, actor-local
   comparison, SQLite history, input limits and the installed-wheel check.
 - [docs/adapters.md](docs/adapters.md): the two tau2 adapters (one historical
-  episode with its dialogue; 100 recorded airline tool-call sequences) and the
+  episode with its dialogue; 400 recorded airline tool-call sequences) and the
   two synthetic runtime adapters.
 - [docs/design.md](docs/design.md): contract v1, lifecycle rules and the
   snapshot trust boundary.
@@ -295,7 +299,7 @@ history map before it is applied, which the replay cost table above shows.
 ## Limitations
 
 - **No trace captured from a live runtime yet.** The benchmark traces are
-  synthetic. The real-model evidence is recorded third-party data only: the 100
+  synthetic. The real-model evidence is recorded third-party data only: the 400
   tau2-bench airline episodes (single agent, sequential calls, no tool outputs)
   and the one historical episode. No trace from a live agent runtime, including
   the related repositories above, has been captured by this project. There is

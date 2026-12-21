@@ -1,4 +1,4 @@
-"""tau2-recorded-calls-v1 and the 100-episode recorded tau2-bench airline experiment."""
+"""tau2-recorded-calls-v1 and the 400-episode recorded tau2-bench airline experiment."""
 
 import copy
 import json
@@ -14,8 +14,8 @@ from weasley_trace_replay.tau2 import AdapterError, adapt_call_record, arguments
 ROWS = tau2_airline.load()
 
 
-def row_for(task: str, agent: str = tau2_airline.BASELINE) -> dict:
-    (row,) = [row for row in ROWS if row["task_id"] == task and row["agent"] == agent]
+def row_for(task: str, agent: str = tau2_airline.BASELINE, trial: int = 0) -> dict:
+    (row,) = [row for row in ROWS if row["task_id"] == task and row["agent"] == agent and row["trial"] == trial]
     return copy.deepcopy(row)
 
 
@@ -25,7 +25,7 @@ def report(row: dict) -> dict:
 
 class RecordedCallsAdapterTests(unittest.TestCase):
     def test_every_copied_episode_converts_and_replays_completed(self):
-        self.assertEqual(len(ROWS), 100)
+        self.assertEqual(len(ROWS), 400)
         for row in ROWS:
             adapted = adapt_call_record(row)
             self.assertEqual(adapted["adapter"], "tau2-recorded-calls-v1")
@@ -115,19 +115,29 @@ class AirlineExperimentTests(unittest.TestCase):
 
     def test_result_counts_are_consistent(self):
         result = json.loads(tau2_airline.RESULT.read_text(encoding="utf-8"))
-        validation, summary = result["validation"], result["comparison"]
-        self.assertEqual(validation["episodes"], 100)
+        validation, comparison = result["validation"], result["comparison"]
+        self.assertEqual(validation["episodes"], 400)
         self.assertEqual(validation["events"], sum(e["events"] for e in result["episodes"]))
         self.assertEqual(validation["tool_calls"], sum(e["tool_calls"] for e in result["episodes"]))
-        self.assertEqual(summary["task_pairs"], 50)
-        for label in ("full_traces", "write_calls_only"):
-            self.assertEqual(summary[label]["equivalent"] + summary[label]["different"], 50)
-        tasks = result["tasks"]
-        self.assertEqual(summary["full_traces"]["equivalent"], sum(t["full"]["equivalent"] for t in tasks))
-        self.assertEqual(summary["write_calls_only"]["equivalent"], sum(t["writes"]["equivalent"] for t in tasks))
+        trial0 = comparison["two_agents_trial_0"]
+        tasks = result["two_agents_trial_0_tasks"]
+        self.assertEqual(trial0["pairs"], len(tasks))
+        self.assertEqual(trial0["full_traces_equivalent"], sum(t["full"]["equivalent"] for t in tasks))
+        self.assertEqual(trial0["write_calls_equivalent"], sum(t["writes"]["equivalent"] for t in tasks))
         for task in tasks:
             # Equal full traces imply equal write calls.
             self.assertTrue(task["writes"]["equivalent"] or not task["full"]["equivalent"])
+        groups = [comparison["two_agents_same_trial_all_trials"], *comparison["same_agent_two_trials"].values()]
+        self.assertEqual([group["pairs"] for group in groups], [200, 300, 300])
+        for group in groups:
+            self.assertLessEqual(group["full_traces_equivalent"], group["write_calls_equivalent"])
+            self.assertLessEqual(group["write_equivalent_with_equal_recorded_db_match"],
+                                 group["write_calls_equivalent"])
+        for agent, group in comparison["same_agent_two_trials"].items():
+            rows = [row for row in result["same_agent_tasks"] if row["agent"] == agent]
+            self.assertEqual(sum(group["tasks_by_distinct_full_traces"].values()), len(rows))
+            self.assertEqual(group["tasks_by_distinct_full_traces"]["1"],
+                             sum(row["distinct_full_traces"] == 1 for row in rows))
 
     def test_oracle_catches_a_wrong_adapter_digest(self):
         row = row_for("1")
@@ -138,28 +148,40 @@ class AirlineExperimentTests(unittest.TestCase):
             tau2_airline.check_episode(row)
 
     def test_loader_rejects_an_edited_or_ambiguous_file(self):
-        lines = tau2_airline.DATA.read_text(encoding="utf-8").splitlines()
+        digest = tau2_airline.FILES["episodes.jsonl"]
+        lines = (tau2_airline.DATA_DIR / "episodes.jsonl").read_text(encoding="utf-8").splitlines()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "episodes.jsonl"
             path.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
             with self.assertRaises(tau2_airline.AirlineError):
-                tau2_airline.load(path)
+                tau2_airline.load_file(path, digest)
             path.write_text("\n".join(lines[:-1] + ['{"seed": 1, "seed": 2}']) + "\n", encoding="utf-8")
             with self.assertRaises(tau2_airline.AirlineError):
-                tau2_airline.load(path)
+                tau2_airline.load_file(path, digest)
             # A CRLF checkout of the unchanged file loads.
             path.write_bytes(("\r\n".join(lines) + "\r\n").encode("utf-8"))
-            self.assertEqual(len(tau2_airline.load(path)), 100)
+            self.assertEqual(len(tau2_airline.load_file(path, digest)), 100)
 
     def test_check_mode_fails_on_a_changed_result(self):
-        with tempfile.TemporaryDirectory() as directory:
+        fake = {"validation": {"episodes": 400}}
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(tau2_airline, "run", return_value=fake), patch("builtins.print"):
             path = Path(directory) / "result.json"
             path.write_text("{}\n", encoding="utf-8")
-            with patch.object(tau2_airline, "RESULT", path), patch("builtins.print"):
+            with patch.object(tau2_airline, "RESULT", path):
                 self.assertEqual(tau2_airline.main(["--check"]), 1)
-            path.write_text(tau2_airline.render(tau2_airline.run()), encoding="utf-8")
-            with patch.object(tau2_airline, "RESULT", path), patch("builtins.print"):
+            path.write_text(tau2_airline.render(fake), encoding="utf-8")
+            with patch.object(tau2_airline, "RESULT", path):
                 self.assertEqual(tau2_airline.main(["--check"]), 0)
+            path.unlink()
+            with patch.object(tau2_airline, "RESULT", path):
+                self.assertEqual(tau2_airline.main(["--check"]), 1)
+
+    def test_a_failed_check_reports_without_a_traceback(self):
+        with patch.object(tau2_airline, "run", side_effect=tau2_airline.AirlineError("x")), \
+                patch("builtins.print") as printed:
+            self.assertEqual(tau2_airline.main(["--check"]), 1)
+        self.assertIn('"passed": false', printed.call_args[0][0])
 
 
 if __name__ == "__main__":

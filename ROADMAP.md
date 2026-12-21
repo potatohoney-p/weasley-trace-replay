@@ -43,10 +43,10 @@
   `python -m demos.tau2_compatibility` and `tests/test_tau2*.py`. See the
   [compatibility protocol](experiments/tau2-compatibility.md) for provenance,
   omitted observations, incomplete usage and optional SQLite parity.
-- Offline conversion of 100 recorded tau2-bench airline episodes (ordered tool
+- Offline conversion of 400 recorded tau2-bench airline episodes (ordered tool
   calls only, positional call IDs, arguments digests), a literal oracle at every
-  event boundary, verified resume, and a per-task comparison of the two recorded
-  agents. Verify with `python -m demos.tau2_airline --check` and
+  event boundary, verified resume, and per-task comparisons of recorded runs
+  (two agents in one trial; two trials of one agent). Verify with `python -m demos.tau2_airline --check` and
   `tests/test_tau2_airline.py`; see [the experiment](experiments/tau2-airline.md).
 - Step completion checks pending calls with a per-step count instead of a scan
   of every recorded call (`3fc5f52`). Verify with `tests/test_pending_index.py`;
@@ -89,7 +89,7 @@ files, tests, examples and commits are not extra capability or repository units.
 4. **One real, sanitized runtime trace.** Capture a reviewed trace from a live
    runtime through an adapter, replay and diff it, and record what the contract
    loses. Current evidence is synthetic, plus recorded third-party tau2-bench
-   runs (100 airline episodes reduced to tool calls, and one episode with its
+   runs (400 airline episodes reduced to tool calls, and one episode with its
    dialogue).
 5. **Align calls by content, not position.** The recorded tool-call adapter
    numbers calls by position, so one inserted call shifts every later call in a
