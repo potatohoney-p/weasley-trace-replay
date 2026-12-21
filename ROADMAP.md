@@ -76,6 +76,12 @@ files, tests, examples and commits are not extra capability or repository units.
 4. **One real, sanitized runtime trace.** Capture a reviewed trace from a live
    runtime through an adapter, replay and diff it, and record what the contract
    loses. All current evidence is synthetic or one historical simulated episode.
+5. **Static checks as CI gates.** mypy 2.5.0 with default settings reports 48
+   errors in 6 of 9 library files
+   ([static checks](experiments/coverage.md#static-checks)). Fix them, then add
+   a type-check job. Coverage is measured in CI but has no threshold and no
+   badge; a badge needs either a coverage service or a badge file generated in
+   CI, which is a choice still to make.
 
 Snapshots are not constant-time restarts, authenticity/attestation, agent process
 recovery, or opaque checkpoint restoration. Prefix replay and growing history
