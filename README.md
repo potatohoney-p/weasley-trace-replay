@@ -202,6 +202,14 @@ independent full-report oracle. Run `python -m demos.scaling` for the documented
 baseline protocol. This is measurement groundwork for bounded-state work; replay
 still retains history, and verified resume still replays its prefix.
 
+[CI](.github/workflows/test.yml) runs the unit tests, the causal campaign, the
+interleaving experiment and an installed-wheel check on pull requests, on every
+push to `main` and on manual dispatch, on Ubuntu and Windows with Python 3.11 and
+3.14. A separate CI job
+measures line and branch coverage of the library; one local measurement found
+98.12% across 205 unit tests ([coverage record](experiments/coverage.md)). No
+linter or type checker is configured.
+
 See [the contract and design rationale](docs/design.md),
 [the reproducible experiment](experiments/README.md), and [roadmap](ROADMAP.md).
 The synthetic experiment exhaustively enumerates all 252 order-preserving
