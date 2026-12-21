@@ -139,7 +139,9 @@ class TimingProtocolTests(unittest.TestCase):
                 self.assertEqual(len(entry["samples_ns"]), 2)
         labels = [entry["function"] for entry in result["replay_profile"]["functions"]]
         self.assertTrue(labels)
-        self.assertFalse(any(Path(label.split(":")[0]).is_absolute() for label in labels))
+        # Labels are "file:line(function)" or a built-in name; the file part
+        # must never be an absolute path (rsplit keeps a Windows drive colon).
+        self.assertFalse(any(Path(label.rsplit(":", 1)[0]).is_absolute() for label in labels))
 
     def test_wrong_replay_output_stops_timing(self):
         real = timing.replay
