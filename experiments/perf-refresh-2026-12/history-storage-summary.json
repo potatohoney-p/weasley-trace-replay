@@ -1,0 +1,3773 @@
+{
+  "comparison": "history_storage-across-trees",
+  "evaluator": "demos.history_storage",
+  "fingerprints": [
+    {
+      "events": 130,
+      "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
+      "trace_sha256": "bddef12b894f5fda6f324ad1ec60ef5c82504ceea5e497e57e50738c7b3a5901"
+    },
+    {
+      "events": 514,
+      "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
+      "trace_sha256": "493cbafce8b2a60fb9c0d7adf7b4a2fbe793931a52d591e6aafd9b0623eb711d"
+    },
+    {
+      "events": 2050,
+      "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
+      "trace_sha256": "2d70ecf6c7a763c36ad5bd2ebe2f4416ad71338aced8cab624e3c694744b7958"
+    }
+  ],
+  "host": {
+    "cpu_model": "Apple M6",
+    "implementation": "CPython",
+    "logical_cpus": 12,
+    "machine": "arm64",
+    "os_version": "27.2.1",
+    "python": "3.12.16",
+    "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+    "release": "27.2.0",
+    "sqlite": "3.55.0",
+    "system": "Darwin"
+  },
+  "pass_order": "forward tree order on odd passes, reverse on even passes",
+  "passes": 2,
+  "protocol_version": 1,
+  "recorded_at_utc": "2026-12-21T11:52:06.548663+00:00",
+  "repeats_per_pass": 3,
+  "rounds": [
+    4,
+    16,
+    64
+  ],
+  "runs": [
+    {
+      "command": "python -m demos.history_storage --rounds 4 16 64 --repeats 1",
+      "load_average_after": [
+        3.94,
+        5.45,
+        4.6
+      ],
+      "load_average_before": [
+        4.02,
+        5.51,
+        4.61
+      ],
+      "output_sha256": "b82c43189dbf7309d0cd6061056865f04a66366c850c62b29f4d5a6c64b4fb8a",
+      "pass": "warmup",
+      "recorded_at_utc": "2026-12-21T11:50:56.202731+00:00",
+      "sources": {
+        "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
+        "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
+        "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
+      },
+      "tree": "before",
+      "wall_seconds": 7.9
+    },
+    {
+      "command": "python -m demos.history_storage --rounds 4 16 64 --repeats 1",
+      "load_average_after": [
+        4.11,
+        5.45,
+        4.61
+      ],
+      "load_average_before": [
+        3.94,
+        5.45,
+        4.6
+      ],
+      "output_sha256": "f981ee9d1cf1ab78d7caadc74f75f00d2bdc770e5d9537396fae8e523edade40",
+      "pass": "warmup",
+      "recorded_at_utc": "2026-12-21T11:50:59.450181+00:00",
+      "sources": {
+        "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
+        "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+        "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
+      },
+      "tree": "current",
+      "wall_seconds": 3.2
+    },
+    {
+      "command": "python -m demos.history_storage --rounds 4 16 64 --repeats 3",
+      "load_average_after": [
+        3.87,
+        5.29,
+        4.57
+      ],
+      "load_average_before": [
+        4.11,
+        5.45,
+        4.61
+      ],
+      "output_sha256": "33a73209ca3b8a49fff97b13185f68b75a48cd6d6bcb943d5f2d313521e267d0",
+      "pass": "pass1",
+      "recorded_at_utc": "2026-12-21T11:51:24.359996+00:00",
+      "sources": {
+        "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
+        "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
+        "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
+      },
+      "tree": "before",
+      "wall_seconds": 24.9
+    },
+    {
+      "command": "python -m demos.history_storage --rounds 4 16 64 --repeats 3",
+      "load_average_after": [
+        3.8,
+        5.25,
+        4.56
+      ],
+      "load_average_before": [
+        3.87,
+        5.29,
+        4.57
+      ],
+      "output_sha256": "d7f4c3818648e056f2d3592a77eb9f5d7208cd985988226b5578e8e524dd7562",
+      "pass": "pass1",
+      "recorded_at_utc": "2026-12-21T11:51:33.784878+00:00",
+      "sources": {
+        "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
+        "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+        "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
+      },
+      "tree": "current",
+      "wall_seconds": 9.4
+    },
+    {
+      "command": "python -m demos.history_storage --rounds 4 16 64 --repeats 3",
+      "load_average_after": [
+        3.84,
+        5.21,
+        4.55
+      ],
+      "load_average_before": [
+        3.8,
+        5.25,
+        4.56
+      ],
+      "output_sha256": "c67d29557cbbeade7ac64020a594e91fd83db721baeaf2da62c40e8013c203d1",
+      "pass": "pass2",
+      "recorded_at_utc": "2026-12-21T11:51:43.692162+00:00",
+      "sources": {
+        "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
+        "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+        "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
+      },
+      "tree": "current",
+      "wall_seconds": 9.9
+    },
+    {
+      "command": "python -m demos.history_storage --rounds 4 16 64 --repeats 3",
+      "load_average_after": [
+        3.54,
+        5.02,
+        4.5
+      ],
+      "load_average_before": [
+        3.84,
+        5.21,
+        4.55
+      ],
+      "output_sha256": "de90a44fbb9629f96edde2b4af857fb3e0a8ec4ed22b92dc28d4ac8a96d7594e",
+      "pass": "pass2",
+      "recorded_at_utc": "2026-12-21T11:52:06.536173+00:00",
+      "sources": {
+        "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
+        "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
+        "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
+      },
+      "tree": "before",
+      "wall_seconds": 22.8
+    }
+  ],
+  "summary": {
+    "before": [
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 31605,
+        "median": 31605.0,
+        "metric": "peak_traced_bytes",
+        "min": 31605,
+        "n": 6,
+        "pass_medians": [
+          31605,
+          31605
+        ],
+        "q1": 31605.0,
+        "q3": 31605.0,
+        "samples": [
+          [
+            31605,
+            31605,
+            31605
+          ],
+          [
+            31605,
+            31605,
+            31605
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 23680,
+        "median": 23680.0,
+        "metric": "retained_traced_bytes",
+        "min": 23680,
+        "n": 6,
+        "pass_medians": [
+          23680,
+          23680
+        ],
+        "q1": 23680.0,
+        "q3": 23680.0,
+        "samples": [
+          [
+            23680,
+            23680,
+            23680
+          ],
+          [
+            23680,
+            23680,
+            23680
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_time",
+        "max": 5061250,
+        "median": 4671354.0,
+        "metric": "elapsed_ns",
+        "min": 4574667,
+        "n": 6,
+        "pass_medians": [
+          4595625,
+          4673792
+        ],
+        "q1": 4614020.75,
+        "q3": 4673719.0,
+        "samples": [
+          [
+            4574667,
+            4673500,
+            4595625
+          ],
+          [
+            4673792,
+            4669208,
+            5061250
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 22585,
+        "median": 22585.0,
+        "metric": "peak_traced_bytes",
+        "min": 22585,
+        "n": 6,
+        "pass_medians": [
+          22585,
+          22585
+        ],
+        "q1": 22585.0,
+        "q3": 22585.0,
+        "samples": [
+          [
+            22585,
+            22585,
+            22585
+          ],
+          [
+            22585,
+            22585,
+            22585
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 15193,
+        "median": 15193.0,
+        "metric": "retained_traced_bytes",
+        "min": 15193,
+        "n": 6,
+        "pass_medians": [
+          15193,
+          15193
+        ],
+        "q1": 15193.0,
+        "q3": 15193.0,
+        "samples": [
+          [
+            15193,
+            15193,
+            15193
+          ],
+          [
+            15193,
+            15193,
+            15193
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 45056,
+        "median": 45056.0,
+        "metric": "database_bytes",
+        "min": 45056,
+        "n": 6,
+        "pass_medians": [
+          45056,
+          45056
+        ],
+        "q1": 45056.0,
+        "q3": 45056.0,
+        "samples": [
+          [
+            45056,
+            45056,
+            45056
+          ],
+          [
+            45056,
+            45056,
+            45056
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 23248,
+        "median": 23248.0,
+        "metric": "peak_traced_bytes",
+        "min": 23248,
+        "n": 6,
+        "pass_medians": [
+          23248,
+          23248
+        ],
+        "q1": 23248.0,
+        "q3": 23248.0,
+        "samples": [
+          [
+            23248,
+            23248,
+            23248
+          ],
+          [
+            23248,
+            23248,
+            23248
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 18072,
+        "median": 18072.0,
+        "metric": "retained_traced_bytes",
+        "min": 18072,
+        "n": 6,
+        "pass_medians": [
+          18072,
+          18072
+        ],
+        "q1": 18072.0,
+        "q3": 18072.0,
+        "samples": [
+          [
+            18072,
+            18072,
+            18072
+          ],
+          [
+            18072,
+            18072,
+            18072
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_time",
+        "max": 45056,
+        "median": 45056.0,
+        "metric": "database_bytes",
+        "min": 45056,
+        "n": 6,
+        "pass_medians": [
+          45056,
+          45056
+        ],
+        "q1": 45056.0,
+        "q3": 45056.0,
+        "samples": [
+          [
+            45056,
+            45056,
+            45056
+          ],
+          [
+            45056,
+            45056,
+            45056
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_time",
+        "max": 23259500,
+        "median": 22133291.5,
+        "metric": "elapsed_ns",
+        "min": 21125083,
+        "n": 6,
+        "pass_medians": [
+          22041291,
+          23125917
+        ],
+        "q1": 21712666.5,
+        "q3": 22900760.75,
+        "samples": [
+          [
+            22225292,
+            21603125,
+            22041291
+          ],
+          [
+            23125917,
+            21125083,
+            23259500
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 45056,
+        "median": 45056.0,
+        "metric": "database_bytes",
+        "min": 45056,
+        "n": 6,
+        "pass_medians": [
+          45056,
+          45056
+        ],
+        "q1": 45056.0,
+        "q3": 45056.0,
+        "samples": [
+          [
+            45056,
+            45056,
+            45056
+          ],
+          [
+            45056,
+            45056,
+            45056
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 32557,
+        "median": 32557.0,
+        "metric": "peak_traced_bytes",
+        "min": 32557,
+        "n": 6,
+        "pass_medians": [
+          32557,
+          32557
+        ],
+        "q1": 32557.0,
+        "q3": 32557.0,
+        "samples": [
+          [
+            32557,
+            32557,
+            32557
+          ],
+          [
+            32557,
+            32557,
+            32557
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 32141,
+        "median": 32141.0,
+        "metric": "retained_traced_bytes",
+        "min": 32141,
+        "n": 6,
+        "pass_medians": [
+          32141,
+          32141
+        ],
+        "q1": 32141.0,
+        "q3": 32141.0,
+        "samples": [
+          [
+            32141,
+            32141,
+            32141
+          ],
+          [
+            32141,
+            32141,
+            32141
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 117711,
+        "median": 117711.0,
+        "metric": "peak_traced_bytes",
+        "min": 117711,
+        "n": 6,
+        "pass_medians": [
+          117711,
+          117711
+        ],
+        "q1": 117711.0,
+        "q3": 117711.0,
+        "samples": [
+          [
+            117711,
+            117711,
+            117711
+          ],
+          [
+            117711,
+            117711,
+            117711
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 67256,
+        "median": 67256.0,
+        "metric": "retained_traced_bytes",
+        "min": 67256,
+        "n": 6,
+        "pass_medians": [
+          67256,
+          67256
+        ],
+        "q1": 67256.0,
+        "q3": 67256.0,
+        "samples": [
+          [
+            67256,
+            67256,
+            67256
+          ],
+          [
+            67256,
+            67256,
+            67256
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_time",
+        "max": 57630125,
+        "median": 57032791.5,
+        "metric": "elapsed_ns",
+        "min": 56802375,
+        "n": 6,
+        "pass_medians": [
+          57110000,
+          56955583
+        ],
+        "q1": 56879176.75,
+        "q3": 57198218.75,
+        "samples": [
+          [
+            57630125,
+            56853708,
+            57110000
+          ],
+          [
+            57227625,
+            56955583,
+            56802375
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 82873,
+        "median": 82873.0,
+        "metric": "peak_traced_bytes",
+        "min": 82873,
+        "n": 6,
+        "pass_medians": [
+          82873,
+          82873
+        ],
+        "q1": 82873.0,
+        "q3": 82873.0,
+        "samples": [
+          [
+            82873,
+            82873,
+            82873
+          ],
+          [
+            82873,
+            82873,
+            82873
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 56025,
+        "median": 56025.0,
+        "metric": "retained_traced_bytes",
+        "min": 56025,
+        "n": 6,
+        "pass_medians": [
+          56025,
+          56025
+        ],
+        "q1": 56025.0,
+        "q3": 56025.0,
+        "samples": [
+          [
+            56025,
+            56025,
+            56025
+          ],
+          [
+            56025,
+            56025,
+            56025
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 73728,
+        "median": 73728.0,
+        "metric": "database_bytes",
+        "min": 73728,
+        "n": 6,
+        "pass_medians": [
+          73728,
+          73728
+        ],
+        "q1": 73728.0,
+        "q3": 73728.0,
+        "samples": [
+          [
+            73728,
+            73728,
+            73728
+          ],
+          [
+            73728,
+            73728,
+            73728
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 23584,
+        "median": 23584.0,
+        "metric": "peak_traced_bytes",
+        "min": 23584,
+        "n": 6,
+        "pass_medians": [
+          23584,
+          23584
+        ],
+        "q1": 23584.0,
+        "q3": 23584.0,
+        "samples": [
+          [
+            23584,
+            23584,
+            23584
+          ],
+          [
+            23584,
+            23584,
+            23584
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 17864,
+        "median": 17864.0,
+        "metric": "retained_traced_bytes",
+        "min": 17864,
+        "n": 6,
+        "pass_medians": [
+          17864,
+          17864
+        ],
+        "q1": 17864.0,
+        "q3": 17864.0,
+        "samples": [
+          [
+            17864,
+            17864,
+            17864
+          ],
+          [
+            17864,
+            17864,
+            17864
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_time",
+        "max": 73728,
+        "median": 73728.0,
+        "metric": "database_bytes",
+        "min": 73728,
+        "n": 6,
+        "pass_medians": [
+          73728,
+          73728
+        ],
+        "q1": 73728.0,
+        "q3": 73728.0,
+        "samples": [
+          [
+            73728,
+            73728,
+            73728
+          ],
+          [
+            73728,
+            73728,
+            73728
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_time",
+        "max": 94228375,
+        "median": 89390750.5,
+        "metric": "elapsed_ns",
+        "min": 85641416,
+        "n": 6,
+        "pass_medians": [
+          90075292,
+          88706209
+        ],
+        "q1": 88624989.25,
+        "q3": 90304010.5,
+        "samples": [
+          [
+            90075292,
+            88597916,
+            90380250
+          ],
+          [
+            88706209,
+            94228375,
+            85641416
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 73728,
+        "median": 73728.0,
+        "metric": "database_bytes",
+        "min": 73728,
+        "n": 6,
+        "pass_medians": [
+          73728,
+          73728
+        ],
+        "q1": 73728.0,
+        "q3": 73728.0,
+        "samples": [
+          [
+            73728,
+            73728,
+            73728
+          ],
+          [
+            73728,
+            73728,
+            73728
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 121236,
+        "median": 121236.0,
+        "metric": "peak_traced_bytes",
+        "min": 121236,
+        "n": 6,
+        "pass_medians": [
+          121236,
+          121236
+        ],
+        "q1": 121236.0,
+        "q3": 121236.0,
+        "samples": [
+          [
+            121236,
+            121236,
+            121236
+          ],
+          [
+            121236,
+            121236,
+            121236
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 119261,
+        "median": 119261.0,
+        "metric": "retained_traced_bytes",
+        "min": 119261,
+        "n": 6,
+        "pass_medians": [
+          119261,
+          119261
+        ],
+        "q1": 119261.0,
+        "q3": 119261.0,
+        "samples": [
+          [
+            119261,
+            119261,
+            119261
+          ],
+          [
+            119261,
+            119261,
+            119261
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 461776,
+        "median": 461776.0,
+        "metric": "peak_traced_bytes",
+        "min": 461776,
+        "n": 6,
+        "pass_medians": [
+          461776,
+          461776
+        ],
+        "q1": 461776.0,
+        "q3": 461776.0,
+        "samples": [
+          [
+            461776,
+            461776,
+            461776
+          ],
+          [
+            461776,
+            461776,
+            461776
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 210688,
+        "median": 210688.0,
+        "metric": "retained_traced_bytes",
+        "min": 210688,
+        "n": 6,
+        "pass_medians": [
+          210688,
+          210688
+        ],
+        "q1": 210688.0,
+        "q3": 210688.0,
+        "samples": [
+          [
+            210688,
+            210688,
+            210688
+          ],
+          [
+            210688,
+            210688,
+            210688
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_time",
+        "max": 959500333,
+        "median": 867191896.0,
+        "metric": "elapsed_ns",
+        "min": 852955792,
+        "n": 6,
+        "pass_medians": [
+          896111500,
+          862095916
+        ],
+        "q1": 863163895.25,
+        "q3": 889087614.75,
+        "samples": [
+          [
+            866367833,
+            896111500,
+            959500333
+          ],
+          [
+            862095916,
+            868015959,
+            852955792
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 325561,
+        "median": 325561.0,
+        "metric": "peak_traced_bytes",
+        "min": 325561,
+        "n": 6,
+        "pass_medians": [
+          325561,
+          325561
+        ],
+        "q1": 325561.0,
+        "q3": 325561.0,
+        "samples": [
+          [
+            325561,
+            325561,
+            325561
+          ],
+          [
+            325561,
+            325561,
+            325561
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 220121,
+        "median": 220121.0,
+        "metric": "retained_traced_bytes",
+        "min": 220121,
+        "n": 6,
+        "pass_medians": [
+          220121,
+          220121
+        ],
+        "q1": 220121.0,
+        "q3": 220121.0,
+        "samples": [
+          [
+            220121,
+            220121,
+            220121
+          ],
+          [
+            220121,
+            220121,
+            220121
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 180224,
+        "median": 180224.0,
+        "metric": "database_bytes",
+        "min": 180224,
+        "n": 6,
+        "pass_medians": [
+          180224,
+          180224
+        ],
+        "q1": 180224.0,
+        "q3": 180224.0,
+        "samples": [
+          [
+            180224,
+            180224,
+            180224
+          ],
+          [
+            180224,
+            180224,
+            180224
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 23616,
+        "median": 23616.0,
+        "metric": "peak_traced_bytes",
+        "min": 23616,
+        "n": 6,
+        "pass_medians": [
+          23616,
+          23616
+        ],
+        "q1": 23616.0,
+        "q3": 23616.0,
+        "samples": [
+          [
+            23616,
+            23616,
+            23616
+          ],
+          [
+            23616,
+            23616,
+            23616
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 16712,
+        "median": 16712.0,
+        "metric": "retained_traced_bytes",
+        "min": 16712,
+        "n": 6,
+        "pass_medians": [
+          16712,
+          16712
+        ],
+        "q1": 16712.0,
+        "q3": 16712.0,
+        "samples": [
+          [
+            16712,
+            16712,
+            16712
+          ],
+          [
+            16712,
+            16712,
+            16712
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_time",
+        "max": 180224,
+        "median": 180224.0,
+        "metric": "database_bytes",
+        "min": 180224,
+        "n": 6,
+        "pass_medians": [
+          180224,
+          180224
+        ],
+        "q1": 180224.0,
+        "q3": 180224.0,
+        "samples": [
+          [
+            180224,
+            180224,
+            180224
+          ],
+          [
+            180224,
+            180224,
+            180224
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_time",
+        "max": 409420417,
+        "median": 384359583.0,
+        "metric": "elapsed_ns",
+        "min": 364565292,
+        "n": 6,
+        "pass_medians": [
+          401671791,
+          369967541
+        ],
+        "q1": 372706582.75,
+        "q3": 398202707.75,
+        "samples": [
+          [
+            409420417,
+            401671791,
+            387795458
+          ],
+          [
+            364565292,
+            369967541,
+            380923708
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 180224,
+        "median": 180224.0,
+        "metric": "database_bytes",
+        "min": 180224,
+        "n": 6,
+        "pass_medians": [
+          180224,
+          180224
+        ],
+        "q1": 180224.0,
+        "q3": 180224.0,
+        "samples": [
+          [
+            180224,
+            180224,
+            180224
+          ],
+          [
+            180224,
+            180224,
+            180224
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 479828,
+        "median": 479828.0,
+        "metric": "peak_traced_bytes",
+        "min": 479828,
+        "n": 6,
+        "pass_medians": [
+          479828,
+          479828
+        ],
+        "q1": 479828.0,
+        "q3": 479828.0,
+        "samples": [
+          [
+            479828,
+            479828,
+            479828
+          ],
+          [
+            479828,
+            479828,
+            479828
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 468829,
+        "median": 468829.0,
+        "metric": "retained_traced_bytes",
+        "min": 468829,
+        "n": 6,
+        "pass_medians": [
+          468829,
+          468829
+        ],
+        "q1": 468829.0,
+        "q3": 468829.0,
+        "samples": [
+          [
+            468829,
+            468829,
+            468829
+          ],
+          [
+            468829,
+            468829,
+            468829
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ],
+    "current": [
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 22870,
+        "median": 22870.0,
+        "metric": "peak_traced_bytes",
+        "min": 22870,
+        "n": 6,
+        "pass_medians": [
+          22870,
+          22870
+        ],
+        "q1": 22870.0,
+        "q3": 22870.0,
+        "samples": [
+          [
+            22870,
+            22870,
+            22870
+          ],
+          [
+            22870,
+            22870,
+            22870
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 21560,
+        "median": 21560.0,
+        "metric": "retained_traced_bytes",
+        "min": 21560,
+        "n": 6,
+        "pass_medians": [
+          21560,
+          21560
+        ],
+        "q1": 21560.0,
+        "q3": 21560.0,
+        "samples": [
+          [
+            21560,
+            21560,
+            21560
+          ],
+          [
+            21560,
+            21560,
+            21560
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_time",
+        "max": 476125,
+        "median": 472792.0,
+        "metric": "elapsed_ns",
+        "min": 461250,
+        "n": 6,
+        "pass_medians": [
+          473750,
+          471834
+        ],
+        "q1": 466989.75,
+        "q3": 474093.5,
+        "samples": [
+          [
+            476125,
+            465375,
+            473750
+          ],
+          [
+            461250,
+            471834,
+            474208
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 22585,
+        "median": 22585.0,
+        "metric": "peak_traced_bytes",
+        "min": 22585,
+        "n": 6,
+        "pass_medians": [
+          22585,
+          22585
+        ],
+        "q1": 22585.0,
+        "q3": 22585.0,
+        "samples": [
+          [
+            22585,
+            22585,
+            22585
+          ],
+          [
+            22585,
+            22585,
+            22585
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 15193,
+        "median": 15193.0,
+        "metric": "retained_traced_bytes",
+        "min": 15193,
+        "n": 6,
+        "pass_medians": [
+          15193,
+          15193
+        ],
+        "q1": 15193.0,
+        "q3": 15193.0,
+        "samples": [
+          [
+            15193,
+            15193,
+            15193
+          ],
+          [
+            15193,
+            15193,
+            15193
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 45056,
+        "median": 45056.0,
+        "metric": "database_bytes",
+        "min": 45056,
+        "n": 6,
+        "pass_medians": [
+          45056,
+          45056
+        ],
+        "q1": 45056.0,
+        "q3": 45056.0,
+        "samples": [
+          [
+            45056,
+            45056,
+            45056
+          ],
+          [
+            45056,
+            45056,
+            45056
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 23248,
+        "median": 23248.0,
+        "metric": "peak_traced_bytes",
+        "min": 23248,
+        "n": 6,
+        "pass_medians": [
+          23248,
+          23248
+        ],
+        "q1": 23248.0,
+        "q3": 23248.0,
+        "samples": [
+          [
+            23248,
+            23248,
+            23248
+          ],
+          [
+            23248,
+            23248,
+            23248
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 18072,
+        "median": 18072.0,
+        "metric": "retained_traced_bytes",
+        "min": 18072,
+        "n": 6,
+        "pass_medians": [
+          18072,
+          18072
+        ],
+        "q1": 18072.0,
+        "q3": 18072.0,
+        "samples": [
+          [
+            18072,
+            18072,
+            18072
+          ],
+          [
+            18072,
+            18072,
+            18072
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_time",
+        "max": 45056,
+        "median": 45056.0,
+        "metric": "database_bytes",
+        "min": 45056,
+        "n": 6,
+        "pass_medians": [
+          45056,
+          45056
+        ],
+        "q1": 45056.0,
+        "q3": 45056.0,
+        "samples": [
+          [
+            45056,
+            45056,
+            45056
+          ],
+          [
+            45056,
+            45056,
+            45056
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_time",
+        "max": 23699375,
+        "median": 22609979.5,
+        "metric": "elapsed_ns",
+        "min": 21509917,
+        "n": 6,
+        "pass_medians": [
+          23345667,
+          21565958
+        ],
+        "q1": 21810906.0,
+        "q3": 23177802.5,
+        "samples": [
+          [
+            23345667,
+            23699375,
+            22674209
+          ],
+          [
+            22545750,
+            21509917,
+            21565958
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 45056,
+        "median": 45056.0,
+        "metric": "database_bytes",
+        "min": 45056,
+        "n": 6,
+        "pass_medians": [
+          45056,
+          45056
+        ],
+        "q1": 45056.0,
+        "q3": 45056.0,
+        "samples": [
+          [
+            45056,
+            45056,
+            45056
+          ],
+          [
+            45056,
+            45056,
+            45056
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 32557,
+        "median": 32557.0,
+        "metric": "peak_traced_bytes",
+        "min": 32557,
+        "n": 6,
+        "pass_medians": [
+          32557,
+          32557
+        ],
+        "q1": 32557.0,
+        "q3": 32557.0,
+        "samples": [
+          [
+            32557,
+            32557,
+            32557
+          ],
+          [
+            32557,
+            32557,
+            32557
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 32141,
+        "median": 32141.0,
+        "metric": "retained_traced_bytes",
+        "min": 32141,
+        "n": 6,
+        "pass_medians": [
+          32141,
+          32141
+        ],
+        "q1": 32141.0,
+        "q3": 32141.0,
+        "samples": [
+          [
+            32141,
+            32141,
+            32141
+          ],
+          [
+            32141,
+            32141,
+            32141
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "sqlite/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 64540,
+        "median": 64540.0,
+        "metric": "peak_traced_bytes",
+        "min": 64540,
+        "n": 6,
+        "pass_medians": [
+          64540,
+          64540
+        ],
+        "q1": 64540.0,
+        "q3": 64540.0,
+        "samples": [
+          [
+            64540,
+            64540,
+            64540
+          ],
+          [
+            64540,
+            64540,
+            64540
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 60688,
+        "median": 60688.0,
+        "metric": "retained_traced_bytes",
+        "min": 60688,
+        "n": 6,
+        "pass_medians": [
+          60688,
+          60688
+        ],
+        "q1": 60688.0,
+        "q3": 60688.0,
+        "samples": [
+          [
+            60688,
+            60688,
+            60688
+          ],
+          [
+            60688,
+            60688,
+            60688
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_time",
+        "max": 2128458,
+        "median": 1789354.0,
+        "metric": "elapsed_ns",
+        "min": 1780167,
+        "n": 6,
+        "pass_medians": [
+          1788375,
+          1790333
+        ],
+        "q1": 1782719.25,
+        "q3": 1808302.25,
+        "samples": [
+          [
+            1780834,
+            2128458,
+            1788375
+          ],
+          [
+            1790333,
+            1814292,
+            1780167
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 82873,
+        "median": 82873.0,
+        "metric": "peak_traced_bytes",
+        "min": 82873,
+        "n": 6,
+        "pass_medians": [
+          82873,
+          82873
+        ],
+        "q1": 82873.0,
+        "q3": 82873.0,
+        "samples": [
+          [
+            82873,
+            82873,
+            82873
+          ],
+          [
+            82873,
+            82873,
+            82873
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 56025,
+        "median": 56025.0,
+        "metric": "retained_traced_bytes",
+        "min": 56025,
+        "n": 6,
+        "pass_medians": [
+          56025,
+          56025
+        ],
+        "q1": 56025.0,
+        "q3": 56025.0,
+        "samples": [
+          [
+            56025,
+            56025,
+            56025
+          ],
+          [
+            56025,
+            56025,
+            56025
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 73728,
+        "median": 73728.0,
+        "metric": "database_bytes",
+        "min": 73728,
+        "n": 6,
+        "pass_medians": [
+          73728,
+          73728
+        ],
+        "q1": 73728.0,
+        "q3": 73728.0,
+        "samples": [
+          [
+            73728,
+            73728,
+            73728
+          ],
+          [
+            73728,
+            73728,
+            73728
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 23584,
+        "median": 23584.0,
+        "metric": "peak_traced_bytes",
+        "min": 23584,
+        "n": 6,
+        "pass_medians": [
+          23584,
+          23584
+        ],
+        "q1": 23584.0,
+        "q3": 23584.0,
+        "samples": [
+          [
+            23584,
+            23584,
+            23584
+          ],
+          [
+            23584,
+            23584,
+            23584
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 17864,
+        "median": 17864.0,
+        "metric": "retained_traced_bytes",
+        "min": 17864,
+        "n": 6,
+        "pass_medians": [
+          17864,
+          17864
+        ],
+        "q1": 17864.0,
+        "q3": 17864.0,
+        "samples": [
+          [
+            17864,
+            17864,
+            17864
+          ],
+          [
+            17864,
+            17864,
+            17864
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_time",
+        "max": 73728,
+        "median": 73728.0,
+        "metric": "database_bytes",
+        "min": 73728,
+        "n": 6,
+        "pass_medians": [
+          73728,
+          73728
+        ],
+        "q1": 73728.0,
+        "q3": 73728.0,
+        "samples": [
+          [
+            73728,
+            73728,
+            73728
+          ],
+          [
+            73728,
+            73728,
+            73728
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_time",
+        "max": 96262250,
+        "median": 93074333.5,
+        "metric": "elapsed_ns",
+        "min": 89642875,
+        "n": 6,
+        "pass_medians": [
+          90774292,
+          95167084
+        ],
+        "q1": 91216854.5,
+        "q3": 94776344.25,
+        "samples": [
+          [
+            90774292,
+            92544542,
+            89642875
+          ],
+          [
+            96262250,
+            93604125,
+            95167084
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 73728,
+        "median": 73728.0,
+        "metric": "database_bytes",
+        "min": 73728,
+        "n": 6,
+        "pass_medians": [
+          73728,
+          73728
+        ],
+        "q1": 73728.0,
+        "q3": 73728.0,
+        "samples": [
+          [
+            73728,
+            73728,
+            73728
+          ],
+          [
+            73728,
+            73728,
+            73728
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 121236,
+        "median": 121236.0,
+        "metric": "peak_traced_bytes",
+        "min": 121236,
+        "n": 6,
+        "pass_medians": [
+          121236,
+          121236
+        ],
+        "q1": 121236.0,
+        "q3": 121236.0,
+        "samples": [
+          [
+            121236,
+            121236,
+            121236
+          ],
+          [
+            121236,
+            121236,
+            121236
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 119261,
+        "median": 119261.0,
+        "metric": "retained_traced_bytes",
+        "min": 119261,
+        "n": 6,
+        "pass_medians": [
+          119261,
+          119261
+        ],
+        "q1": 119261.0,
+        "q3": 119261.0,
+        "samples": [
+          [
+            119261,
+            119261,
+            119261
+          ],
+          [
+            119261,
+            119261,
+            119261
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "sqlite/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 223005,
+        "median": 223005.0,
+        "metric": "peak_traced_bytes",
+        "min": 223005,
+        "n": 6,
+        "pass_medians": [
+          223005,
+          223005
+        ],
+        "q1": 223005.0,
+        "q3": 223005.0,
+        "samples": [
+          [
+            223005,
+            223005,
+            223005
+          ],
+          [
+            223005,
+            223005,
+            223005
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 209424,
+        "median": 209424.0,
+        "metric": "retained_traced_bytes",
+        "min": 209424,
+        "n": 6,
+        "pass_medians": [
+          209424,
+          209424
+        ],
+        "q1": 209424.0,
+        "q3": 209424.0,
+        "samples": [
+          [
+            209424,
+            209424,
+            209424
+          ],
+          [
+            209424,
+            209424,
+            209424
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_time",
+        "max": 9843459,
+        "median": 9335187.5,
+        "metric": "elapsed_ns",
+        "min": 8844542,
+        "n": 6,
+        "pass_medians": [
+          8885625,
+          9665125
+        ],
+        "q1": 8944604.25,
+        "q3": 9636052.0,
+        "samples": [
+          [
+            8844542,
+            8885625,
+            9548833
+          ],
+          [
+            9121542,
+            9843459,
+            9665125
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "database_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 325561,
+        "median": 325561.0,
+        "metric": "peak_traced_bytes",
+        "min": 325561,
+        "n": 6,
+        "pass_medians": [
+          325561,
+          325561
+        ],
+        "q1": 325561.0,
+        "q3": 325561.0,
+        "samples": [
+          [
+            325561,
+            325561,
+            325561
+          ],
+          [
+            325561,
+            325561,
+            325561
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 220121,
+        "median": 220121.0,
+        "metric": "retained_traced_bytes",
+        "min": 220121,
+        "n": 6,
+        "pass_medians": [
+          220121,
+          220121
+        ],
+        "q1": 220121.0,
+        "q3": 220121.0,
+        "samples": [
+          [
+            220121,
+            220121,
+            220121
+          ],
+          [
+            220121,
+            220121,
+            220121
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "memory/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 180224,
+        "median": 180224.0,
+        "metric": "database_bytes",
+        "min": 180224,
+        "n": 6,
+        "pass_medians": [
+          180224,
+          180224
+        ],
+        "q1": 180224.0,
+        "q3": 180224.0,
+        "samples": [
+          [
+            180224,
+            180224,
+            180224
+          ],
+          [
+            180224,
+            180224,
+            180224
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 23616,
+        "median": 23616.0,
+        "metric": "peak_traced_bytes",
+        "min": 23616,
+        "n": 6,
+        "pass_medians": [
+          23616,
+          23616
+        ],
+        "q1": 23616.0,
+        "q3": 23616.0,
+        "samples": [
+          [
+            23616,
+            23616,
+            23616
+          ],
+          [
+            23616,
+            23616,
+            23616
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 16712,
+        "median": 16712.0,
+        "metric": "retained_traced_bytes",
+        "min": 16712,
+        "n": 6,
+        "pass_medians": [
+          16712,
+          16712
+        ],
+        "q1": 16712.0,
+        "q3": 16712.0,
+        "samples": [
+          [
+            16712,
+            16712,
+            16712
+          ],
+          [
+            16712,
+            16712,
+            16712
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_time",
+        "max": 180224,
+        "median": 180224.0,
+        "metric": "database_bytes",
+        "min": 180224,
+        "n": 6,
+        "pass_medians": [
+          180224,
+          180224
+        ],
+        "q1": 180224.0,
+        "q3": 180224.0,
+        "samples": [
+          [
+            180224,
+            180224,
+            180224
+          ],
+          [
+            180224,
+            180224,
+            180224
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_time",
+        "max": 419471375,
+        "median": 411916917.0,
+        "metric": "elapsed_ns",
+        "min": 381924125,
+        "n": 6,
+        "pass_medians": [
+          394084083,
+          412509958
+        ],
+        "q1": 398405458.25,
+        "q3": 412498531.0,
+        "samples": [
+          [
+            381924125,
+            394084083,
+            411369584
+          ],
+          [
+            419471375,
+            412464250,
+            412509958
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/append_time",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 180224,
+        "median": 180224.0,
+        "metric": "database_bytes",
+        "min": 180224,
+        "n": 6,
+        "pass_medians": [
+          180224,
+          180224
+        ],
+        "q1": 180224.0,
+        "q3": 180224.0,
+        "samples": [
+          [
+            180224,
+            180224,
+            180224
+          ],
+          [
+            180224,
+            180224,
+            180224
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 479828,
+        "median": 479828.0,
+        "metric": "peak_traced_bytes",
+        "min": 479828,
+        "n": 6,
+        "pass_medians": [
+          479828,
+          479828
+        ],
+        "q1": 479828.0,
+        "q3": 479828.0,
+        "samples": [
+          [
+            479828,
+            479828,
+            479828
+          ],
+          [
+            479828,
+            479828,
+            479828
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 468829,
+        "median": 468829.0,
+        "metric": "retained_traced_bytes",
+        "min": 468829,
+        "n": 6,
+        "pass_medians": [
+          468829,
+          468829
+        ],
+        "q1": 468829.0,
+        "q3": 468829.0,
+        "samples": [
+          [
+            468829,
+            468829,
+            468829
+          ],
+          [
+            468829,
+            468829,
+            468829
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "sqlite/report_allocations",
+        "max": 0,
+        "median": 0.0,
+        "metric": "sidecar_bytes",
+        "min": 0,
+        "n": 6,
+        "pass_medians": [
+          0,
+          0
+        ],
+        "q1": 0.0,
+        "q3": 0.0,
+        "samples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  "synthetic": true,
+  "trees": {
+    "before": {
+      "changes": [],
+      "commit": "38c51787c5007ac3e664c304ba6b079a6a653db1",
+      "dirty": false
+    },
+    "current": {
+      "changes": [],
+      "commit": "fc428936d60314a6f61c2f8027bca35181eb5de4",
+      "dirty": false
+    }
+  },
+  "warmup": "one discarded pass with --repeats 1 per tree before the measured passes"
+}

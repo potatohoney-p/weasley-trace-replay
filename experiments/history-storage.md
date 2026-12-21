@@ -118,27 +118,33 @@ a fixture with historical and pending work. Negative cases cover schema/order,
 identity reuse, ownership, terminal states, usage overflow, checkpoint ordering,
 detached outputs, changed snapshot facts and deterministic storage failures.
 
-[history-storage-result.json](history-storage-result.json) records the completed
-54-sample run on October 23, 2026 KST (October 22 UTC): Windows 11, CPython 3.14.5,
-SQLite 3.50.4, Intel Family 6 Model 183, 32 reported logical CPUs. The source
-fingerprints match the measured implementation. Medians of three samples were:
+[history-storage-result.json](history-storage-result.json) records a completed
+54-sample run made on 2026-12-21 (UTC) with the command above, for the code at
+commit `fc428936d60314a6f61c2f8027bca35181eb5de4` (`replay.py` `ebd2695d…`,
+`sqlite_history.py` `b645fae3…`). It is the first measured pass of the `current`
+tree in [the before/after comparison](perf-refresh-2026-12/README.md), which ran
+a discarded warmup pass first. The host was macOS 27.2.1 (arm64) with an Apple M6
+(12 logical CPUs), CPython 3.12.16 and SQLite 3.55.0, shared with other
+workloads (1-minute load average about 3-4). The source fingerprints match the
+measured implementation. Medians of three samples were:
 
 | Events | Memory append (ms) | SQLite append (ms) | Memory append peak (KiB) | SQLite append peak (KiB) | Database (KiB) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 130 | 7.397 | 1,133.164 | 31.282 | 23.121 | 40 |
-| 514 | 95.274 | 4,881.760 | 115.401 | 23.449 | 68 |
-| 2,050 | 1,301.884 | 22,240.653 | 451.402 | 23.574 | 164 |
+| 130 | 0.474 | 23.346 | 22.334 | 22.703 | 44 |
+| 514 | 1.788 | 90.774 | 63.027 | 23.031 | 72 |
+| 2,050 | 8.886 | 394.084 | 217.778 | 23.062 | 176 |
 
 Full-report allocation is a separate boundary, and it still grows:
 
 | Events | Memory report peak (KiB) | SQLite report peak (KiB) |
 | ---: | ---: | ---: |
-| 130 | 22.478 | 32.278 |
-| 514 | 82.103 | 119.145 |
-| 2,050 | 322.103 | 470.832 |
+| 130 | 22.056 | 31.794 |
+| 514 | 80.931 | 118.395 |
+| 2,050 | 317.931 | 468.582 |
 
-SQLite append traced allocation stayed near 24 kB across these fixtures, while
-disk history grew and per-event commits were substantially slower on this host.
+SQLite append traced allocation stayed near 23 KiB across these fixtures, while
+disk history grew and per-event durable commits were slower than in-memory
+appends on this host.
 SQLite's full report allocated more Python memory in these measurements; its
 rows need new Python values, while the memory backend already holds values before
 the report pass. This supports an exact storage option for callers avoiding
@@ -146,19 +152,34 @@ growing Python history maps, not a recommendation to change the default backend.
 Native page-cache/RSS measurements and larger workloads would be necessary before
 claiming a total-memory benefit. No compaction or real-runtime recovery was tested.
 
-The host was shared, and local correctness tests overlapped part of this run.
-Scheduling and filesystem load were uncontrolled. Timing is descriptive, not an
+The first version of this file (54 samples, recorded October 22 UTC on Windows 11
+with CPython 3.14.5 and SQLite 3.50.4) measured `replay.py` before the
+selective-staging change `62b02b2` and an earlier `sqlite_history.py`
+(`dd5f8deb…`). At 2,050 events it recorded a memory append of 1,301.884 ms with a
+451.402 KiB peak and a SQLite append of 22,240.653 ms; it remains in the git
+history at commit `86fe8b5`. The [before/after comparison](perf-refresh-2026-12/README.md)
+re-measured the pre-`62b02b2` replay code (commit `38c5178`, whose
+`sqlite_history.py` equals the current one) in the same session as the current
+file: at 2,050 events the memory append peak fell from 450.953 KiB to
+217.778 KiB, and the median memory append time from 867 ms to 9.3 ms. SQLite
+append times are not comparable across the two hosts, because the cost of
+per-event durable commits depends on the operating system and storage.
+
+For both records the host was shared: local correctness tests overlapped part of
+the October run, and other workloads ran during the December run. Scheduling and
+filesystem load were uncontrolled. Timing is descriptive, not an
 isolated performance comparison; no significance or general speedup is claimed.
 Results reuse PR6's fixtures but have different measurement boundaries, so its
 full-replay numbers are not direct append-only comparators.
 
-The fresh PR6 baseline (`4a9fe77f838a0fc7a591b84632e8eb24dac66be9`) passed 76
-tests; this branch passed all 98, with zero failures, errors or skips. An isolated
+When this backend was added (commit `5a03c2c`), the fresh PR6 baseline
+(`4a9fe77f838a0fc7a591b84632e8eb24dac66be9`) passed 76 tests; that branch passed
+all 98, with zero failures, errors or skips. An isolated
 combination with the unchanged drafts #2–#5 passed all 121, also with zero
 failures, errors or skips. The disk backend supports v1 reports; that integration
 check does not add PR3's opt-in v2 interface to this new backend. Existing causal
 and interleaving experiments matched committed evidence, and CLI smoke,
-`compileall` and whitespace checks passed. No linter or typechecker is configured.
+`compileall` and whitespace checks passed. No linter or typechecker was configured then.
 Independent review found and resolved the POSIX special-filename issue before
 measurement. CI retains the existing OS/Python matrix and runs the small protocol
 tests, without machine-dependent performance thresholds.

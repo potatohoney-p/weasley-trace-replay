@@ -202,7 +202,12 @@ of 130, 514, and 2,050 events in fresh worker processes. It records separate tim
 and Python-allocation samples for replay and verified-prefix resume, gated by an
 independent full-report oracle. Run `python -m demos.scaling` for the documented
 baseline protocol. This is measurement groundwork for bounded-state work; replay
-still retains history, and verified resume still replays its prefix.
+still retains history, and verified resume still replays its prefix. In a
+same-session comparison on one shared macOS arm64 host (CPython 3.12), the
+median replay of the synthetic 2,050-event history took 898 ms with the code
+before commit `62b02b2` (stage only affected containers) and 10.0 ms after it,
+over 10 samples each with non-overlapping ranges
+([before/after record](experiments/perf-refresh-2026-12/README.md)).
 
 [CI](.github/workflows/test.yml) runs the unit tests, the causal campaign, the
 interleaving experiment and an installed-wheel check on pull requests, on every

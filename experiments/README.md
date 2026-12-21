@@ -25,3 +25,12 @@ See [the independent oracle and failure-reduction design](causal-campaign.md)
 and [the saved deterministic report](causal-result.json). This supplements the
 exhaustive two-actor experiment; it does not replace it or claim exhaustive
 coverage of arbitrary concurrent executions.
+
+## Measurement records
+
+- [Replay scaling protocol and current result](scaling.md)
+- [Exact on-disk history and its resource protocol](history-storage.md)
+- [Before/after comparison across the selective-staging change `62b02b2`](perf-refresh-2026-12/README.md)
+- [Selective append staging experiment](append-staging.md)
+- [Historical tau2 episode compatibility and its revalidation](tau2-compatibility.md)
+- [Unit-test coverage and static checks](coverage.md)

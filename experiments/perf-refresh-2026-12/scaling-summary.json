@@ -1,0 +1,1946 @@
+{
+  "comparison": "scaling-across-trees",
+  "evaluator": "demos.scaling",
+  "fingerprints": [
+    {
+      "events": 130,
+      "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
+      "trace_sha256": "bddef12b894f5fda6f324ad1ec60ef5c82504ceea5e497e57e50738c7b3a5901"
+    },
+    {
+      "events": 514,
+      "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
+      "trace_sha256": "493cbafce8b2a60fb9c0d7adf7b4a2fbe793931a52d591e6aafd9b0623eb711d"
+    },
+    {
+      "events": 2050,
+      "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
+      "trace_sha256": "2d70ecf6c7a763c36ad5bd2ebe2f4416ad71338aced8cab624e3c694744b7958"
+    }
+  ],
+  "host": {
+    "cpu_model": "Apple M6",
+    "implementation": "CPython",
+    "logical_cpus": 12,
+    "machine": "arm64",
+    "os_version": "27.2.1",
+    "python": "3.12.16",
+    "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+    "release": "27.2.0",
+    "sqlite": "3.55.0",
+    "system": "Darwin"
+  },
+  "pass_order": "forward tree order on odd passes, reverse on even passes",
+  "passes": 2,
+  "protocol_version": 1,
+  "recorded_at_utc": "2026-12-21T11:50:48.202267+00:00",
+  "repeats_per_pass": 5,
+  "rounds": [
+    4,
+    16,
+    64
+  ],
+  "runs": [
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 1",
+      "load_average_after": [
+        3.65,
+        6.36,
+        4.75
+      ],
+      "load_average_before": [
+        3.4,
+        6.4,
+        4.74
+      ],
+      "output_sha256": "75a1f270882c1e4500847e10e807b8e67cccc17ebc97561077026dacedb7e6d5",
+      "pass": "warmup",
+      "recorded_at_utc": "2026-12-21T11:48:44.291750+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519"
+      },
+      "tree": "before",
+      "wall_seconds": 9.9
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 1",
+      "load_average_after": [
+        3.65,
+        6.36,
+        4.75
+      ],
+      "load_average_before": [
+        3.65,
+        6.36,
+        4.75
+      ],
+      "output_sha256": "e8f6c018c2e623783f4827f05234f481436d84212834d12fb1b5a77d0a844983",
+      "pass": "warmup",
+      "recorded_at_utc": "2026-12-21T11:48:45.547963+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "2e3712cad8724f0f19ae0b225f8d62d1566ea84cee3f1fa92bb3d846e319ded6"
+      },
+      "tree": "after",
+      "wall_seconds": 1.3
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 1",
+      "load_average_after": [
+        3.65,
+        6.36,
+        4.75
+      ],
+      "load_average_before": [
+        3.65,
+        6.36,
+        4.75
+      ],
+      "output_sha256": "ac42e2ddf5f49e20bcb301829fbae2336d9d5cb5ef59828fa58e118c4eb59001",
+      "pass": "warmup",
+      "recorded_at_utc": "2026-12-21T11:48:46.907584+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad"
+      },
+      "tree": "current",
+      "wall_seconds": 1.4
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 5",
+      "load_average_after": [
+        3.27,
+        5.84,
+        4.64
+      ],
+      "load_average_before": [
+        3.65,
+        6.36,
+        4.75
+      ],
+      "output_sha256": "38ea97d48825788704adf248ac48e8d1f1664f4f3c4aed84caf69d314c693874",
+      "pass": "pass1",
+      "recorded_at_utc": "2026-12-21T11:49:35.034886+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519"
+      },
+      "tree": "before",
+      "wall_seconds": 48.1
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 5",
+      "load_average_after": [
+        3.25,
+        5.79,
+        4.63
+      ],
+      "load_average_before": [
+        3.27,
+        5.84,
+        4.64
+      ],
+      "output_sha256": "65699176c9d86c61b7004ec58e41c15da9e0f2410bf23719889fecb78c70584f",
+      "pass": "pass1",
+      "recorded_at_utc": "2026-12-21T11:49:40.836962+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "2e3712cad8724f0f19ae0b225f8d62d1566ea84cee3f1fa92bb3d846e319ded6"
+      },
+      "tree": "after",
+      "wall_seconds": 5.8
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 5",
+      "load_average_after": [
+        3.79,
+        5.86,
+        4.67
+      ],
+      "load_average_before": [
+        3.25,
+        5.79,
+        4.63
+      ],
+      "output_sha256": "93435d282cc0af287ce57a7428d3a7fc5586961d1c9cf9ee1f25a387193e712b",
+      "pass": "pass1",
+      "recorded_at_utc": "2026-12-21T11:49:47.401255+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad"
+      },
+      "tree": "current",
+      "wall_seconds": 6.6
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 5",
+      "load_average_after": [
+        3.73,
+        5.81,
+        4.66
+      ],
+      "load_average_before": [
+        3.79,
+        5.86,
+        4.67
+      ],
+      "output_sha256": "b2e4eb2413bc3634a4b982654e40b66f671525d36052a5f8c9d606450002d737",
+      "pass": "pass2",
+      "recorded_at_utc": "2026-12-21T11:49:53.794344+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad"
+      },
+      "tree": "current",
+      "wall_seconds": 6.4
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 5",
+      "load_average_after": [
+        3.46,
+        5.69,
+        4.62
+      ],
+      "load_average_before": [
+        3.73,
+        5.81,
+        4.66
+      ],
+      "output_sha256": "a6acebde46fa65c474f20ed9d81a1bdc4f1fee8663144cc8b1e3980887b475ce",
+      "pass": "pass2",
+      "recorded_at_utc": "2026-12-21T11:49:59.510756+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "2e3712cad8724f0f19ae0b225f8d62d1566ea84cee3f1fa92bb3d846e319ded6"
+      },
+      "tree": "after",
+      "wall_seconds": 5.7
+    },
+    {
+      "command": "python -m demos.scaling --rounds 4 16 64 --repeats 5",
+      "load_average_after": [
+        4.02,
+        5.51,
+        4.61
+      ],
+      "load_average_before": [
+        3.46,
+        5.69,
+        4.62
+      ],
+      "output_sha256": "1a1d97f095d389164337b628f9e2b0ca415df7a44718fb61690af3c3104bcfa4",
+      "pass": "pass2",
+      "recorded_at_utc": "2026-12-21T11:50:48.191105+00:00",
+      "sources": {
+        "benchmark_sha256": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
+        "replay_sha256": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519"
+      },
+      "tree": "before",
+      "wall_seconds": 48.7
+    }
+  ],
+  "summary": {
+    "after": [
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 650708,
+        "median": 554166.5,
+        "metric": "elapsed_ns",
+        "min": 535666,
+        "n": 10,
+        "pass_medians": [
+          554959,
+          548250
+        ],
+        "q1": 543500.25,
+        "q3": 605521.0,
+        "samples": [
+          [
+            622375,
+            554500,
+            634459,
+            535666,
+            554959
+          ],
+          [
+            548250,
+            541542,
+            650708,
+            541917,
+            553833
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 37697,
+        "median": 37697.0,
+        "metric": "peak_traced_bytes",
+        "min": 37697,
+        "n": 10,
+        "pass_medians": [
+          37697,
+          37697
+        ],
+        "q1": 37697.0,
+        "q3": 37697.0,
+        "samples": [
+          [
+            37697,
+            37697,
+            37697,
+            37697,
+            37697
+          ],
+          [
+            37697,
+            37697,
+            37697,
+            37697,
+            37697
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 27417,
+        "median": 27417.0,
+        "metric": "retained_traced_bytes",
+        "min": 27417,
+        "n": 10,
+        "pass_medians": [
+          27417,
+          27417
+        ],
+        "q1": 27417.0,
+        "q3": 27417.0,
+        "samples": [
+          [
+            27417,
+            27417,
+            27417,
+            27417,
+            27417
+          ],
+          [
+            27417,
+            27417,
+            27417,
+            27417,
+            27417
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 669834,
+        "median": 637958.0,
+        "metric": "elapsed_ns",
+        "min": 628875,
+        "n": 10,
+        "pass_medians": [
+          640375,
+          634625
+        ],
+        "q1": 634791.5,
+        "q3": 641250.25,
+        "samples": [
+          [
+            669834,
+            637458,
+            640375,
+            635291,
+            666709
+          ],
+          [
+            634500,
+            634625,
+            641542,
+            638458,
+            628875
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 39193,
+        "median": 39193.0,
+        "metric": "peak_traced_bytes",
+        "min": 39193,
+        "n": 10,
+        "pass_medians": [
+          39193,
+          39193
+        ],
+        "q1": 39193.0,
+        "q3": 39193.0,
+        "samples": [
+          [
+            39193,
+            39193,
+            39193,
+            39193,
+            39193
+          ],
+          [
+            39193,
+            39193,
+            39193,
+            39193,
+            39193
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 28873,
+        "median": 28873.0,
+        "metric": "retained_traced_bytes",
+        "min": 28873,
+        "n": 10,
+        "pass_medians": [
+          28873,
+          28873
+        ],
+        "q1": 28873.0,
+        "q3": 28873.0,
+        "samples": [
+          [
+            28873,
+            28873,
+            28873,
+            28873,
+            28873
+          ],
+          [
+            28873,
+            28873,
+            28873,
+            28873,
+            28873
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 2107792,
+        "median": 2048937.5,
+        "metric": "elapsed_ns",
+        "min": 2036334,
+        "n": 10,
+        "pass_medians": [
+          2044625,
+          2058667
+        ],
+        "q1": 2044594.25,
+        "q3": 2063854.0,
+        "samples": [
+          [
+            2107792,
+            2049792,
+            2036334,
+            2044584,
+            2044625
+          ],
+          [
+            2065583,
+            2073000,
+            2058667,
+            2048083,
+            2042500
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 131857,
+        "median": 131857.0,
+        "metric": "peak_traced_bytes",
+        "min": 131857,
+        "n": 10,
+        "pass_medians": [
+          131857,
+          131857
+        ],
+        "q1": 131857.0,
+        "q3": 131857.0,
+        "samples": [
+          [
+            131857,
+            131857,
+            131857,
+            131857,
+            131857
+          ],
+          [
+            131857,
+            131857,
+            131857,
+            131857,
+            131857
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 74417,
+        "median": 74417.0,
+        "metric": "retained_traced_bytes",
+        "min": 74417,
+        "n": 10,
+        "pass_medians": [
+          74417,
+          74417
+        ],
+        "q1": 74417.0,
+        "q3": 74417.0,
+        "samples": [
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ],
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 2462625,
+        "median": 2360146.0,
+        "metric": "elapsed_ns",
+        "min": 2338584,
+        "n": 10,
+        "pass_medians": [
+          2361042,
+          2359250
+        ],
+        "q1": 2354302.25,
+        "q3": 2384989.75,
+        "samples": [
+          [
+            2357834,
+            2338584,
+            2419792,
+            2390667,
+            2361042
+          ],
+          [
+            2359250,
+            2462625,
+            2343000,
+            2353125,
+            2367958
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 131897,
+        "median": 131897.0,
+        "metric": "peak_traced_bytes",
+        "min": 131897,
+        "n": 10,
+        "pass_medians": [
+          131897,
+          131897
+        ],
+        "q1": 131897.0,
+        "q3": 131897.0,
+        "samples": [
+          [
+            131897,
+            131897,
+            131897,
+            131897,
+            131897
+          ],
+          [
+            131897,
+            131897,
+            131897,
+            131897,
+            131897
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 74417,
+        "median": 74417.0,
+        "metric": "retained_traced_bytes",
+        "min": 74417,
+        "n": 10,
+        "pass_medians": [
+          74417,
+          74417
+        ],
+        "q1": 74417.0,
+        "q3": 74417.0,
+        "samples": [
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ],
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 12438333,
+        "median": 10015708.5,
+        "metric": "elapsed_ns",
+        "min": 9783292,
+        "n": 10,
+        "pass_medians": [
+          10322792,
+          9957958
+        ],
+        "q1": 9829114.25,
+        "q3": 10323260.75,
+        "samples": [
+          [
+            10323417,
+            9783292,
+            10322792,
+            10972958,
+            9847583
+          ],
+          [
+            9820750,
+            10073459,
+            12438333,
+            9957958,
+            9822958
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 517137,
+        "median": 517137.0,
+        "metric": "peak_traced_bytes",
+        "min": 517137,
+        "n": 10,
+        "pass_medians": [
+          517137,
+          517137
+        ],
+        "q1": 517137.0,
+        "q3": 517137.0,
+        "samples": [
+          [
+            517137,
+            517137,
+            517137,
+            517137,
+            517137
+          ],
+          [
+            517137,
+            517137,
+            517137,
+            517137,
+            517137
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 239241,
+        "median": 239241.0,
+        "metric": "retained_traced_bytes",
+        "min": 239241,
+        "n": 10,
+        "pass_medians": [
+          239241,
+          239241
+        ],
+        "q1": 239241.0,
+        "q3": 239241.0,
+        "samples": [
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ],
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 15386625,
+        "median": 10875187.0,
+        "metric": "elapsed_ns",
+        "min": 10792708,
+        "n": 10,
+        "pass_medians": [
+          10880416,
+          10869958
+        ],
+        "q1": 10842187.25,
+        "q3": 10889146.0,
+        "samples": [
+          [
+            10880416,
+            10792708,
+            10891917,
+            10904917,
+            10837833
+          ],
+          [
+            10880833,
+            15386625,
+            10795709,
+            10855250,
+            10869958
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 517177,
+        "median": 517177.0,
+        "metric": "peak_traced_bytes",
+        "min": 517177,
+        "n": 10,
+        "pass_medians": [
+          517177,
+          517177
+        ],
+        "q1": 517177.0,
+        "q3": 517177.0,
+        "samples": [
+          [
+            517177,
+            517177,
+            517177,
+            517177,
+            517177
+          ],
+          [
+            517177,
+            517177,
+            517177,
+            517177,
+            517177
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 239241,
+        "median": 239241.0,
+        "metric": "retained_traced_bytes",
+        "min": 239241,
+        "n": 10,
+        "pass_medians": [
+          239241,
+          239241
+        ],
+        "q1": 239241.0,
+        "q3": 239241.0,
+        "samples": [
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ],
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ]
+        ]
+      }
+    ],
+    "before": [
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 6021917,
+        "median": 5371917.0,
+        "metric": "elapsed_ns",
+        "min": 4621750,
+        "n": 10,
+        "pass_medians": [
+          5705250,
+          4708417
+        ],
+        "q1": 4682823.25,
+        "q3": 5708406.75,
+        "samples": [
+          [
+            5291792,
+            5709459,
+            5834500,
+            4668875,
+            5705250
+          ],
+          [
+            4708417,
+            5452042,
+            4621750,
+            4674292,
+            6021917
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 36169,
+        "median": 36169.0,
+        "metric": "peak_traced_bytes",
+        "min": 36169,
+        "n": 10,
+        "pass_medians": [
+          36169,
+          36169
+        ],
+        "q1": 36169.0,
+        "q3": 36169.0,
+        "samples": [
+          [
+            36169,
+            36169,
+            36169,
+            36169,
+            36169
+          ],
+          [
+            36169,
+            36169,
+            36169,
+            36169,
+            36169
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 26097,
+        "median": 26097.0,
+        "metric": "retained_traced_bytes",
+        "min": 26097,
+        "n": 10,
+        "pass_medians": [
+          26097,
+          26097
+        ],
+        "q1": 26097.0,
+        "q3": 26097.0,
+        "samples": [
+          [
+            26097,
+            26097,
+            26097,
+            26097,
+            26097
+          ],
+          [
+            26097,
+            26097,
+            26097,
+            26097,
+            26097
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 6099041,
+        "median": 4812563.0,
+        "metric": "elapsed_ns",
+        "min": 4695666,
+        "n": 10,
+        "pass_medians": [
+          5597708,
+          4752250
+        ],
+        "q1": 4750156.0,
+        "q3": 5420614.25,
+        "samples": [
+          [
+            6099041,
+            5597708,
+            4695666,
+            5810458,
+            4809084
+          ],
+          [
+            4816042,
+            4735167,
+            4752250,
+            4749458,
+            4889333
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 36873,
+        "median": 36873.0,
+        "metric": "peak_traced_bytes",
+        "min": 36873,
+        "n": 10,
+        "pass_medians": [
+          36873,
+          36873
+        ],
+        "q1": 36873.0,
+        "q3": 36873.0,
+        "samples": [
+          [
+            36873,
+            36873,
+            36873,
+            36873,
+            36873
+          ],
+          [
+            36873,
+            36873,
+            36873,
+            36873,
+            36873
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 26713,
+        "median": 26713.0,
+        "metric": "retained_traced_bytes",
+        "min": 26713,
+        "n": 10,
+        "pass_medians": [
+          26713,
+          26713
+        ],
+        "q1": 26713.0,
+        "q3": 26713.0,
+        "samples": [
+          [
+            26713,
+            26713,
+            26713,
+            26713,
+            26713
+          ],
+          [
+            26713,
+            26713,
+            26713,
+            26713,
+            26713
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 64945334,
+        "median": 60086604.0,
+        "metric": "elapsed_ns",
+        "min": 57822041,
+        "n": 10,
+        "pass_medians": [
+          61027084,
+          58268917
+        ],
+        "q1": 58364729.5,
+        "q3": 61116146.5,
+        "samples": [
+          [
+            61027084,
+            61185584,
+            61145834,
+            59946958,
+            60226250
+          ],
+          [
+            58063375,
+            58652167,
+            58268917,
+            57822041,
+            64945334
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 131649,
+        "median": 131649.0,
+        "metric": "peak_traced_bytes",
+        "min": 131649,
+        "n": 10,
+        "pass_medians": [
+          131649,
+          131649
+        ],
+        "q1": 131649.0,
+        "q3": 131649.0,
+        "samples": [
+          [
+            131649,
+            131649,
+            131649,
+            131649,
+            131649
+          ],
+          [
+            131649,
+            131649,
+            131649,
+            131649,
+            131649
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 74417,
+        "median": 74417.0,
+        "metric": "retained_traced_bytes",
+        "min": 74417,
+        "n": 10,
+        "pass_medians": [
+          74417,
+          74417
+        ],
+        "q1": 74417.0,
+        "q3": 74417.0,
+        "samples": [
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ],
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 64153708,
+        "median": 60885125.5,
+        "metric": "elapsed_ns",
+        "min": 59373625,
+        "n": 10,
+        "pass_medians": [
+          59679625,
+          62963292
+        ],
+        "q1": 59659437.25,
+        "q3": 62656823.25,
+        "samples": [
+          [
+            59679625,
+            59652708,
+            60076834,
+            61737417,
+            59373625
+          ],
+          [
+            64153708,
+            61693417,
+            63730291,
+            62963292,
+            59499959
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 131689,
+        "median": 131689.0,
+        "metric": "peak_traced_bytes",
+        "min": 131689,
+        "n": 10,
+        "pass_medians": [
+          131689,
+          131689
+        ],
+        "q1": 131689.0,
+        "q3": 131689.0,
+        "samples": [
+          [
+            131689,
+            131689,
+            131689,
+            131689,
+            131689
+          ],
+          [
+            131689,
+            131689,
+            131689,
+            131689,
+            131689
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 74417,
+        "median": 74417.0,
+        "metric": "retained_traced_bytes",
+        "min": 74417,
+        "n": 10,
+        "pass_medians": [
+          74417,
+          74417
+        ],
+        "q1": 74417.0,
+        "q3": 74417.0,
+        "samples": [
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ],
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 1012578583,
+        "median": 897989063.0,
+        "metric": "elapsed_ns",
+        "min": 875479625,
+        "n": 10,
+        "pass_medians": [
+          892823291,
+          966848375
+        ],
+        "q1": 893211708.0,
+        "q3": 951796916.75,
+        "samples": [
+          [
+            906642542,
+            892823291,
+            894421292,
+            878836250,
+            875479625
+          ],
+          [
+            984996667,
+            1012578583,
+            894376959,
+            901556834,
+            966848375
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 516929,
+        "median": 516929.0,
+        "metric": "peak_traced_bytes",
+        "min": 516929,
+        "n": 10,
+        "pass_medians": [
+          516929,
+          516929
+        ],
+        "q1": 516929.0,
+        "q3": 516929.0,
+        "samples": [
+          [
+            516929,
+            516929,
+            516929,
+            516929,
+            516929
+          ],
+          [
+            516929,
+            516929,
+            516929,
+            516929,
+            516929
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 239241,
+        "median": 239241.0,
+        "metric": "retained_traced_bytes",
+        "min": 239241,
+        "n": 10,
+        "pass_medians": [
+          239241,
+          239241
+        ],
+        "q1": 239241.0,
+        "q3": 239241.0,
+        "samples": [
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ],
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 969211250,
+        "median": 893869146.0,
+        "metric": "elapsed_ns",
+        "min": 873967791,
+        "n": 10,
+        "pass_medians": [
+          897463333,
+          890853750
+        ],
+        "q1": 883618833.5,
+        "q3": 926729583.25,
+        "samples": [
+          [
+            882216000,
+            897463333,
+            878189708,
+            936485000,
+            968513459
+          ],
+          [
+            969211250,
+            887827334,
+            896884542,
+            890853750,
+            873967791
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 516969,
+        "median": 516969.0,
+        "metric": "peak_traced_bytes",
+        "min": 516969,
+        "n": 10,
+        "pass_medians": [
+          516969,
+          516969
+        ],
+        "q1": 516969.0,
+        "q3": 516969.0,
+        "samples": [
+          [
+            516969,
+            516969,
+            516969,
+            516969,
+            516969
+          ],
+          [
+            516969,
+            516969,
+            516969,
+            516969,
+            516969
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 239241,
+        "median": 239241.0,
+        "metric": "retained_traced_bytes",
+        "min": 239241,
+        "n": 10,
+        "pass_medians": [
+          239241,
+          239241
+        ],
+        "q1": 239241.0,
+        "q3": 239241.0,
+        "samples": [
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ],
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ]
+        ]
+      }
+    ],
+    "current": [
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 733084,
+        "median": 550771.0,
+        "metric": "elapsed_ns",
+        "min": 542084,
+        "n": 10,
+        "pass_medians": [
+          548792,
+          552750
+        ],
+        "q1": 545281.25,
+        "q3": 566541.75,
+        "samples": [
+          [
+            545750,
+            567875,
+            548792,
+            545000,
+            562542
+          ],
+          [
+            700167,
+            542084,
+            733084,
+            545125,
+            552750
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 38425,
+        "median": 38425.0,
+        "metric": "peak_traced_bytes",
+        "min": 38425,
+        "n": 10,
+        "pass_medians": [
+          38425,
+          38425
+        ],
+        "q1": 38425.0,
+        "q3": 38425.0,
+        "samples": [
+          [
+            38425,
+            38425,
+            38425,
+            38425,
+            38425
+          ],
+          [
+            38425,
+            38425,
+            38425,
+            38425,
+            38425
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "replay",
+        "max": 27417,
+        "median": 27417.0,
+        "metric": "retained_traced_bytes",
+        "min": 27417,
+        "n": 10,
+        "pass_medians": [
+          27417,
+          27417
+        ],
+        "q1": 27417.0,
+        "q3": 27417.0,
+        "samples": [
+          [
+            27417,
+            27417,
+            27417,
+            27417,
+            27417
+          ],
+          [
+            27417,
+            27417,
+            27417,
+            27417,
+            27417
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 880125,
+        "median": 646083.5,
+        "metric": "elapsed_ns",
+        "min": 636500,
+        "n": 10,
+        "pass_medians": [
+          643042,
+          654833
+        ],
+        "q1": 642885.25,
+        "q3": 815021.0,
+        "samples": [
+          [
+            643042,
+            648834,
+            640666,
+            872500,
+            642833
+          ],
+          [
+            643333,
+            868417,
+            880125,
+            636500,
+            654833
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 39921,
+        "median": 39921.0,
+        "metric": "peak_traced_bytes",
+        "min": 39921,
+        "n": 10,
+        "pass_medians": [
+          39921,
+          39921
+        ],
+        "q1": 39921.0,
+        "q3": 39921.0,
+        "samples": [
+          [
+            39921,
+            39921,
+            39921,
+            39921,
+            39921
+          ],
+          [
+            39921,
+            39921,
+            39921,
+            39921,
+            39921
+          ]
+        ]
+      },
+      {
+        "events": 130,
+        "group": "verified_resume",
+        "max": 28873,
+        "median": 28873.0,
+        "metric": "retained_traced_bytes",
+        "min": 28873,
+        "n": 10,
+        "pass_medians": [
+          28873,
+          28873
+        ],
+        "q1": 28873.0,
+        "q3": 28873.0,
+        "samples": [
+          [
+            28873,
+            28873,
+            28873,
+            28873,
+            28873
+          ],
+          [
+            28873,
+            28873,
+            28873,
+            28873,
+            28873
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 4175667,
+        "median": 2680416.5,
+        "metric": "elapsed_ns",
+        "min": 2070167,
+        "n": 10,
+        "pass_medians": [
+          2909458,
+          2071458
+        ],
+        "q1": 2104416.25,
+        "q3": 2906260.25,
+        "samples": [
+          [
+            2581542,
+            4175667,
+            3367625,
+            2896667,
+            2909458
+          ],
+          [
+            2071458,
+            2779291,
+            2071333,
+            2203291,
+            2070167
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 134121,
+        "median": 134121.0,
+        "metric": "peak_traced_bytes",
+        "min": 134121,
+        "n": 10,
+        "pass_medians": [
+          134121,
+          134121
+        ],
+        "q1": 134121.0,
+        "q3": 134121.0,
+        "samples": [
+          [
+            134121,
+            134121,
+            134121,
+            134121,
+            134121
+          ],
+          [
+            134121,
+            134121,
+            134121,
+            134121,
+            134121
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "replay",
+        "max": 74417,
+        "median": 74417.0,
+        "metric": "retained_traced_bytes",
+        "min": 74417,
+        "n": 10,
+        "pass_medians": [
+          74417,
+          74417
+        ],
+        "q1": 74417.0,
+        "q3": 74417.0,
+        "samples": [
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ],
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 3541458,
+        "median": 2631125.0,
+        "metric": "elapsed_ns",
+        "min": 2366125,
+        "n": 10,
+        "pass_medians": [
+          3325167,
+          2410916
+        ],
+        "q1": 2398166.0,
+        "q3": 3307687.75,
+        "samples": [
+          [
+            3541458,
+            3485875,
+            3325167,
+            2393916,
+            2547583
+          ],
+          [
+            2381375,
+            3255250,
+            2714667,
+            2366125,
+            2410916
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 134161,
+        "median": 134161.0,
+        "metric": "peak_traced_bytes",
+        "min": 134161,
+        "n": 10,
+        "pass_medians": [
+          134161,
+          134161
+        ],
+        "q1": 134161.0,
+        "q3": 134161.0,
+        "samples": [
+          [
+            134161,
+            134161,
+            134161,
+            134161,
+            134161
+          ],
+          [
+            134161,
+            134161,
+            134161,
+            134161,
+            134161
+          ]
+        ]
+      },
+      {
+        "events": 514,
+        "group": "verified_resume",
+        "max": 74417,
+        "median": 74417.0,
+        "metric": "retained_traced_bytes",
+        "min": 74417,
+        "n": 10,
+        "pass_medians": [
+          74417,
+          74417
+        ],
+        "q1": 74417.0,
+        "q3": 74417.0,
+        "samples": [
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ],
+          [
+            74417,
+            74417,
+            74417,
+            74417,
+            74417
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 13027000,
+        "median": 10128229.0,
+        "metric": "elapsed_ns",
+        "min": 9727334,
+        "n": 10,
+        "pass_medians": [
+          11157584,
+          9897292
+        ],
+        "q1": 9856417.0,
+        "q3": 10916125.5,
+        "samples": [
+          [
+            11157584,
+            12244125,
+            10175250,
+            13027000,
+            9727334
+          ],
+          [
+            10191750,
+            9833792,
+            9842792,
+            9897292,
+            10081208
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 525545,
+        "median": 525545.0,
+        "metric": "peak_traced_bytes",
+        "min": 525545,
+        "n": 10,
+        "pass_medians": [
+          525545,
+          525545
+        ],
+        "q1": 525545.0,
+        "q3": 525545.0,
+        "samples": [
+          [
+            525545,
+            525545,
+            525545,
+            525545,
+            525545
+          ],
+          [
+            525545,
+            525545,
+            525545,
+            525545,
+            525545
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "replay",
+        "max": 239241,
+        "median": 239241.0,
+        "metric": "retained_traced_bytes",
+        "min": 239241,
+        "n": 10,
+        "pass_medians": [
+          239241,
+          239241
+        ],
+        "q1": 239241.0,
+        "q3": 239241.0,
+        "samples": [
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ],
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 14118500,
+        "median": 11481521.0,
+        "metric": "elapsed_ns",
+        "min": 10861334,
+        "n": 10,
+        "pass_medians": [
+          11656000,
+          11072959
+        ],
+        "q1": 11000458.75,
+        "q3": 12313343.5,
+        "samples": [
+          [
+            11656000,
+            11347833,
+            14118500,
+            12532458,
+            10976292
+          ],
+          [
+            11615209,
+            10917667,
+            13114208,
+            11072959,
+            10861334
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 525585,
+        "median": 525585.0,
+        "metric": "peak_traced_bytes",
+        "min": 525585,
+        "n": 10,
+        "pass_medians": [
+          525585,
+          525585
+        ],
+        "q1": 525585.0,
+        "q3": 525585.0,
+        "samples": [
+          [
+            525585,
+            525585,
+            525585,
+            525585,
+            525585
+          ],
+          [
+            525585,
+            525585,
+            525585,
+            525585,
+            525585
+          ]
+        ]
+      },
+      {
+        "events": 2050,
+        "group": "verified_resume",
+        "max": 239241,
+        "median": 239241.0,
+        "metric": "retained_traced_bytes",
+        "min": 239241,
+        "n": 10,
+        "pass_medians": [
+          239241,
+          239241
+        ],
+        "q1": 239241.0,
+        "q3": 239241.0,
+        "samples": [
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ],
+          [
+            239241,
+            239241,
+            239241,
+            239241,
+            239241
+          ]
+        ]
+      }
+    ]
+  },
+  "synthetic": true,
+  "trees": {
+    "after": {
+      "changes": [
+        "?? demos/scaling.py"
+      ],
+      "commit": "62b02b202ab5b9d1365a2057791ed7d4c819e8d6",
+      "dirty": true
+    },
+    "before": {
+      "changes": [],
+      "commit": "4a9fe77f838a0fc7a591b84632e8eb24dac66be9",
+      "dirty": false
+    },
+    "current": {
+      "changes": [],
+      "commit": "fc428936d60314a6f61c2f8027bca35181eb5de4",
+      "dirty": false
+    }
+  },
+  "warmup": "one discarded pass with --repeats 1 per tree before the measured passes"
+}

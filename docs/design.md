@@ -139,7 +139,8 @@ coordinated edits to both inputs cannot be distinguished from a new valid trace.
 Changing a prefix while keeping the original snapshot is rejected, even if the
 changed events happen to produce the same observations. Snapshots are not a
 substitute for preserving the prefix. Restart is not constant-time: prefix
-verification replays all its events and each append copies accumulated state.
+verification replays all its events, and each append still copies the history
+maps that its event can change ([append staging](../experiments/append-staging.md)).
 
 Each `append` is atomic: validation and lifecycle changes happen on a detached
 candidate before state/hash/count are committed. A rejected event leaves the

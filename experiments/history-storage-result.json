@@ -7,8 +7,8 @@
           "append_allocations": {
             "medians": {
               "database_bytes": 0,
-              "peak_traced_bytes": 32033,
-              "retained_traced_bytes": 24156,
+              "peak_traced_bytes": 22870,
+              "retained_traced_bytes": 21560,
               "sidecar_bytes": 0
             },
             "samples": [
@@ -18,27 +18,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 32033,
+                "peak_traced_bytes": 22870,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 24156,
+                "retained_traced_bytes": 21560,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -54,27 +54,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 32033,
+                "peak_traced_bytes": 22870,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 24156,
+                "retained_traced_bytes": 21560,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -90,27 +90,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 32033,
+                "peak_traced_bytes": 22870,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 24156,
+                "retained_traced_bytes": 21560,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -125,25 +125,25 @@
           "append_time": {
             "medians": {
               "database_bytes": 0,
-              "elapsed_ns": 7397200,
+              "elapsed_ns": 473750,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 7171000,
+                "elapsed_ns": 476125,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -153,8 +153,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -167,18 +167,18 @@
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 7397200,
+                "elapsed_ns": 465375,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -188,8 +188,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -202,18 +202,18 @@
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 8078800,
+                "elapsed_ns": 473750,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -223,8 +223,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -239,8 +239,8 @@
           "report_allocations": {
             "medians": {
               "database_bytes": 0,
-              "peak_traced_bytes": 23017,
-              "retained_traced_bytes": 15625,
+              "peak_traced_bytes": 22585,
+              "retained_traced_bytes": 15193,
               "sidecar_bytes": 0
             },
             "samples": [
@@ -250,27 +250,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 23017,
+                "peak_traced_bytes": 22585,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 15625,
+                "retained_traced_bytes": 15193,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -286,27 +286,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 23017,
+                "peak_traced_bytes": 22585,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 15625,
+                "retained_traced_bytes": 15193,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -322,27 +322,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 23017,
+                "peak_traced_bytes": 22585,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 15625,
+                "retained_traced_bytes": 15193,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -358,39 +358,39 @@
         "sqlite": {
           "append_allocations": {
             "medians": {
-              "database_bytes": 40960,
-              "peak_traced_bytes": 23676,
-              "retained_traced_bytes": 18548,
+              "database_bytes": 45056,
+              "peak_traced_bytes": 23248,
+              "retained_traced_bytes": 18072,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
+                "database_bytes": 45056,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 23676,
+                "peak_traced_bytes": 23248,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 18548,
+                "retained_traced_bytes": 18072,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -407,31 +407,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
+                "database_bytes": 45056,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 23676,
+                "peak_traced_bytes": 23248,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 18548,
+                "retained_traced_bytes": 18072,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -448,31 +448,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
+                "database_bytes": 45056,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 23676,
+                "peak_traced_bytes": 23248,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 18548,
+                "retained_traced_bytes": 18072,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -491,26 +491,26 @@
           },
           "append_time": {
             "medians": {
-              "database_bytes": 40960,
-              "elapsed_ns": 1133163900,
+              "database_bytes": 45056,
+              "elapsed_ns": 23345667,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
-                "elapsed_ns": 1133163900,
+                "database_bytes": 45056,
+                "elapsed_ns": 23345667,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -520,8 +520,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -538,19 +538,19 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
-                "elapsed_ns": 1105756000,
+                "database_bytes": 45056,
+                "elapsed_ns": 23699375,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -560,8 +560,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -578,19 +578,19 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
-                "elapsed_ns": 1355305500,
+                "database_bytes": 45056,
+                "elapsed_ns": 22674209,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -600,8 +600,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -620,39 +620,39 @@
           },
           "report_allocations": {
             "medians": {
-              "database_bytes": 40960,
-              "peak_traced_bytes": 33053,
-              "retained_traced_bytes": 32541,
+              "database_bytes": 45056,
+              "peak_traced_bytes": 32557,
+              "retained_traced_bytes": 32141,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
+                "database_bytes": 45056,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 33053,
+                "peak_traced_bytes": 32557,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 32541,
+                "retained_traced_bytes": 32141,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -669,31 +669,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
+                "database_bytes": 45056,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 33053,
+                "peak_traced_bytes": 32557,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 32541,
+                "retained_traced_bytes": 32141,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -710,31 +710,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 40960,
+                "database_bytes": 45056,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 33053,
+                "peak_traced_bytes": 32557,
                 "protocol_version": 1,
                 "report_sha256": "44b6c798767ed2a32f9b8abefa19c94f20af8b1740f8ef1b40c18becee755991",
-                "retained_traced_bytes": 32541,
+                "retained_traced_bytes": 32141,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -770,8 +770,8 @@
           "append_allocations": {
             "medians": {
               "database_bytes": 0,
-              "peak_traced_bytes": 118171,
-              "retained_traced_bytes": 67764,
+              "peak_traced_bytes": 64540,
+              "retained_traced_bytes": 60688,
               "sidecar_bytes": 0
             },
             "samples": [
@@ -781,27 +781,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 118171,
+                "peak_traced_bytes": 64540,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 67764,
+                "retained_traced_bytes": 60688,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -817,27 +817,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 118171,
+                "peak_traced_bytes": 64540,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 67764,
+                "retained_traced_bytes": 60688,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -853,27 +853,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 118171,
+                "peak_traced_bytes": 64540,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 67764,
+                "retained_traced_bytes": 60688,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -888,25 +888,25 @@
           "append_time": {
             "medians": {
               "database_bytes": 0,
-              "elapsed_ns": 95274100,
+              "elapsed_ns": 1788375,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 95274100,
+                "elapsed_ns": 1780834,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -916,8 +916,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -930,18 +930,18 @@
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 89432000,
+                "elapsed_ns": 2128458,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -951,8 +951,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -965,18 +965,18 @@
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 98294800,
+                "elapsed_ns": 1788375,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -986,8 +986,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1002,8 +1002,8 @@
           "report_allocations": {
             "medians": {
               "database_bytes": 0,
-              "peak_traced_bytes": 84073,
-              "retained_traced_bytes": 57225,
+              "peak_traced_bytes": 82873,
+              "retained_traced_bytes": 56025,
               "sidecar_bytes": 0
             },
             "samples": [
@@ -1013,27 +1013,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 84073,
+                "peak_traced_bytes": 82873,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 57225,
+                "retained_traced_bytes": 56025,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1049,27 +1049,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 84073,
+                "peak_traced_bytes": 82873,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 57225,
+                "retained_traced_bytes": 56025,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1085,27 +1085,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 84073,
+                "peak_traced_bytes": 82873,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 57225,
+                "retained_traced_bytes": 56025,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1121,39 +1121,39 @@
         "sqlite": {
           "append_allocations": {
             "medians": {
-              "database_bytes": 69632,
-              "peak_traced_bytes": 24012,
-              "retained_traced_bytes": 18436,
+              "database_bytes": 73728,
+              "peak_traced_bytes": 23584,
+              "retained_traced_bytes": 17864,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
+                "database_bytes": 73728,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 24012,
+                "peak_traced_bytes": 23584,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 18436,
+                "retained_traced_bytes": 17864,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1170,31 +1170,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
+                "database_bytes": 73728,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 24012,
+                "peak_traced_bytes": 23584,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 18436,
+                "retained_traced_bytes": 17864,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1211,31 +1211,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
+                "database_bytes": 73728,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 24012,
+                "peak_traced_bytes": 23584,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 18436,
+                "retained_traced_bytes": 17864,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1254,26 +1254,26 @@
           },
           "append_time": {
             "medians": {
-              "database_bytes": 69632,
-              "elapsed_ns": 4881759800,
+              "database_bytes": 73728,
+              "elapsed_ns": 90774292,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
-                "elapsed_ns": 4909298200,
+                "database_bytes": 73728,
+                "elapsed_ns": 90774292,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -1283,8 +1283,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1301,19 +1301,19 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
-                "elapsed_ns": 4237816400,
+                "database_bytes": 73728,
+                "elapsed_ns": 92544542,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -1323,8 +1323,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1341,19 +1341,19 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
-                "elapsed_ns": 4881759800,
+                "database_bytes": 73728,
+                "elapsed_ns": 89642875,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -1363,8 +1363,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1383,39 +1383,39 @@
           },
           "report_allocations": {
             "medians": {
-              "database_bytes": 69632,
-              "peak_traced_bytes": 122004,
-              "retained_traced_bytes": 120077,
+              "database_bytes": 73728,
+              "peak_traced_bytes": 121236,
+              "retained_traced_bytes": 119261,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
+                "database_bytes": 73728,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 122004,
+                "peak_traced_bytes": 121236,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 120077,
+                "retained_traced_bytes": 119261,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1432,31 +1432,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
+                "database_bytes": 73728,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 122004,
+                "peak_traced_bytes": 121236,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 120077,
+                "retained_traced_bytes": 119261,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1473,31 +1473,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 69632,
+                "database_bytes": 73728,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 122004,
+                "peak_traced_bytes": 121236,
                 "protocol_version": 1,
                 "report_sha256": "887543472cdc5da9a8f98ffd86f11c7df06ebd6ec390b9fd2b5588162de26152",
-                "retained_traced_bytes": 120077,
+                "retained_traced_bytes": 119261,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1533,8 +1533,8 @@
           "append_allocations": {
             "medians": {
               "database_bytes": 0,
-              "peak_traced_bytes": 462236,
-              "retained_traced_bytes": 211196,
+              "peak_traced_bytes": 223005,
+              "retained_traced_bytes": 209424,
               "sidecar_bytes": 0
             },
             "samples": [
@@ -1544,27 +1544,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 462236,
+                "peak_traced_bytes": 223005,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 211196,
+                "retained_traced_bytes": 209424,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1580,27 +1580,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 462236,
+                "peak_traced_bytes": 223005,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 211196,
+                "retained_traced_bytes": 209424,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1616,27 +1616,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 462236,
+                "peak_traced_bytes": 223005,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 211196,
+                "retained_traced_bytes": 209424,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1651,25 +1651,25 @@
           "append_time": {
             "medians": {
               "database_bytes": 0,
-              "elapsed_ns": 1301883500,
+              "elapsed_ns": 8885625,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 1289017600,
+                "elapsed_ns": 8844542,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -1679,8 +1679,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1693,18 +1693,18 @@
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 1308116100,
+                "elapsed_ns": 8885625,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -1714,8 +1714,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1728,18 +1728,18 @@
               {
                 "backend": "memory",
                 "database_bytes": 0,
-                "elapsed_ns": 1301883500,
+                "elapsed_ns": 9548833,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -1749,8 +1749,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1765,8 +1765,8 @@
           "report_allocations": {
             "medians": {
               "database_bytes": 0,
-              "peak_traced_bytes": 329833,
-              "retained_traced_bytes": 224393,
+              "peak_traced_bytes": 325561,
+              "retained_traced_bytes": 220121,
               "sidecar_bytes": 0
             },
             "samples": [
@@ -1776,27 +1776,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 329833,
+                "peak_traced_bytes": 325561,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 224393,
+                "retained_traced_bytes": 220121,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1812,27 +1812,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 329833,
+                "peak_traced_bytes": 325561,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 224393,
+                "retained_traced_bytes": 220121,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1848,27 +1848,27 @@
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 329833,
+                "peak_traced_bytes": 325561,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 224393,
+                "retained_traced_bytes": 220121,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": null,
                 "validated": true,
@@ -1884,39 +1884,39 @@
         "sqlite": {
           "append_allocations": {
             "medians": {
-              "database_bytes": 167936,
-              "peak_traced_bytes": 24140,
-              "retained_traced_bytes": 17284,
+              "database_bytes": 180224,
+              "peak_traced_bytes": 23616,
+              "retained_traced_bytes": 16712,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
+                "database_bytes": 180224,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 24140,
+                "peak_traced_bytes": 23616,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 17284,
+                "retained_traced_bytes": 16712,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1933,31 +1933,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
+                "database_bytes": 180224,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 24140,
+                "peak_traced_bytes": 23616,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 17284,
+                "retained_traced_bytes": 16712,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -1974,31 +1974,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
+                "database_bytes": 180224,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_allocations",
-                "peak_traced_bytes": 24140,
+                "peak_traced_bytes": 23616,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 17284,
+                "retained_traced_bytes": 16712,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2017,26 +2017,26 @@
           },
           "append_time": {
             "medians": {
-              "database_bytes": 167936,
-              "elapsed_ns": 22240653300,
+              "database_bytes": 180224,
+              "elapsed_ns": 394084083,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
-                "elapsed_ns": 13140263500,
+                "database_bytes": 180224,
+                "elapsed_ns": 381924125,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -2046,8 +2046,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2064,19 +2064,19 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
-                "elapsed_ns": 22240653300,
+                "database_bytes": 180224,
+                "elapsed_ns": 394084083,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -2086,8 +2086,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2104,19 +2104,19 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
-                "elapsed_ns": 23561084500,
+                "database_bytes": 180224,
+                "elapsed_ns": 411369584,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "append_time",
@@ -2126,8 +2126,8 @@
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2146,39 +2146,39 @@
           },
           "report_allocations": {
             "medians": {
-              "database_bytes": 167936,
-              "peak_traced_bytes": 482132,
-              "retained_traced_bytes": 471181,
+              "database_bytes": 180224,
+              "peak_traced_bytes": 479828,
+              "retained_traced_bytes": 468829,
               "sidecar_bytes": 0
             },
             "samples": [
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
+                "database_bytes": 180224,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 482132,
+                "peak_traced_bytes": 479828,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 471181,
+                "retained_traced_bytes": 468829,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2195,31 +2195,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
+                "database_bytes": 180224,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 482132,
+                "peak_traced_bytes": 479828,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 471181,
+                "retained_traced_bytes": 468829,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2236,31 +2236,31 @@
               },
               {
                 "backend": "sqlite",
-                "database_bytes": 167936,
+                "database_bytes": 180224,
                 "environment": {
                   "gc_enabled": true,
                   "implementation": "CPython",
-                  "logical_cpus": 32,
-                  "machine": "AMD64",
-                  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-                  "python": "3.14.5",
-                  "python_compiler": "MSC v.1944 64 bit (AMD64)",
-                  "release": "11",
-                  "sqlite_version": "3.50.4",
-                  "system": "Windows",
+                  "logical_cpus": 12,
+                  "machine": "arm64",
+                  "processor": "arm",
+                  "python": "3.12.16",
+                  "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+                  "release": "27.2.0",
+                  "sqlite_version": "3.55.0",
+                  "system": "Darwin",
                   "timer": "perf_counter_ns"
                 },
                 "measurement": "report_allocations",
-                "peak_traced_bytes": 482132,
+                "peak_traced_bytes": 479828,
                 "protocol_version": 1,
                 "report_sha256": "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7",
-                "retained_traced_bytes": 471181,
+                "retained_traced_bytes": 468829,
                 "sidecar_bytes": 0,
                 "sources": {
                   "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
                   "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-                  "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-                  "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+                  "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+                  "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
                 },
                 "sqlite_pragmas": {
                   "cache_size": -2048,
@@ -2294,26 +2294,26 @@
   "environment": {
     "gc_enabled": true,
     "implementation": "CPython",
-    "logical_cpus": 32,
-    "machine": "AMD64",
-    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-    "python": "3.14.5",
-    "python_compiler": "MSC v.1944 64 bit (AMD64)",
-    "release": "11",
-    "sqlite_version": "3.50.4",
-    "system": "Windows",
+    "logical_cpus": 12,
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.12.16",
+    "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+    "release": "27.2.0",
+    "sqlite_version": "3.55.0",
+    "system": "Darwin",
     "timer": "perf_counter_ns"
   },
   "passed": true,
   "protocol_version": 1,
   "pythonhashseed": "0",
-  "recorded_at_utc": "2026-10-22T15:53:15.258840+00:00",
+  "recorded_at_utc": "2026-12-21T11:51:33.784878+00:00",
   "repeats": 3,
   "sources": {
     "demos/history_storage.py": "f1d5dd83d806f21729364b9a894b1f82f8b15aa24b78216d1d0f8b8c6d1d20ce",
     "demos/scaling.py": "398157ee07eca66e77e6fb43ac83f4614f7fb5cdc59f8b9105b417c42b6b89e9",
-    "weasley_trace_replay/replay.py": "243d124ed92590a22f89c2cd231abe44a54019758c7f6acab3011849873bc519",
-    "weasley_trace_replay/sqlite_history.py": "dd5f8debb49a32e981439a08a3e05e999606becc100e956f9dd65258142e3000"
+    "weasley_trace_replay/replay.py": "ebd2695dbffb3effc7b40de1adac6d1800758f879fa2dc58f700af629b3c3fad",
+    "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2"
   },
   "worker_timeout_seconds": 120
 }

@@ -18,9 +18,10 @@ python -m unittest discover -s tests -p test_scaling.py -v
 The first command runs 36 serial worker processes: three sizes, two operations,
 three repeats, and separate timing/allocation passes. `--actors` defaults to 4,
 `--calls` to 2, and `--timeout` to 120 seconds per worker. Larger dimensions are
-explicit opt-ins and may be expensive; the current replay implementation copies
-accumulated state on every append. No dependency installation, provider call,
-network access, or runtime integration is needed.
+explicit opt-ins and may be expensive; replay still retains all history and
+copies the history maps an append changes (see [append staging](append-staging.md)).
+No dependency installation, provider call, network access, or runtime
+integration is needed.
 
 ## Synthetic history
 
@@ -102,24 +103,37 @@ it does not enforce machine-dependent latency/allocation numbers.
 [scaling-result.json](scaling-result.json) contains an observed run, including
 Python/OS/architecture/processor, normalized benchmark and replay source hashes,
 UTC recording time, workload/report fingerprints, raw samples, and medians.
-The replay implementation baseline is main commit
-`312ef8123da46f4f56e7f323d226de2adb94ced5`; this evaluator changes no production
-replay code. Repeating the command should reproduce workload/report fingerprints,
-not timing or allocation values byte-for-byte. The result file is evidence, not
-a golden performance fixture.
+This evaluator changes no production replay code. Repeating the command should
+reproduce workload/report fingerprints, not timing or allocation values
+byte-for-byte. The result file is evidence, not a golden performance fixture.
 
-The recorded run used Windows 11, CPython 3.14.5 (MSC v.1944, AMD64), and an
-Intel Family 6 Model 183 processor with 32 reported logical CPUs. Medians of the
-three independent samples per cell were:
+The current file was recorded on 2026-12-21 for the code at commit
+`fc428936d60314a6f61c2f8027bca35181eb5de4` (`replay_sha256` `ebd2695d…`) with
+`python -m demos.scaling --rounds 4 16 64 --repeats 5`, so each median is over
+5 samples. It is the first measured pass of the `current` tree in
+[the before/after comparison](perf-refresh-2026-12/README.md), which ran a
+discarded warmup pass first. The host was macOS 27.2.1 (arm64) with an Apple M6
+(12 logical CPUs) and CPython 3.12.16, shared with other workloads (1-minute
+load average about 3-4). Medians were:
 
 | Events | Replay time (ms) | Verified resume time (ms) | Replay peak (KiB) | Verified resume peak (KiB) |
 | ---: | ---: | ---: | ---: | ---: |
-| 130 | 6.133 | 5.489 | 35.927 | 36.700 |
-| 514 | 78.987 | 79.293 | 129.950 | 129.989 |
-| 2,050 | 1,106.172 | 1,185.004 | 509.200 | 509.239 |
+| 130 | 0.549 | 0.643 | 37.524 | 38.985 |
+| 514 | 2.909 | 3.325 | 130.978 | 131.017 |
+| 2,050 | 11.158 | 11.656 | 513.228 | 513.267 |
+
+The first version of this file (2026-10-22, Windows 11, CPython 3.14.5, three
+samples per cell) measured the replay implementation of main commit
+`312ef8123da46f4f56e7f323d226de2adb94ced5`, before the selective-staging change
+`62b02b2`. It recorded 1,106.172 ms for 2,050-event replay; that file remains in
+the git history at commit `86fe8b5`. The
+[before/after comparison](perf-refresh-2026-12/README.md) re-measured that
+replay code, `62b02b2` alone and the current code in one session on the macOS
+host: the median 2,050-event replay took 898 ms before `62b02b2` and 10.0 ms
+after it (n = 10 each), with nearly unchanged traced allocation peaks.
 
 Peak values use the allocation scope above, not total resident memory. The
-observed costs grow with retained history on this host. Three samples on a shared
+observed costs grow with retained history on this host. Five samples on a shared
 machine do not establish confidence intervals or a significant difference between
 the two operations; the raw samples and setup asymmetry matter.
 
