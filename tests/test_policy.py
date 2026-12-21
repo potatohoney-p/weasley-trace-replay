@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from weasley_trace_replay import (TraceError, compare, compare_with_policy, read_events,
-                                  read_policy, replay, validate_policy)
+                                  read_policy, replay, validate_policy)  # noqa: F401 (public export)
 from weasley_trace_replay.__main__ import main
 
 ROOT = Path(__file__).resolve().parents[1]

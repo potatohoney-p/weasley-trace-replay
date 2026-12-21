@@ -1,5 +1,7 @@
 # Weasley Trace Replay
 
+[![Offline replay checks](https://github.com/potatohoney-p/weasley-trace-replay/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/potatohoney-p/weasley-trace-replay/actions/workflows/test.yml?query=branch%3Amain)
+
 Offline lifecycle replay and differential testing for multi-agent traces.
 Reconstruct what completed, failed, or remained unfinished; compare two runs
 without executing a model or repeating a tool side effect.
@@ -207,8 +209,10 @@ interleaving experiment and an installed-wheel check on pull requests, on every
 push to `main` and on manual dispatch, on Ubuntu and Windows with Python 3.11 and
 3.14. A separate CI job
 measures line and branch coverage of the library; one local measurement found
-98.12% across 205 unit tests ([coverage record](experiments/coverage.md)). No
-linter or type checker is configured.
+98.12% across 205 unit tests ([coverage record](experiments/coverage.md)). A lint
+job runs ruff with the pyflakes and pycodestyle error rules selected in
+`pyproject.toml`. No type checker is configured yet: mypy with default settings
+does not pass on the library ([static checks](experiments/coverage.md#static-checks)).
 
 See [the contract and design rationale](docs/design.md),
 [the reproducible experiment](experiments/README.md), and [roadmap](ROADMAP.md).

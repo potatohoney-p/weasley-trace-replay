@@ -15,3 +15,14 @@ weasley-trace-replay = "weasley_trace_replay.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["weasley_trace_replay*"]
+
+[tool.ruff.lint]
+# Pyflakes (F) plus pycodestyle's E4, E7 and E9 error classes. Formatting and
+# opinionated style rules are not enforced. CI pins the ruff version.
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+# Compact one-line assertions in tests and the benchmark's operation lambdas
+# are a deliberate local style, not defects.
+"tests/*" = ["E701", "E702", "E731"]
+"demos/*" = ["E731"]

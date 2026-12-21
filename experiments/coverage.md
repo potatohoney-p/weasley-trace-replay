@@ -42,3 +42,22 @@ CI repeats the measurement in the `coverage` job of
 Python 3.14, the same commands) and writes the table to the job summary. No
 coverage threshold fails the build. coverage.py is installed only in that CI job;
 the package keeps no runtime dependencies.
+
+## Static checks
+
+Recorded on 2026-12-21 on macOS 27.2.1 (arm64, Apple M6) with CPython 3.12.16,
+in a separate virtual environment, at commit `90182946b8f2eeaee339f5551250d1c8fa6adc47`
+plus the ruff configuration added in the same commit as this section.
+
+| Tool | Command | Result |
+| --- | --- | --- |
+| ruff 0.17.8 | `python -m ruff check .` with the `[tool.ruff.lint]` rules in [`pyproject.toml`](../pyproject.toml) (pyflakes `F`, pycodestyle `E4`/`E7`/`E9`; tests and demos may use one-line compound statements and lambdas) | passes; the `lint` CI job runs the same command |
+| mypy 2.5.0 | `python -m mypy weasley_trace_replay` (default settings) | 48 errors in 6 of 9 library files, mostly optional SQLite connections (`union-attr`) and missing annotations on empty containers (`var-annotated`); not added to CI |
+
+ruff 0.17.8 without a project configuration selects a broader default rule set
+and reports 132 findings across the repository. The most frequent are style
+and import-order rules (`C408`: 54, `I001`: 27) and `B023` (21 closures over
+loop variables, all in demos, experiments and tests; none in the library). The
+narrower selection above covers the error classes that point to defects
+(undefined or unused names, syntax and statement errors) without restyling the
+code. Reviewing the `B023` sites and a type-checking gate remain follow-up work.
