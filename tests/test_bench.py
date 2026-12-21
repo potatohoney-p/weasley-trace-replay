@@ -5,9 +5,13 @@ These tests check the harness, not machine-dependent timing numbers.
 
 import copy
 import json
+import os
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import tempfile
+import unicodedata
 import unittest
 from unittest.mock import patch
 
@@ -185,12 +189,58 @@ class OutputTests(unittest.TestCase):
         self.assertIsNone(re.search(r"(/Users/|/home/|[A-Za-z]:\\|/tmp/|/private/)", text))
 
     def test_dirty_flag_ignores_only_generated_outputs(self):
-        status = " M bench/RESULTS.md\n M bench/results/timing.json\n?? snapshot.json\n"
+        status = " M bench/RESULTS.md\0 M bench/results/timing.json\0?? snapshot.json\0"
         with patch.object(environment, "_git", side_effect=["c" * 40 + "\n", status]):
             state = environment.git_state()
         self.assertEqual(state, {"commit": "c" * 40, "dirty": True, "changed_paths": ["snapshot.json"]})
-        with patch.object(environment, "_git", side_effect=["c" * 40 + "\n", " M bench/RESULTS.md\n"]):
+        with patch.object(environment, "_git", side_effect=["c" * 40 + "\n", " M bench/RESULTS.md\0"]):
             self.assertFalse(environment.git_state()["dirty"])
+
+    def test_dirty_flag_reads_both_paths_of_a_rename(self):
+        # In -z output a rename or copy is "XY NEW\0ORIGINAL\0"; ORIGINAL has no
+        # status prefix, and no path is quoted.
+        status = "R  src/x.py\0bench/results/a.json\0C  b\0a\0?? na\u00efve file.txt\0 M x\0"
+        self.assertEqual(environment.changed_paths(status),
+                         ["src/x.py", "bench/results/a.json", "b", "a", "na\u00efve file.txt", "x"])
+        cases = {"R  bench/results/b.json\0bench/results/a.json\0": (False, []),  # between outputs
+                 "R  src/x.py\0bench/results/a.json\0": (True, ["src/x.py"]),  # output into source
+                 "R  bench/results/a.json\0src/x.py\0": (True, ["src/x.py"])}  # source into outputs
+        for status, (dirty, paths) in cases.items():
+            with self.subTest(status=status), \
+                    patch.object(environment, "_git", side_effect=["c" * 40 + "\n", status]):
+                self.assertEqual(environment.git_state(),
+                                 {"commit": "c" * 40, "dirty": dirty, "changed_paths": paths})
+
+    @unittest.skipUnless(shutil.which("git"), "git is not installed")
+    def test_dirty_flag_matches_real_git_status(self):
+        # The same cases against a real repository, so the parser is checked
+        # against the output of the installed git, not only against strings.
+        clean_environment = {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, clean_environment, clear=True):
+            root = Path(directory)
+
+            def git(*args):
+                subprocess.run(["git", "-C", directory, "-c", "user.name=bench-test",
+                                "-c", "user.email=bench-test@example.invalid", "-c", "commit.gpgsign=false",
+                                *args], check=True, capture_output=True)
+
+            git("init", "-q")
+            git("config", "status.renames", "true")
+            (root / "bench" / "results").mkdir(parents=True)
+            (root / "bench" / "results" / "a.json").write_text("{}\n", encoding="utf-8")
+            (root / "keep.py").write_text("x = 1\n", encoding="utf-8")
+            git("add", "-A")
+            git("commit", "-q", "--no-verify", "-m", "fixture")
+            with patch.object(environment, "ROOT", root):
+                self.assertFalse(environment.git_state()["dirty"])
+                git("mv", "bench/results/a.json", "bench/results/b.json")
+                self.assertEqual(environment.git_state()["changed_paths"], [])
+                git("mv", "bench/results/b.json", "x.py")
+                (root / "na\u00efve file.txt").write_text("y\n", encoding="utf-8")
+                state = environment.git_state()
+        self.assertTrue(state["dirty"])
+        self.assertEqual([unicodedata.normalize("NFC", path) for path in state["changed_paths"]],
+                         ["na\u00efve file.txt", "x.py"])
 
     def test_check_reports_each_tampered_or_missing_file(self):
         summary, records = detection.run(bases=2)

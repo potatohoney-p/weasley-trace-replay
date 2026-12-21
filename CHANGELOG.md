@@ -47,6 +47,13 @@ Fixed
   `RESULTS.md` from the recomputed results and the committed `timing.json`,
   requires an exact match, and recomputes every timing statistic from the
   stored samples (`e778a0f`).
+- The benchmark's clean-tree flag parsed `git status --porcelain` lines, so a
+  staged rename whose original path was under `bench/results/` was dropped
+  whole (moving an output file into the source tree left the run marked
+  clean), and non-ASCII paths were recorded in git's quoted form. It now reads
+  `--porcelain=v1 -z`, counts both paths of a rename or copy, and decodes
+  paths as UTF-8. The committed results came from a clean tree and are
+  unchanged.
 - The per-line input limit applies to line content, not to the `\n` or `\r\n`
   terminator, so a line of exactly the limit is accepted everywhere.
 - The incremental-export demo hashes newline-normalized source text, so CRLF

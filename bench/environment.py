@@ -18,21 +18,50 @@ GENERATED = ("bench/RESULTS.md", "bench/results/")
 
 
 def _git(*args: str) -> str | None:
+    # Git writes paths as UTF-8 bytes; the locale encoding (cp1252 on Windows)
+    # would misread them.
     try:
         completed = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True,
-                                   timeout=60, check=False)
+                                   encoding="utf-8", errors="replace", timeout=60, check=False)
     except (OSError, subprocess.SubprocessError):
         return None
     return completed.stdout if completed.returncode == 0 else None
 
 
+def changed_paths(porcelain: str) -> list[str]:
+    """Every path in ``git status --porcelain=v1 -z`` output.
+
+    Entries are ``XY PATH``, separated by NUL and never quoted. A rename or copy
+    (``R`` or ``C`` in XY) is followed by one more field, the original path,
+    which has no XY prefix.
+    """
+    fields = porcelain.split("\0")
+    paths = []
+    index = 0
+    while index < len(fields):
+        entry = fields[index]
+        index += 1
+        if len(entry) < 4:
+            continue
+        paths.append(entry[3:])
+        if "R" in entry[:2] or "C" in entry[:2]:
+            if index < len(fields) and fields[index]:
+                paths.append(fields[index])
+            index += 1
+    return paths
+
+
 def git_state() -> dict:
+    """HEAD and every changed path other than the benchmark's own outputs.
+
+    Both sides of a rename count, so moving a source file into or out of
+    ``bench/results/`` makes the tree dirty.
+    """
     commit = _git("rev-parse", "HEAD")
-    status = _git("status", "--porcelain", "--untracked-files=all")
+    status = _git("status", "--porcelain=v1", "-z", "--untracked-files=all")
     if commit is None or status is None:
         return {"commit": "unknown", "dirty": None, "changed_paths": []}
-    changed = sorted({line[3:] for line in status.splitlines()
-                      if line[3:] and not line[3:].startswith(GENERATED)})
+    changed = sorted({path for path in changed_paths(status) if not path.startswith(GENERATED)})
     return {"commit": commit.strip(), "dirty": bool(changed), "changed_paths": changed}
 
 
