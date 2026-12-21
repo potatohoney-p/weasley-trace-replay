@@ -1,14 +1,37 @@
 [build-system]
-requires = ["setuptools>=68"]
+# SPDX `license` expressions and `license-files` (PEP 639) need setuptools 77;
+# setuptools 76 rejects this [project] table.
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "weasley-trace-replay"
 version = "0.1.0"
 description = "Offline replay and differential testing for content-free agent traces"
+readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "potatohoney-p" }]
+keywords = ["agents", "multi-agent", "tracing", "replay", "differential-testing", "evaluation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/potatohoney-p/weasley-trace-replay"
+Repository = "https://github.com/potatohoney-p/weasley-trace-replay"
+Issues = "https://github.com/potatohoney-p/weasley-trace-replay/issues"
+Changelog = "https://github.com/potatohoney-p/weasley-trace-replay/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/potatohoney-p/weasley-trace-replay/blob/main/docs/usage.md"
 
 [project.scripts]
 weasley-trace-replay = "weasley_trace_replay.__main__:main"
