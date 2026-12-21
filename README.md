@@ -304,11 +304,11 @@ history map before it is applied, which the replay cost table above shows.
   and the one historical episode. No trace from a live agent runtime, including
   the related repositories above, has been captured by this project. There is
   no general log importer.
-- **Only what the contract records can differ.** Prompt text, tool arguments
-  and raw outputs are not part of a trace, so changes confined to them are not
-  detected (the tau2 adapter documents this for argument-only and
-  final-text-only changes). Digests of low-entropy values can be guessed;
-  content minimization is not anonymization.
+- **Only what the contract records can differ.** Prompt and dialogue text never
+  enter a trace, so changes confined to them are not detected. Tool arguments
+  enter only as a digest, in `tau2-recorded-calls-v1`; the historical-episode
+  profile omits them, so argument-only changes are invisible there. Digests of
+  low-entropy values can be guessed; content minimization is not anonymization.
 - **Default comparison ignores some valid changes** (actor-local result order,
   per-step token attribution), as measured above. Use `--actor-traces` when
   they matter.
