@@ -1,0 +1,45 @@
+# Third-party notices
+
+Weasley Trace Replay is licensed under the [MIT License](LICENSE),
+`Copyright (c) 2026 potatohoney-p`. The material listed below comes from third
+parties and keeps its own copyright and license.
+
+## tau2-bench result excerpt (bundled data)
+
+| Item | Value |
+| --- | --- |
+| File in this repository | [`examples/tau2/task46-trial0.json`](examples/tau2/task46-trial0.json) |
+| Upstream project | [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) |
+| Upstream commit | `05736c27219b769d0be507574dd3135010916644` |
+| Upstream file | `data/tau2/results/final/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json` (7,599,444 bytes) |
+| Copyright | `Copyright (c) 2025 Sierra Research` |
+| License | MIT; the full text, byte-identical to upstream `LICENSE` at that commit, is in [`examples/tau2/LICENSE`](examples/tau2/LICENSE) |
+
+The file is a minimized excerpt of one simulation (task 46, trial 0, seed 626729)
+from that result file. It omits 23 declared fields and is otherwise unmodified.
+The source URL, artifact hash, row hashes and the list of omitted fields are
+recorded in [`examples/tau2/provenance.json`](examples/tau2/provenance.json);
+`python -m demos.tau2_compatibility` checks the excerpt against those pinned
+fingerprints. Tests, demos and `weasley_trace_replay/tau2.py` also reuse a few
+short upstream protocol identifiers (a tool-call ID, the tool name
+`transfer_to_human_agents` and the terminal markers such as `###TRANSFER###`) so
+that the adapter can match the recorded episode. No tau2-bench source code is
+included.
+
+The excerpt is example and test data. The built wheel contains only the
+`weasley_trace_replay` package (see `[tool.setuptools.packages.find]` in
+[`pyproject.toml`](pyproject.toml)), so the excerpt is not shipped in it.
+
+## Referenced projects (not bundled)
+
+Two synthetic adapters document lifecycle semantics of the owner's sibling
+repositories. Both repositories are modified forks of third-party MIT projects,
+and the semantics cited by the adapters were written upstream:
+
+| Adapter documentation | Pinned repository | Upstream project | Upstream copyright and license |
+| --- | --- | --- | --- |
+| [docs/subagents-adapter.md](docs/subagents-adapter.md) | `potatohoney-p/weasley-subagents` @ `72901e3` | [nicobailon/pi-subagents](https://github.com/nicobailon/pi-subagents) | `Copyright (c) 2026 Nico Bailon`, MIT |
+| [docs/assistant-adapter.md](docs/assistant-adapter.md) | `potatohoney-p/weasley-assistant` @ `7ebbc03` | [ShenSeanChen/waku-agent](https://github.com/ShenSeanChen/waku-agent) | `Copyright (c) 2026 Sean Chen (ShenSeanChen)`, MIT |
+
+No code or fixtures from these projects are included in this repository. The
+adapter tests use newly written synthetic records.

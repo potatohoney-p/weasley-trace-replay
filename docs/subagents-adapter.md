@@ -21,11 +21,25 @@ Relevant source locations:
   and toolResult.toolCallId pairing. Identity-free toolStart/toolEnd helper events
   are not sufficient for pairing and are deliberately unsupported here.
 
+**Upstream of the pinned source.** weasley-subagents is a modified fork of
+[pi-subagents](https://github.com/nicobailon/pi-subagents) by Nico Bailon
+(MIT License, `Copyright (c) 2026 Nico Bailon`), imported from upstream commit
+`45e65bd3d143b582a380d0fa8f7e366dc3c58c94` (2026-08-01). The lifecycle and message
+semantics cited above were written upstream: the three files exist in pi-subagents
+at that commit, and the cited definitions (`SUBAGENT_LIFECYCLE_ARTIFACT_VERSION = 3`,
+`appendChildEvent`, `subagent.run.completed`, `completedWrite`) are present there.
+At the pin, `src/shared/types.ts` and `test/support/helpers.ts` differ from
+upstream only in brand renaming and line endings or trailing whitespace;
+`subagent-runner.ts` additionally carries a share-link change that does not touch
+the cited definitions. Credit for these semantics belongs to the pi-subagents
+authors.
+
 The fixture in `tests/test_subagents_adapter.py` is newly authored synthetic
 input using those field meanings, not a copied runtime trace or proof that the
 runtime emitted it. Its purpose is to test the adapter and explain its input.
-No upstream implementation or fixture code is bundled. Source evolution requires
-reviewing a new adapter version; this is not a general Pi compatibility claim.
+No code from weasley-subagents or pi-subagents (implementation or fixtures) is
+bundled. Source evolution requires reviewing a new adapter version; this is not
+a general Pi compatibility claim.
 
 Each record must have exactly the following projected fields. Extra fields are
 rejected so raw production logs cannot silently pass through this interface:

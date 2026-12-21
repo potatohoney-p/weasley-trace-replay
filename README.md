@@ -236,7 +236,10 @@ reconstructed step/tool maps grow with the trace. Snapshot reads are capped at
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE). The tau2-bench excerpt in
+`examples/tau2/` is Copyright (c) 2025 Sierra Research under its own MIT license;
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), which also names the
+upstream projects of the sibling repositories referenced by the synthetic adapters.
 
 ## Synthetic Subagents adapter
 

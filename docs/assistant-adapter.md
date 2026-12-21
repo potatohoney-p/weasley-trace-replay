@@ -10,6 +10,16 @@ The observer receives `notify(kind, event)`. A reviewer creates synthetic record
 with `type=kind` and ONLY the fields below. This is an explicit projection, not
 a newly claimed native runtime file format. No automated redaction is provided.
 
+**Upstream of the pinned source.** weasley-assistant is a modified fork of
+[waku-agent](https://github.com/ShenSeanChen/waku-agent) by Sean Chen
+(MIT License, `Copyright (c) 2026 Sean Chen (ShenSeanChen)`), imported from
+upstream commit `dc54a41fd98717883401ff8271909871ebc00777` (2026-07-31). At the
+pin, `weasley_assistant/graph/engine.py` matches upstream `waku/graph/engine.py`
+at that commit apart from the package rename, so the graph engine and its
+`notify(kind, event)` observer protocol described here are waku-agent code.
+Credit for these semantics belongs to the waku-agent authors. No code from
+weasley-assistant or waku-agent is bundled in this repository.
+
 | Type | Retained source fields besides type |
 | --- | --- |
 | graph_start | workflow, nodes |
