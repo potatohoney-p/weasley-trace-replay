@@ -1,0 +1,178 @@
+{
+  "provenance": {
+    "command": "python -m bench",
+    "generated_at_utc": "2026-12-21T12:14:24+00:00",
+    "git": {
+      "changed_paths": [],
+      "commit": "7ee731f3608103fa64d7dfa397f9e21a7caea76a",
+      "dirty": false
+    },
+    "host": {
+      "cpu_model": "Apple M6",
+      "implementation": "CPython",
+      "logical_cpus": 12,
+      "machine": "arm64",
+      "os_version": "27.2.1",
+      "python": "3.12.16",
+      "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+      "release": "27.2.0",
+      "system": "Darwin"
+    },
+    "load_average_at_end": [
+      3.67,
+      5.49,
+      5.81
+    ],
+    "load_average_at_start": [
+      4.97,
+      5.89,
+      5.96
+    ],
+    "seed": 20261221
+  },
+  "results": {
+    "differential_campaign_repeat": {
+      "distinct_cases_sha256": [
+        "a41d429e211eedcf8226a64d56c396576462435b7e787c2d4f557841a9348fbe"
+      ],
+      "runs": 2
+    },
+    "fresh_processes": [
+      {
+        "command": "replay examples/completed.jsonl",
+        "distinct_stdout_sha256": [
+          "b1429c4e7e41a13896cc2d7f89fed2915ea797462a78d079c185ac8e39a84ac1"
+        ],
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_exit_code": 0,
+        "matches_library_rendering": true,
+        "pythonhashseed": [
+          "0",
+          "1",
+          "4242",
+          "random"
+        ]
+      },
+      {
+        "command": "replay examples/interrupted.jsonl --allow-partial",
+        "distinct_stdout_sha256": [
+          "cbbe12ab171c11297c4fd50dc6a8d9a5cf4c78bd8dcfed8cd09c0d9051532de0"
+        ],
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_exit_code": 0,
+        "matches_library_rendering": true,
+        "pythonhashseed": [
+          "0",
+          "1",
+          "4242",
+          "random"
+        ]
+      },
+      {
+        "command": "replay generated/bench-base-00.jsonl",
+        "distinct_stdout_sha256": [
+          "20e0cc9bdb65855f6cf649c072876a178686d1c231d48a0621b09126e8eb4b37"
+        ],
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_exit_code": 0,
+        "matches_library_rendering": true,
+        "pythonhashseed": [
+          "0",
+          "1",
+          "4242",
+          "random"
+        ]
+      },
+      {
+        "command": "replay generated/scaling-2050-events.jsonl",
+        "distinct_stdout_sha256": [
+          "2ab85c8c77559b186e003e9f511e9b5902730e8e4d23f87e455b2370aedc8333"
+        ],
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected_exit_code": 0,
+        "matches_library_rendering": true,
+        "pythonhashseed": [
+          "0",
+          "1",
+          "4242",
+          "random"
+        ]
+      },
+      {
+        "command": "diff examples/completed.jsonl examples/drift.jsonl",
+        "distinct_stdout_sha256": [
+          "ea4b10e40317d4bcf0883bf2dc54cd76c8c0484f216750216d5eddc60a84430b"
+        ],
+        "exit_codes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "expected_exit_code": 1,
+        "matches_library_rendering": true,
+        "pythonhashseed": [
+          "0",
+          "1",
+          "4242",
+          "random"
+        ]
+      }
+    ],
+    "in_process": [
+      {
+        "allow_partial": false,
+        "distinct_report_sha256": [
+          "bff4a08f2b63d1c4a549862292af68995cbbfde79b17d026eca43ebe3e657ac6"
+        ],
+        "input": "examples/completed.jsonl",
+        "runs": 5
+      },
+      {
+        "allow_partial": true,
+        "distinct_report_sha256": [
+          "cdc580aed95aaffb4d84a046df3d48de4fd4a592253a1a4c1efbd5b39d7e7f2d"
+        ],
+        "input": "examples/interrupted.jsonl",
+        "runs": 5
+      },
+      {
+        "allow_partial": false,
+        "distinct_report_sha256": [
+          "1086e5f127d0fc2b270a8c5d7d1cc90d71fef11300d5ead7dc6f6b4aef4ea2f9"
+        ],
+        "input": "generated/bench-base-00.jsonl",
+        "runs": 5
+      },
+      {
+        "allow_partial": false,
+        "distinct_report_sha256": [
+          "9d87a6ed009d577675923bc40c6b459cea3cc948d879488e5e612490aef9f7c7"
+        ],
+        "input": "generated/scaling-2050-events.jsonl",
+        "runs": 5
+      }
+    ],
+    "passed": true
+  }
+}

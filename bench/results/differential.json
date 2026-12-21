@@ -1,0 +1,923 @@
+{
+  "provenance": {
+    "command": "python -m bench",
+    "generated_at_utc": "2026-12-21T12:14:24+00:00",
+    "git": {
+      "changed_paths": [],
+      "commit": "7ee731f3608103fa64d7dfa397f9e21a7caea76a",
+      "dirty": false
+    },
+    "host": {
+      "cpu_model": "Apple M6",
+      "implementation": "CPython",
+      "logical_cpus": 12,
+      "machine": "arm64",
+      "os_version": "27.2.1",
+      "python": "3.12.16",
+      "python_compiler": "Clang 21.0.0 (clang-2100.3.34.2)",
+      "release": "27.2.0",
+      "system": "Darwin"
+    },
+    "load_average_at_end": [
+      3.67,
+      5.49,
+      5.81
+    ],
+    "load_average_at_start": [
+      4.97,
+      5.89,
+      5.96
+    ],
+    "seed": 20261221
+  },
+  "results": {
+    "base_runs": [
+      {
+        "actors": 2,
+        "events": 80,
+        "index": 0,
+        "seed": 4192332105,
+        "sha256": "30c5d5ef28449a667c378375d54a85f2f5ca4cbfae47e2ee173195efc7d534ff"
+      },
+      {
+        "actors": 3,
+        "events": 54,
+        "index": 1,
+        "seed": 150467763,
+        "sha256": "73200a0f4ecf96d8e95cd87d978f59038f4c07053ff8aee5196d868b19a9f47d"
+      },
+      {
+        "actors": 3,
+        "events": 110,
+        "index": 2,
+        "seed": 2256529940,
+        "sha256": "31a42cebbca4c629a14671ecf8a8c07b9d2a7b7f328847097dc63c65695ad016"
+      },
+      {
+        "actors": 4,
+        "events": 114,
+        "index": 3,
+        "seed": 2053992860,
+        "sha256": "ff73b3785263cb23c9641561abef2c13404205c12a1cebf2514f05299ea83148"
+      },
+      {
+        "actors": 2,
+        "events": 70,
+        "index": 4,
+        "seed": 3940031,
+        "sha256": "81a0db9e946e734559a005bfe8f5f9d71953a3eba90bd9f6345de929ce8aee01"
+      },
+      {
+        "actors": 4,
+        "events": 150,
+        "index": 5,
+        "seed": 700263688,
+        "sha256": "91836279f7cafc50a66990dd70bccdfa22fd2a0bcaf4057f71a44dc0abf264c3"
+      },
+      {
+        "actors": 2,
+        "events": 44,
+        "index": 6,
+        "seed": 138938820,
+        "sha256": "93a79a417cb742e387e992e4cf43d87b5c6d82c56bc58f5bad5c03f10670a382"
+      },
+      {
+        "actors": 3,
+        "events": 114,
+        "index": 7,
+        "seed": 3712907423,
+        "sha256": "544193ff8edade566d9bebe80f218d850db19b52b75ad175df495af2fff44da1"
+      },
+      {
+        "actors": 2,
+        "events": 56,
+        "index": 8,
+        "seed": 3581326155,
+        "sha256": "45ea6214bf013cf29a3ebf3e9c1651b4e14f5564e65e2da059ad94e23dd8c9a3"
+      },
+      {
+        "actors": 3,
+        "events": 79,
+        "index": 9,
+        "seed": 2774798447,
+        "sha256": "e7ed88de863b11d700dcf6c4c8cb2c38f64eea345bd2e42ad790707ea3533013"
+      },
+      {
+        "actors": 3,
+        "events": 54,
+        "index": 10,
+        "seed": 3350522357,
+        "sha256": "5ce437403fdba4c71148708cce644cd821c53f9957e95c44cc75d53211187ab8"
+      },
+      {
+        "actors": 3,
+        "events": 112,
+        "index": 11,
+        "seed": 462271358,
+        "sha256": "f403f34116d7aaca8cc5a9f1f4f41deaf1852e742da152fa05c3e86d8e4e2b43"
+      }
+    ],
+    "bases": 12,
+    "cases": {
+      "control": 48,
+      "fault": 360,
+      "ignored_by_design": 48,
+      "invalid": 156
+    },
+    "cases_sha256": "a41d429e211eedcf8226a64d56c396576462435b7e787c2d4f557841a9348fbe",
+    "methods": {
+      "byte_diff": {
+        "control_false_alarm": {
+          "ci95_wilson": [
+            0.6122,
+            0.8508
+          ],
+          "k": 36,
+          "n": 48,
+          "rate": 0.75
+        },
+        "fault_detected": {
+          "ci95_wilson": [
+            0.9894,
+            1.0
+          ],
+          "k": 360,
+          "n": 360,
+          "rate": 1.0
+        },
+        "ignored_by_design_flagged": {
+          "ci95_wilson": [
+            0.9259,
+            1.0
+          ],
+          "k": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "invalid_rejected": {
+          "ci95_wilson": [
+            0.0,
+            0.024
+          ],
+          "k": 0,
+          "n": 156,
+          "rate": 0.0
+        },
+        "invalid_reported_equivalent": {
+          "ci95_wilson": [
+            0.0,
+            0.024
+          ],
+          "k": 0,
+          "n": 156,
+          "rate": 0.0
+        },
+        "verdict_counts": {
+          "control": {
+            "different": 36,
+            "equivalent": 12
+          },
+          "fault": {
+            "different": 360
+          },
+          "ignored_by_design": {
+            "different": 48
+          },
+          "invalid": {
+            "different": 156
+          }
+        }
+      },
+      "outcome_only": {
+        "control_false_alarm": {
+          "ci95_wilson": [
+            0.0,
+            0.0741
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "fault_detected": {
+          "ci95_wilson": [
+            0.1619,
+            0.2444
+          ],
+          "k": 72,
+          "n": 360,
+          "rate": 0.2
+        },
+        "ignored_by_design_flagged": {
+          "ci95_wilson": [
+            0.0,
+            0.0741
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "invalid_rejected": {
+          "ci95_wilson": [
+            0.0,
+            0.024
+          ],
+          "k": 0,
+          "n": 156,
+          "rate": 0.0
+        },
+        "invalid_reported_equivalent": {
+          "ci95_wilson": [
+            0.8704,
+            0.9555
+          ],
+          "k": 144,
+          "n": 156,
+          "rate": 0.9231
+        },
+        "verdict_counts": {
+          "control": {
+            "equivalent": 48
+          },
+          "fault": {
+            "different": 72,
+            "equivalent": 288
+          },
+          "ignored_by_design": {
+            "equivalent": 48
+          },
+          "invalid": {
+            "different": 12,
+            "equivalent": 144
+          }
+        }
+      },
+      "trace_replay": {
+        "control_false_alarm": {
+          "ci95_wilson": [
+            0.0,
+            0.0741
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "fault_detected": {
+          "ci95_wilson": [
+            0.9894,
+            1.0
+          ],
+          "k": 360,
+          "n": 360,
+          "rate": 1.0
+        },
+        "ignored_by_design_flagged": {
+          "ci95_wilson": [
+            0.0,
+            0.0741
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "invalid_rejected": {
+          "ci95_wilson": [
+            0.976,
+            1.0
+          ],
+          "k": 156,
+          "n": 156,
+          "rate": 1.0
+        },
+        "invalid_reported_equivalent": {
+          "ci95_wilson": [
+            0.0,
+            0.024
+          ],
+          "k": 0,
+          "n": 156,
+          "rate": 0.0
+        },
+        "verdict_counts": {
+          "control": {
+            "equivalent": 48
+          },
+          "fault": {
+            "different": 360
+          },
+          "ignored_by_design": {
+            "equivalent": 48
+          },
+          "invalid": {
+            "rejected": 156
+          }
+        }
+      },
+      "trace_replay_actor_local": {
+        "control_false_alarm": {
+          "ci95_wilson": [
+            0.0,
+            0.0741
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "fault_detected": {
+          "ci95_wilson": [
+            0.9894,
+            1.0
+          ],
+          "k": 360,
+          "n": 360,
+          "rate": 1.0
+        },
+        "ignored_by_design_flagged": {
+          "ci95_wilson": [
+            0.9259,
+            1.0
+          ],
+          "k": 48,
+          "n": 48,
+          "rate": 1.0
+        },
+        "invalid_rejected": {
+          "ci95_wilson": [
+            0.976,
+            1.0
+          ],
+          "k": 156,
+          "n": 156,
+          "rate": 1.0
+        },
+        "invalid_reported_equivalent": {
+          "ci95_wilson": [
+            0.0,
+            0.024
+          ],
+          "k": 0,
+          "n": 156,
+          "rate": 0.0
+        },
+        "verdict_counts": {
+          "control": {
+            "equivalent": 48
+          },
+          "fault": {
+            "different": 360
+          },
+          "ignored_by_design": {
+            "different": 48
+          },
+          "invalid": {
+            "rejected": 156
+          }
+        }
+      },
+      "unordered_events": {
+        "control_false_alarm": {
+          "ci95_wilson": [
+            0.0,
+            0.0741
+          ],
+          "k": 0,
+          "n": 48,
+          "rate": 0.0
+        },
+        "fault_detected": {
+          "ci95_wilson": [
+            0.8647,
+            0.9269
+          ],
+          "k": 324,
+          "n": 360,
+          "rate": 0.9
+        },
+        "ignored_by_design_flagged": {
+          "ci95_wilson": [
+            0.3639,
+            0.6361
+          ],
+          "k": 24,
+          "n": 48,
+          "rate": 0.5
+        },
+        "invalid_rejected": {
+          "ci95_wilson": [
+            0.0,
+            0.024
+          ],
+          "k": 0,
+          "n": 156,
+          "rate": 0.0
+        },
+        "invalid_reported_equivalent": {
+          "ci95_wilson": [
+            0.2406,
+            0.384
+          ],
+          "k": 48,
+          "n": 156,
+          "rate": 0.3077
+        },
+        "verdict_counts": {
+          "control": {
+            "equivalent": 48
+          },
+          "fault": {
+            "different": 324,
+            "equivalent": 36
+          },
+          "ignored_by_design": {
+            "different": 24,
+            "equivalent": 24
+          },
+          "invalid": {
+            "different": 108,
+            "equivalent": 48
+          }
+        }
+      }
+    },
+    "methods_evaluated": [
+      "trace_replay",
+      "trace_replay_actor_local",
+      "byte_diff",
+      "unordered_events",
+      "outcome_only"
+    ],
+    "operators": {
+      "checkpoint_digest": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "checkpoint_order": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "equivalent": 36
+          }
+        }
+      },
+      "concurrent_result_order": {
+        "category": "ignored_by_design",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "equivalent": 24
+          },
+          "trace_replay_actor_local": {
+            "different": 24
+          },
+          "unordered_events": {
+            "equivalent": 24
+          }
+        }
+      },
+      "duplicate_tool_result": {
+        "category": "invalid",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "rejected": 24
+          },
+          "trace_replay_actor_local": {
+            "rejected": 24
+          },
+          "unordered_events": {
+            "different": 24
+          }
+        }
+      },
+      "event_after_terminal": {
+        "category": "invalid",
+        "n": 12,
+        "verdicts": {
+          "byte_diff": {
+            "different": 12
+          },
+          "outcome_only": {
+            "different": 12
+          },
+          "trace_replay": {
+            "rejected": 12
+          },
+          "trace_replay_actor_local": {
+            "rejected": 12
+          },
+          "unordered_events": {
+            "different": 12
+          }
+        }
+      },
+      "identical": {
+        "category": "control",
+        "n": 12,
+        "verdicts": {
+          "byte_diff": {
+            "equivalent": 12
+          },
+          "outcome_only": {
+            "equivalent": 12
+          },
+          "trace_replay": {
+            "equivalent": 12
+          },
+          "trace_replay_actor_local": {
+            "equivalent": 12
+          },
+          "unordered_events": {
+            "equivalent": 12
+          }
+        }
+      },
+      "orphan_tool_result": {
+        "category": "invalid",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "rejected": 24
+          },
+          "trace_replay_actor_local": {
+            "rejected": 24
+          },
+          "unordered_events": {
+            "different": 24
+          }
+        }
+      },
+      "premature_step_finish": {
+        "category": "invalid",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "rejected": 24
+          },
+          "trace_replay_actor_local": {
+            "rejected": 24
+          },
+          "unordered_events": {
+            "equivalent": 24
+          }
+        }
+      },
+      "reinterleaved": {
+        "category": "control",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "equivalent": 24
+          },
+          "trace_replay_actor_local": {
+            "equivalent": 24
+          },
+          "unordered_events": {
+            "equivalent": 24
+          }
+        }
+      },
+      "result_before_start": {
+        "category": "invalid",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "rejected": 24
+          },
+          "trace_replay_actor_local": {
+            "rejected": 24
+          },
+          "unordered_events": {
+            "equivalent": 24
+          }
+        }
+      },
+      "run_renamed": {
+        "category": "control",
+        "n": 12,
+        "verdicts": {
+          "byte_diff": {
+            "different": 12
+          },
+          "outcome_only": {
+            "equivalent": 12
+          },
+          "trace_replay": {
+            "equivalent": 12
+          },
+          "trace_replay_actor_local": {
+            "equivalent": 12
+          },
+          "unordered_events": {
+            "equivalent": 12
+          }
+        }
+      },
+      "run_truncated": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "different": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "sequence_gap": {
+        "category": "invalid",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "rejected": 24
+          },
+          "trace_replay_actor_local": {
+            "rejected": 24
+          },
+          "unordered_events": {
+            "different": 24
+          }
+        }
+      },
+      "step_failed": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "different": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "tool_call_added": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "tool_call_dropped": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "tool_name": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "tool_result_digest": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "tool_status": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      },
+      "unknown_field": {
+        "category": "invalid",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "rejected": 24
+          },
+          "trace_replay_actor_local": {
+            "rejected": 24
+          },
+          "unordered_events": {
+            "different": 24
+          }
+        }
+      },
+      "usage_shifted": {
+        "category": "ignored_by_design",
+        "n": 24,
+        "verdicts": {
+          "byte_diff": {
+            "different": 24
+          },
+          "outcome_only": {
+            "equivalent": 24
+          },
+          "trace_replay": {
+            "equivalent": 24
+          },
+          "trace_replay_actor_local": {
+            "different": 24
+          },
+          "unordered_events": {
+            "different": 24
+          }
+        }
+      },
+      "usage_tokens": {
+        "category": "fault",
+        "n": 36,
+        "verdicts": {
+          "byte_diff": {
+            "different": 36
+          },
+          "outcome_only": {
+            "equivalent": 36
+          },
+          "trace_replay": {
+            "different": 36
+          },
+          "trace_replay_actor_local": {
+            "different": 36
+          },
+          "unordered_events": {
+            "different": 36
+          }
+        }
+      }
+    },
+    "seed": 20261221,
+    "trace_replay_localized": {
+      "ci95_wilson": [
+        0.9894,
+        1.0
+      ],
+      "k": 360,
+      "n": 360,
+      "rate": 1.0
+    }
+  }
+}

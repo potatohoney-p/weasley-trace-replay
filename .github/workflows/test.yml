@@ -25,6 +25,11 @@ jobs:
       - name: Check causal graphs and retain a minimized failure in the log
         run: python -m demos.causal_campaign
       - run: python -m unittest discover -s tests -v
+      - name: Reproduce the committed deterministic benchmark results
+        # Recomputes bench sections 1 and 2 and compares them with
+        # bench/results/; the timing part is a smoke run whose numbers are
+        # discarded. No files are written.
+        run: python -m bench --check
       - run: python -m demos.experiment
       - run: python -m weasley_trace_replay replay examples/completed.jsonl
       - name: Build distributable wheel
