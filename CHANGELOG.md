@@ -10,6 +10,13 @@ that version. Commit hashes refer to this repository.
 
 Added
 
+- `tau2.adapt_call_record` (profile `tau2-recorded-calls-v1`) and
+  `python -m demos.tau2_airline`: 100 recorded tau2-bench airline episodes
+  (recorded third-party data, copied unmodified from weasley-agent-bench, MIT)
+  are checked against a literal oracle, replayed and resumed at all 1,776 event
+  boundaries, and compared per task between the two recorded agents.
+  `--check` compares with `experiments/tau2-airline-result.json` and runs in
+  CI (`7e06dc2`).
 - `python -m bench` (also `make bench`): an offline benchmark that scores
   `diff` and `diff --actor-traces` (both with `--allow-partial`) and three
   baselines (byte diff, unordered events, final status only) on 612 seeded
@@ -34,6 +41,11 @@ Added
 
 Fixed
 
+- `python -m bench --check` compared only the JSON result files, so a
+  hand-edited number in `bench/RESULTS.md` passed. It now re-renders
+  `RESULTS.md` from the recomputed results and the committed `timing.json`,
+  requires an exact match, and recomputes every timing statistic from the
+  stored samples (`e778a0f`).
 - The per-line input limit applies to line content, not to the `\n` or `\r\n`
   terminator, so a line of exactly the limit is accepted everywhere.
 - The incremental-export demo hashes newline-normalized source text, so CRLF
@@ -41,6 +53,14 @@ Fixed
 
 Changed
 
+- `step_finished` checks for pending calls with a per-step count of running
+  calls instead of scanning every recorded call (`3fc5f52`). Snapshots,
+  reports and the snapshot format are unchanged. Same-session before/after,
+  n = 10 per commit on one shared macOS host: median replay of a 32,770-event
+  synthetic history went from 738 ms to 388 ms, and the log-log slope between
+  the two largest sizes from 1.726 to 1.532; ranges overlap at 130 and 514
+  events. Replay is still superlinear because staging copies history maps
+  (`experiments/perf-pending-index-2026-12/`).
 - The README now leads with a demo, the benchmark results, the design and its
   limitations; detailed reference sections moved to `docs/usage.md` and
   `docs/adapters.md`.

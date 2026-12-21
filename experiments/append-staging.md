@@ -35,7 +35,9 @@ The implementation copies only containers a validated transition can mutate.
 Usage events copy a two-counter dictionary, avoiding all historical maps.
 Step/tool changes still shallow-copy their corresponding map; repeated
 checkpoints copy that step's checkpoint list. Step/run completion may still scan
-history. Full reports/snapshots remain detached deep copies. Memory still grows
+history. (Since `3fc5f52`, step completion reads a per-step count of running
+calls instead of scanning; see
+[perf-pending-index-2026-12](perf-pending-index-2026-12/README.md).) Full reports/snapshots remain detached deep copies. Memory still grows
 with history, and this does not replace the separate SQLite/compaction work.
 
 Atomic rejection is checked separately, including second-field usage overflow,

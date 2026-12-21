@@ -43,6 +43,15 @@
   `python -m demos.tau2_compatibility` and `tests/test_tau2*.py`. See the
   [compatibility protocol](experiments/tau2-compatibility.md) for provenance,
   omitted observations, incomplete usage and optional SQLite parity.
+- Offline conversion of 100 recorded tau2-bench airline episodes (ordered tool
+  calls only, positional call IDs, arguments digests), a literal oracle at every
+  event boundary, verified resume, and a per-task comparison of the two recorded
+  agents. Verify with `python -m demos.tau2_airline --check` and
+  `tests/test_tau2_airline.py`; see [the experiment](experiments/tau2-airline.md).
+- Step completion checks pending calls with a per-step count instead of a scan
+  of every recorded call (`3fc5f52`). Verify with `tests/test_pending_index.py`;
+  before/after in
+  [experiments/perf-pending-index-2026-12](experiments/perf-pending-index-2026-12/README.md).
 
 The product capabilities are validated replay, verified replay snapshots,
 differential comparison and narrow historical episode conversion; the campaigns
@@ -65,18 +74,28 @@ files, tests, examples and commits are not extra capability or repository units.
    compaction without losing validation or historical identity checks. Full
    reports/snapshots and verified-prefix reconstruction still grow with history.
 
-   The historical tau2 adapter is a separate first compatibility slice; it does
-   not provide live runtime integration or general tau2 coverage.
-3. **Remove the step-finish scan.** `step_finished` checks for pending calls by
-   scanning every recorded call, which made replay superlinear in
-   [bench/RESULTS.md](bench/RESULTS.md) (62.5% of profiled replay time at 32,770
-   events). Track pending calls per step instead, keep atomic rejection, and
-   re-run `python -m bench` plus the before/after protocol in
-   `experiments/perf_compare.py`.
+   The two tau2 adapters cover one historical conversation shape and recorded
+   tool-call sequences; they do not provide live runtime integration or general
+   tau2 coverage.
+3. **Remove copy-on-write staging from the append path.** The step-finish scan
+   is gone (`3fc5f52`), but each step or tool event still shallow-copies the
+   steps or tools map, and that copying is now the largest profiled cost at
+   32,770 events ([bench/RESULTS.md](bench/RESULTS.md)); replay is still
+   superlinear (slope 1.562 between the two largest sizes). Running every check
+   before any in-place mutation would avoid the copies, but it gives up the
+   guarantee in `tests/test_staging.py` that earlier staging views never change,
+   so the atomicity argument has to be redone. Re-run `python -m bench` and the
+   `experiments/perf_compare.py` protocol before and after.
 4. **One real, sanitized runtime trace.** Capture a reviewed trace from a live
    runtime through an adapter, replay and diff it, and record what the contract
-   loses. All current evidence is synthetic or one historical simulated episode.
-5. **Static checks as CI gates.** mypy 2.5.0 with default settings reports 48
+   loses. Current evidence is synthetic, plus recorded third-party tau2-bench
+   runs (100 airline episodes reduced to tool calls, and one episode with its
+   dialogue).
+5. **Align calls by content, not position.** The recorded tool-call adapter
+   numbers calls by position, so one inserted call shifts every later call in a
+   comparison. An alignment step (for example a longest common subsequence over
+   tool names and argument digests) would report insertions as such.
+6. **Static checks as CI gates.** mypy 2.5.0 with default settings reports 48
    errors in 6 of 9 library files
    ([static checks](experiments/coverage.md#static-checks)). Fix them, then add
    a type-check job. Coverage is measured in CI but has no threshold and no
