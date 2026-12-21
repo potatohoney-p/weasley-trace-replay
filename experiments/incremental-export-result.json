@@ -1,11 +1,11 @@
 {
   "scope": "Synthetic export-only traced Python allocation; not RSS/native memory or timing.",
   "exclusions": "Input construction, database ingestion, expected-report oracle and warm-up occur before measurement.",
-  "python": "3.12.14",
-  "platform": "Linux-6.18.55-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
   "source_sha256": {
     "weasley_trace_replay/sqlite_history.py": "b645fae3b7ba090136b69c9b777a9b35b5f3ecd5d4bbc557596c25e6b2029ad2",
-    "demos/incremental_export.py": "2618c0f7f4c14ce7c3bea34ed828ce7f0ae78a93c8e754401cd3b9c0b443b6a4"
+    "demos/incremental_export.py": "dc233176187fb61f7d0dfcec26c1ec975f637e767a5a48aafeebe41be28459fd"
   },
   "samples": [
     {

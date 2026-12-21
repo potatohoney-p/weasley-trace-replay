@@ -90,4 +90,9 @@ samples for two synthetic histories. Input construction, ingestion, oracle and
 warm-up are excluded. It serializes and discards outputs, measuring neither RSS,
 native SQLite allocation, ingestion cost nor timing. Recorded local samples are
 in `experiments/incremental-export-result.json`; they are observations for that
-source/environment, not portable performance guarantees.
+source/environment, not portable performance guarantees. The current file was
+recorded on 2026-12-21 at commit `ea0176db5da4e6e2a7c8186f21ece91767a886fa` on
+macOS 27.2.1 (arm64) with CPython 3.12.16, after the demo switched to
+newline-normalized source hashes. Its samples are identical to the earlier
+Linux/CPython 3.12.14 record, which remains in the git history at commit
+`86fe8b5`; only the environment and the demo's own source hash changed.

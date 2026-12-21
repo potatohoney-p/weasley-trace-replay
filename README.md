@@ -213,8 +213,9 @@ over 10 samples each with non-overlapping ranges
 interleaving experiment and an installed-wheel check on pull requests, on every
 push to `main` and on manual dispatch, on Ubuntu and Windows with Python 3.11 and
 3.14. A separate CI job
-measures line and branch coverage of the library; one local measurement found
-98.12% across 205 unit tests ([coverage record](experiments/coverage.md)). A lint
+measures line and branch coverage of the library; local measurements on Windows
+(205 unit tests) and macOS (210) both found 98.12%
+([coverage record](experiments/coverage.md)). A lint
 job runs ruff with the pyflakes and pycodestyle error rules selected in
 `pyproject.toml`. No type checker is configured yet: mypy with default settings
 does not pass on the library ([static checks](experiments/coverage.md#static-checks)).

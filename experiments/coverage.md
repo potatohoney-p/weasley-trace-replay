@@ -1,19 +1,23 @@
 # Unit-test coverage of the library
 
-This records one local measurement of how much of the `weasley_trace_replay`
+This records two local measurements of how much of the `weasley_trace_replay`
 package the unit tests execute. Coverage shows which lines and branches ran;
 it does not show that their results were checked.
 
-| Item | Value |
-| --- | --- |
-| Measured commit | `0eddd96ef8fd4db66f4d93287872fb5580e665af` (the library and tests are unchanged in the commit that adds this file) |
-| Date | 2026-12-21 |
-| Environment | Windows 11 (10.0.26300), CPython 3.14.5, coverage.py 7.18.0 with C extension, in a separate virtual environment |
-| Command | `python -m coverage run --branch --source=weasley_trace_replay -m unittest discover -s tests`, then `python -m coverage report -m --precision=2` |
-| Tests | 205 run: 205 passed, 0 failed, 0 skipped |
-| Statements | 996 of 1,017 executed |
-| Branches | 259 of 262 taken |
-| Combined line and branch coverage | **98.12%** |
+| Item | Windows measurement | macOS measurement |
+| --- | --- | --- |
+| Measured commit | `0eddd96ef8fd4db66f4d93287872fb5580e665af` (the library and tests are unchanged in the commit that adds this file) | `fc428936d60314a6f61c2f8027bca35181eb5de4` (clean checkout) |
+| Date | 2026-12-21 | 2026-12-21 |
+| Environment | Windows 11 (10.0.26300), CPython 3.14.5, coverage.py 7.18.0 with C extension, in a separate virtual environment | macOS 27.2.1 (arm64, Apple M6), CPython 3.12.16, coverage.py 7.18.0, in a separate virtual environment |
+| Command | `python -m coverage run --branch --source=weasley_trace_replay -m unittest discover -s tests`, then `python -m coverage report -m --precision=2` | same |
+| Tests | 205 run: 205 passed, 0 failed, 0 skipped | 210 run: 210 passed, 0 failed, 0 skipped |
+| Statements | 996 of 1,017 executed | 996 of 1,017 executed |
+| Branches | 259 of 262 taken | 259 of 262 taken |
+| Combined line and branch coverage | **98.12%** | **98.12%** |
+
+The library is identical at both commits. The five additional tests at
+`fc42893` cover `experiments/perf_compare.py`, which is outside `--source`. Both
+measurements report the same missed lines per file:
 
 | File | Statements | Missed | Branches | Partial | Coverage | Missed lines |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -46,8 +50,8 @@ the package keeps no runtime dependencies.
 ## Static checks
 
 Recorded on 2026-12-21 on macOS 27.2.1 (arm64, Apple M6) with CPython 3.12.16,
-in a separate virtual environment, at commit `90182946b8f2eeaee339f5551250d1c8fa6adc47`
-plus the ruff configuration added in the same commit as this section.
+in a separate virtual environment, for the code at commit
+`c06e619eb3479fad6a567ae8b36b8d4f9931e6b8`, which adds the ruff configuration and this section.
 
 | Tool | Command | Result |
 | --- | --- | --- |
