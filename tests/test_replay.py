@@ -200,6 +200,49 @@ class FileAndCliTests(unittest.TestCase):
         with self.assertRaises(TraceError):
             list(read_events(self.path, max_line_bytes=64))
 
+    @staticmethod
+    def padded(event, size):
+        # Trailing JSON whitespace pads a valid event line to an exact byte size.
+        line = json.dumps(event).encode("utf-8")
+        return line + b" " * (size - len(line))
+
+    def test_default_line_limit_is_exact_with_or_without_terminator(self):
+        limit = 65536
+        data = sample()
+        for terminator in (b"", b"\n", b"\r\n"):
+            for size, accepted in ((limit - 1, True), (limit, True), (limit + 1, False)):
+                with self.subTest(terminator=terminator, size=size):
+                    line = self.padded(data[0], size)
+                    self.assertEqual(len(line), size)
+                    self.path.write_bytes(line + terminator)
+                    if accepted:
+                        self.assertEqual(list(read_events(self.path)), data[:1])
+                    else:
+                        with self.assertRaises(TraceError):
+                            list(read_events(self.path))
+
+    def test_exact_limit_line_is_read_whole_before_following_lines(self):
+        data = sample()
+        for terminator in (b"\n", b"\r\n"):
+            with self.subTest(terminator=terminator):
+                rest = terminator.join(json.dumps(e).encode("utf-8") for e in data[1:])
+                self.path.write_bytes(self.padded(data[0], 65536) + terminator + rest + terminator)
+                self.assertEqual(replay(read_events(self.path)), replay(data))
+                stdout = io.StringIO()
+                with redirect_stdout(stdout):
+                    self.assertEqual(main(["replay", str(self.path)]), 0)
+                self.assertEqual(json.loads(stdout.getvalue()), replay(data))
+
+    def test_custom_line_limit_boundary_and_error_position(self):
+        data = sample()
+        limit = max(len(json.dumps(e).encode("utf-8")) for e in data[:2]) + 8
+        first, second = self.padded(data[0], limit), self.padded(data[1], limit + 1)
+        self.assertEqual((len(first), len(second)), (limit, limit + 1))
+        self.path.write_bytes(first + b"\n" + second + b"\n")
+        with self.assertRaisesRegex(TraceError, r"^line 2: invalid JSON event$"):
+            list(read_events(self.path, max_line_bytes=limit))
+        self.assertEqual(list(read_events(self.path, max_line_bytes=limit + 1)), data[:2])
+
     def test_cli_difference_and_invalid_input_have_distinct_exit_codes(self):
         self.write(sample())
         second = Path(self.temp.name) / "candidate.jsonl"

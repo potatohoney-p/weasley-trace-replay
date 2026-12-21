@@ -63,15 +63,31 @@ def _open_input(path: str | Path):
         raise TraceError("invalid input path") from exc
 
 
+def _line_content_length(raw: bytes) -> int:
+    """Length of one physical line without its "\\n" or "\\r\\n" terminator."""
+    if raw.endswith(b"\r\n"):
+        return len(raw) - 2
+    if raw.endswith(b"\n"):
+        return len(raw) - 1
+    return len(raw)
+
+
 def read_events(path: str | Path, *, max_line_bytes: int = 65536) -> Iterator[dict]:
-    """Read bounded UTF-8 JSON lines. Blank lines and a torn final line fail closed."""
+    """Read bounded UTF-8 JSON lines. Blank lines and a torn final line fail closed.
+
+    ``max_line_bytes`` bounds each line's bytes excluding its "\\n" or "\\r\\n"
+    terminator, so a line of exactly that many bytes is accepted whether or not
+    it is the final line.
+    """
     _require(type(max_line_bytes) is int and max_line_bytes > 0, "invalid line limit")
     with _open_input(path) as stream:
         number = 0
-        while raw := stream.readline(max_line_bytes + 1):
+        # Room for the limit plus a CRLF terminator. A longer line yields a chunk
+        # whose content exceeds the limit; it is rejected before reading the rest.
+        while raw := stream.readline(max_line_bytes + 2):
             number += 1
             try:
-                _require(len(raw) <= max_line_bytes, "line exceeds size limit")
+                _require(_line_content_length(raw) <= max_line_bytes, "line exceeds size limit")
                 event = json.loads(raw.decode("utf-8"), object_pairs_hook=_pairs,
                                    parse_constant=_constant, parse_float=_float)
                 _require(isinstance(event, dict), "event must be an object")

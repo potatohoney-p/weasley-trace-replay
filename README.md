@@ -229,10 +229,12 @@ digests; the tool does not restore application state from them. A failed tool ca
 be handled inside a successful step; a failed step cannot end a completed run.
 
 EOF without a final newline is accepted if the last JSON object is complete.
-Torn JSON is rejected even in partial mode. Each input line is bounded, while the
-reconstructed step/tool maps grow with the trace. Snapshot reads are capped at
-16 MiB by default, including in the CLI; library callers may explicitly increase
-`read_snapshot(max_bytes=...)`. Bounded-state compaction remains future work.
+Torn JSON is rejected even in partial mode. Each input line is bounded, by default
+to 65,536 bytes not counting its `\n` or `\r\n` terminator (boundary tests in
+`tests/test_replay.py`), while the reconstructed step/tool maps grow with the
+trace. Snapshot reads are capped at 16 MiB by default, including in the CLI;
+library callers may explicitly increase `read_snapshot(max_bytes=...)`.
+Bounded-state compaction remains future work.
 
 ## License
 
