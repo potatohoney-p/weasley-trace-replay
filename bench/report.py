@@ -102,9 +102,11 @@ def _header(meta: dict) -> list[str]:
         "Sections 1 and 2 are deterministic. `python -m bench --check` recomputes them and must reproduce "
         "[`results/differential.json`](results/differential.json), "
         "[`results/differential-cases.jsonl`](results/differential-cases.jsonl) and "
-        "[`results/determinism.json`](results/determinism.json) exactly; CI runs that check on Ubuntu and "
-        "Windows with Python 3.11 and 3.14. Section 3 is timing on the machine above only "
-        "([`results/timing.json`](results/timing.json)); other hardware and load give other numbers.",
+        "[`results/determinism.json`](results/determinism.json) exactly. It also re-renders this file from "
+        "the recomputed results and the committed [`results/timing.json`](results/timing.json), requires "
+        "the two to be identical, and recomputes every timing statistic from the raw samples stored in "
+        "that file. CI runs the check on Ubuntu and Windows with Python 3.11 and 3.14. Section 3 is timing "
+        "on the machine above only; other hardware and load give other numbers.",
         "",
     ]
 
@@ -283,7 +285,7 @@ def render(meta: dict, summary: dict, checks: dict, timed: dict) -> str:
         "",
         "```sh",
         "python -m bench          # rewrites bench/RESULTS.md and bench/results/",
-        "python -m bench --check  # recomputes sections 1 and 2, compares, writes nothing",
+        "python -m bench --check  # recomputes sections 1 and 2, re-renders this file, compares, writes nothing",
         "```",
         "",
         "`make bench` and `make bench-check` run the same commands.",

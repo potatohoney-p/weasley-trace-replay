@@ -152,22 +152,43 @@ def measure(rounds: tuple[int, ...] = DEFAULT_ROUNDS, *, trials: int = 10, warmu
                     if name in CHECKED and _report_sha(output) != wanted:
                         raise TimingError(f"{name} output differs from the oracle at {workload.event_count} events")
                     del output
-            operations = {}
-            for name in OPERATIONS:
-                summary = spread(samples[name])
-                median_s = statistics.median(samples[name]) / 1e9
-                summary["events_per_second"] = round(workload.event_count / median_s) if median_s else None
-                summary["us_per_event"] = round(median_s * 1e6 / workload.event_count, 3)
-                summary["samples_ns"] = samples[name]
-                operations[name] = summary
+            operations = {name: operation_summary(workload.event_count, samples[name]) for name in OPERATIONS}
             sizes.append({"rounds": count, "events": workload.event_count, "trace_sha256": expected["trace_sha256"],
                           "report_sha256": wanted, "outputs_checked": {name: trials for name in CHECKED},
                           "operations": operations})
     profile = hotspots(scaling_events(Workload(rounds[-1])))
+    return {"workload": {"actors": 4, "calls_per_step": 2, "rounds": list(rounds)},
+            "trials": trials, "warmup_rounds": warmup, "sizes": sizes, "log_log_slope": slopes(sizes),
+            "replay_profile": profile}
+
+
+def operation_summary(event_count: int, samples_ns: list[int]) -> dict:
+    """Spread, rate and per-event cost of one operation, with its raw samples."""
+    summary = spread(samples_ns)
+    median_s = statistics.median(samples_ns) / 1e9
+    summary["events_per_second"] = round(event_count / median_s) if median_s else None
+    summary["us_per_event"] = round(median_s * 1e6 / event_count, 3)
+    summary["samples_ns"] = list(samples_ns)
+    return summary
+
+
+def slopes(sizes: list[dict]) -> dict:
+    """Log-log slope per operation over all sizes and over the two largest."""
     exponents = {}
     for name in OPERATIONS:
         points = [(size["events"], size["operations"][name]["median_ms"]) for size in sizes]
         exponents[name] = {"all_sizes": slope(points), "largest_two_sizes": slope(points[-2:])}
-    return {"workload": {"actors": 4, "calls_per_step": 2, "rounds": list(rounds)},
-            "trials": trials, "warmup_rounds": warmup, "sizes": sizes, "log_log_slope": exponents,
-            "replay_profile": profile}
+    return exponents
+
+
+def consistent(timed: dict) -> bool:
+    """Whether every stored median, quartile, rate and slope follows from the stored samples."""
+    try:
+        for size in timed["sizes"]:
+            for name in OPERATIONS:
+                entry = size["operations"][name]
+                if operation_summary(size["events"], entry["samples_ns"]) != entry:
+                    return False
+        return slopes(timed["sizes"]) == timed["log_log_slope"]
+    except (KeyError, TypeError, ValueError, ZeroDivisionError, statistics.StatisticsError):
+        return False

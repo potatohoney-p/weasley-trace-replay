@@ -4,7 +4,10 @@
     python -m bench --check   # recompute the deterministic results and compare
                               # them with the committed files; write nothing
 
-``--check`` also runs a two-size timing smoke test whose numbers are discarded.
+``--check`` also re-renders bench/RESULTS.md from the recomputed results and
+the committed timing.json and requires the committed file to equal it, checks
+that every timing statistic in timing.json follows from its stored samples, and
+runs a two-size timing smoke test whose numbers are discarded.
 Exit status: 0 on success, 1 when a check or gate fails.
 """
 
@@ -78,18 +81,41 @@ def _committed(path: Path) -> dict | None:
         return None
 
 
-def compare_committed(results_dir: Path, summary: dict, cases_text: str, checks: dict) -> dict:
-    """Which committed deterministic files equal the recomputed results."""
+def rendered_matches(results_dir: Path, markdown: Path, summary: dict, checks: dict) -> bool:
+    """Whether the committed RESULTS.md equals a fresh rendering.
+
+    Sections 1 and 2 are rendered from the recomputed results; the header and
+    section 3 from the committed timing.json, which holds the run metadata and
+    the timing samples. So every number in RESULTS.md must equal a recomputed
+    value or a committed JSON value. Universal newlines: a CRLF checkout of
+    RESULTS.md still compares equal.
+    """
+    try:
+        committed = markdown.read_text(encoding="utf-8")
+        timed = json.loads((results_dir / "timing.json").read_text(encoding="utf-8"))
+        expected = report.render(timed["provenance"], summary, checks, timed["results"])
+    except (OSError, ValueError, KeyError, TypeError, IndexError, AttributeError):
+        return False
+    return committed == expected
+
+
+def compare_committed(results_dir: Path, summary: dict, cases_text: str, checks: dict,
+                      markdown: Path | None = None) -> dict:
+    """Which committed files equal the recomputed results or follow from committed data."""
+    markdown = markdown or results_dir.parent / "RESULTS.md"
     try:
         # Universal newlines: a CRLF checkout of the JSONL file still compares equal.
         committed_cases = (results_dir / "differential-cases.jsonl").read_text(encoding="utf-8")
     except OSError:
         committed_cases = None
+    timed = _committed(results_dir / "timing.json")
     return {
         "differential.json": _committed(results_dir / "differential.json") == summary,
         "differential-cases.jsonl": committed_cases == cases_text,
         "determinism.json": _committed(results_dir / "determinism.json") == checks,
         "determinism_passed": checks["passed"] is True,
+        "timing.json_statistics": timed is not None and timing.consistent(timed),
+        "RESULTS.md": rendered_matches(results_dir, markdown, summary, checks),
     }
 
 

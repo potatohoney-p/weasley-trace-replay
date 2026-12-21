@@ -195,25 +195,80 @@ class OutputTests(unittest.TestCase):
     def test_check_reports_each_tampered_or_missing_file(self):
         summary, records = detection.run(bases=2)
         cases_text = "".join(traces.canonical(record) + "\n" for record in records)
-        checks = {"passed": True, "in_process": [], "fresh_processes": []}
+        checks = {"passed": True, "in_process": [], "fresh_processes": [],
+                  "differential_campaign_repeat": {"runs": 2, "distinct_cases_sha256": ["x"]}}
         with tempfile.TemporaryDirectory() as directory:
             results = Path(directory)
-            missing = bench_main.compare_committed(results, summary, cases_text, checks)
+            markdown = results / "RESULTS.md"
+            missing = bench_main.compare_committed(results, summary, cases_text, checks, markdown)
             self.assertEqual(missing, {"differential.json": False, "differential-cases.jsonl": False,
-                                       "determinism.json": False, "determinism_passed": True})
+                                       "determinism.json": False, "determinism_passed": True,
+                                       "timing.json_statistics": False, "RESULTS.md": False})
+            timed = timing.measure((1, 2), trials=2, warmup=0)
             (results / "differential.json").write_text(json.dumps({"results": summary}), encoding="utf-8")
             (results / "differential-cases.jsonl").write_text(cases_text, encoding="utf-8")
             (results / "determinism.json").write_text(json.dumps({"results": checks}), encoding="utf-8")
-            self.assertTrue(all(bench_main.compare_committed(results, summary, cases_text, checks).values()))
+            (results / "timing.json").write_text(json.dumps({"provenance": self.meta(), "results": timed}),
+                                                 encoding="utf-8")
+            markdown.write_text(report.render(self.meta(), summary, checks, timed), encoding="utf-8")
+            self.assertTrue(all(bench_main.compare_committed(results, summary, cases_text, checks,
+                                                             markdown).values()))
             tampered = copy.deepcopy(summary)
             tampered["methods"]["byte_diff"]["control_false_alarm"]["k"] = 0
             (results / "differential.json").write_text(json.dumps({"results": tampered}), encoding="utf-8")
-            found = bench_main.compare_committed(results, summary, cases_text, checks)
+            found = bench_main.compare_committed(results, summary, cases_text, checks, markdown)
             self.assertEqual(found["differential.json"], False)
             self.assertTrue(found["differential-cases.jsonl"])
+            self.assertTrue(found["RESULTS.md"])
             (results / "differential-cases.jsonl").write_bytes(cases_text.replace("\n", "\r\n").encode("ascii"))
-            self.assertTrue(bench_main.compare_committed(results, summary, cases_text, checks)[
+            self.assertTrue(bench_main.compare_committed(results, summary, cases_text, checks, markdown)[
                 "differential-cases.jsonl"])
+
+    def test_check_catches_a_hand_edited_number_in_results_md(self):
+        summary, _ = detection.run(bases=2)
+        checks = {"passed": True, "in_process": [], "fresh_processes": [],
+                  "differential_campaign_repeat": {"runs": 2, "distinct_cases_sha256": ["x"]}}
+        timed = timing.measure((1, 2), trials=2, warmup=0)
+        text = report.render(self.meta(), summary, checks, timed)
+        byte_diff = summary["methods"]["byte_diff"]["control_false_alarm"]
+        cell = f"| {byte_diff['k']}/{byte_diff['n']}"
+        self.assertIn(cell, text)
+        with tempfile.TemporaryDirectory() as directory:
+            results = Path(directory)
+            markdown = results / "RESULTS.md"
+            (results / "timing.json").write_text(json.dumps({"provenance": self.meta(), "results": timed}),
+                                                 encoding="utf-8")
+            markdown.write_text(text, encoding="utf-8")
+            self.assertTrue(bench_main.rendered_matches(results, markdown, summary, checks))
+            # A CRLF checkout still matches.
+            markdown.write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+            self.assertTrue(bench_main.rendered_matches(results, markdown, summary, checks))
+            edits = [text.replace(cell, f"| {byte_diff['k'] - 1}/{byte_diff['n']}", 1),
+                     text.replace("## 3. Replay timing", "## 3. Replay timings", 1),
+                     text + "\n"]
+            median = timed["sizes"][0]["operations"]["replay"]["median_ms"]
+            edits.append(text.replace(f"| {report._ms(median)} |", f"| {report._ms(median + 1)} |", 1))
+            for edited in edits:
+                self.assertNotEqual(edited, text)
+                markdown.write_text(edited, encoding="utf-8")
+                self.assertFalse(bench_main.rendered_matches(results, markdown, summary, checks))
+            (results / "timing.json").unlink()
+            markdown.write_text(text, encoding="utf-8")
+            self.assertFalse(bench_main.rendered_matches(results, markdown, summary, checks))
+
+    def test_timing_statistics_must_follow_from_the_stored_samples(self):
+        timed = timing.measure((1, 2), trials=3, warmup=0)
+        self.assertTrue(timing.consistent(timed))
+        edited = copy.deepcopy(timed)
+        edited["sizes"][1]["operations"]["replay"]["median_ms"] += 0.5
+        self.assertFalse(timing.consistent(edited))
+        edited = copy.deepcopy(timed)
+        edited["log_log_slope"]["replay"]["largest_two_sizes"] = 1.0
+        self.assertFalse(timing.consistent(edited))
+        edited = copy.deepcopy(timed)
+        edited["sizes"][0]["operations"]["read_events"]["samples_ns"][0] += 10**9
+        self.assertFalse(timing.consistent(edited))
+        self.assertFalse(timing.consistent({"sizes": [{"events": 1}]}))
 
     def test_command_records_only_non_default_options(self):
         namespace = type("Args", (), {"trials": 10, "warmup": 2, "rounds": list(timing.DEFAULT_ROUNDS)})
