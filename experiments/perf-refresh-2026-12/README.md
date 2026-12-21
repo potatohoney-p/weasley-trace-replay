@@ -48,16 +48,26 @@ git worktree add --detach ../tree-current fc42893
 cd ../tree-current
 python -m experiments.perf_compare scaling --tree before=../tree-before \
     --tree after=../tree-after --tree current=. --passes 2 --repeats 5 \
-    --raw-dir raw --output scaling-summary.json --markdown scaling-table.md
+    --raw-dir ../perf-out/raw --output ../perf-out/scaling-summary.json \
+    --markdown ../perf-out/scaling-table.md
 python -m experiments.perf_compare history_storage --tree before=../tree-history-before \
     --tree current=. --passes 2 --repeats 3 \
-    --raw-dir raw --output history-storage-summary.json --markdown history-storage-table.md
+    --raw-dir ../perf-out/raw --output ../perf-out/history-storage-summary.json \
+    --markdown ../perf-out/history-storage-table.md
 ```
 
+All outputs go to a directory outside the measured trees. The driver records
+`git status` of every tree at the start of each comparison, so outputs written
+inside `tree-current` by the first run would have made the second run record
+that tree as dirty; both summaries record it as clean. The two summaries were
+then copied into this folder. The raw outputs and Markdown tables are not
+committed: the summaries hold every measured sample, and the tables below
+match the Markdown tables.
+
 The worktrees were removed afterwards. The `current` tree's first measured pass
-(`raw/scaling-current-pass1.json`, `raw/history_storage-current-pass1.json`)
-became the two top-level result files; their SHA-256 equals the `output_sha256`
-recorded for that run in the summaries.
+(`scaling-current-pass1.json` and `history_storage-current-pass1.json` in the
+raw directory) became the two top-level result files; their SHA-256 equals the
+`output_sha256` recorded for that run in the summaries.
 
 | Item | Value |
 | --- | --- |

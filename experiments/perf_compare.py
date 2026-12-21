@@ -18,7 +18,12 @@ construction happen before the timed region. Every evaluator output must report
 Run from the repository root, for example:
 
     python -m experiments.perf_compare scaling --tree before=../tree-4a9fe77 \\
-        --tree current=. --passes 2 --repeats 5 --raw-dir raw --output summary.json
+        --tree current=. --passes 2 --repeats 5 --raw-dir ../perf-out/raw \\
+        --output ../perf-out/summary.json
+
+Write the outputs outside every measured tree: each comparison records the
+trees' `git status` first, so files left inside a tree mark it as dirty in the
+next comparison.
 
 Tree paths are not written to the output; trees are identified by label, commit,
 working-tree status and the evaluator's own source hashes.
