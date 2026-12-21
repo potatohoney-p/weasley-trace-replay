@@ -10,13 +10,13 @@ that version. Commit hashes refer to this repository.
 
 Added
 
-- `python -m bench` (also `make bench`): an offline benchmark that scores the
-  default `diff`, `diff --actor-traces` and three baselines (byte diff,
-  unordered events, final status only) on 612 seeded synthetic trace pairs,
-  checks determinism across fresh processes and hash seeds, and times replay
-  from 130 to 32,770 events. Results are in `bench/RESULTS.md` and
-  `bench/results/`; `python -m bench --check` reproduces the deterministic part
-  and runs in CI.
+- `python -m bench` (also `make bench`): an offline benchmark that scores
+  `diff` and `diff --actor-traces` (both with `--allow-partial`) and three
+  baselines (byte diff, unordered events, final status only) on 612 seeded
+  synthetic trace pairs, checks determinism across fresh processes and hash
+  seeds, and times replay from 130 to 32,770 events. Results are in
+  `bench/RESULTS.md` and `bench/results/`; `python -m bench --check`
+  reproduces the deterministic part and runs in CI.
 - `snapshot --output PATH` writes the snapshot as UTF-8 to a new file, so the
   resume example works where shell redirection re-encodes output (Windows
   PowerShell 5.1). Trace and snapshot readers accept one leading UTF-8 BOM.
