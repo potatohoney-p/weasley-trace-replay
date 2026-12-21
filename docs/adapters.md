@@ -1,7 +1,7 @@
 # Input adapters
 
 Replay accepts only the versioned trace contract in [design.md](design.md).
-There is no general importer or automatic sanitizer. Three narrow, opt-in
+There is no general importer or automatic sanitizer. Four narrow, opt-in
 adapters convert specific inputs into that contract, each with explicit loss
 and derived-field declarations. None of them captures live runtime traces.
 
@@ -23,14 +23,35 @@ No tool or provider is executed. The narrow supported profile rejects missing,
 duplicate, orphan or ambiguous calls and unsupported conversation terminals.
 
 Use `weasley_trace_replay.tau2.adapt_episode(read_episode(path))` to obtain events,
-provenance, a loss ledger and derived-field declarations. This first adapter
-does not support arbitrary tau2 episodes. Completion means a supported recorded
+provenance, a loss ledger and derived-field declarations. This profile accepts
+only one conversation shape (six messages, one paired call); the recorded
+tool-call adapter below covers the 100-episode airline excerpt instead. Completion means a supported recorded
 conversation boundary, not task resolution or a verified human transfer.
 Incomplete usage is omitted: replay v1's zero aggregate means **unreported** here.
 Replay alone cannot detect argument-only or final-assistant-text-only changes.
 See the [protocol, source verification and limitations](../experiments/tau2-compatibility.md).
 The [minimized fixture and provenance](../examples/tau2/provenance.json) are attributed
 to Sierra Research under the [upstream MIT license](../examples/tau2/LICENSE).
+
+## Recorded tau2 tool-call adapter (100 airline episodes)
+
+```sh
+python -m demos.tau2_airline --check
+```
+
+`weasley_trace_replay.tau2.adapt_call_record(row)` (profile
+`tau2-recorded-calls-v1`) converts a recorded tau2-bench episode that has been
+reduced to its ordered assistant tool calls (name, arguments, error flag), as
+in the airline excerpt that weasley-agent-bench vendors. A copy of that excerpt,
+100 episodes from two recorded agents, is in
+[examples/tau2-airline/](../examples/tau2-airline/provenance.json) (MIT,
+Sierra Research). The source has no tool outputs and no call IDs, so call IDs
+are positional (`call-000`, ...) and each `tool_finished` digest is the SHA-256
+of the call's canonical arguments, not of a result. Only the `user_stop`
+terminal is supported. The command checks every episode against a literal
+oracle, replays and resumes at all 1,776 event boundaries, and compares the two
+agents' runs of each task. Results and limits:
+[experiments/tau2-airline.md](../experiments/tau2-airline.md).
 
 ## Synthetic Subagents adapter
 

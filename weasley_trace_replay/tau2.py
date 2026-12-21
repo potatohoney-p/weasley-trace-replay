@@ -1,4 +1,13 @@
-"""Loss-aware projection of a narrow historical tau2 conversation profile.
+"""Loss-aware projections of recorded tau2-bench episodes.
+
+Two narrow profiles:
+
+- ``tau2-single-call-transfer-v1`` (`adapt_episode`): one full historical
+  conversation with its messages and one tool result;
+- ``tau2-recorded-calls-v1`` (`adapt_call_record`): a recorded episode reduced
+  to its ordered assistant tool calls (name, arguments, error flag), as in the
+  tau2-bench airline excerpt that weasley-agent-bench vendors. That excerpt has
+  no dialogue and no tool outputs.
 
 This module reads observations only. It never imports tau2, executes a tool,
 contacts a provider, interprets reward, or asserts a real human handoff.
@@ -20,6 +29,12 @@ PARTICIPANT_FIELDS = {"role", "content", "tool_calls", "turn_idx", "usage"}
 PARTICIPANT_METADATA = {"timestamp", "cost", "raw_data"}
 TOOL_FIELDS = {"id", "role", "content", "requestor", "error", "turn_idx"}
 ROLES = ("assistant", "user", "assistant", "tool", "assistant", "user")
+
+CALLS_PROFILE = "tau2-recorded-calls-v1"
+CALL_RECORD_FIELDS = {"agent", "seed", "simulation_id", "task_id", "tau2", "termination_reason",
+                      "tool_calls", "trial"}
+CALL_FIELDS = {"name", "arguments", "error"}
+MAX_RECORDED_CALLS = 10000
 
 
 class AdapterError(TraceError):
@@ -184,6 +199,89 @@ def adapt_episode(row: dict) -> dict:
                     "actor": "assistant", "step": "conversation",
                     "step_status": "closed episode scope only",
                     "run_status": "recorded conversation boundary only"},
+    }
+
+
+def _validate_call_record(row: dict) -> None:
+    _object(row, CALL_RECORD_FIELDS)
+    _canonical(row)
+    _require(type(row["simulation_id"]) is str, "invalid simulation identity")
+    _identifier("tau2-" + row["simulation_id"])
+    _require(type(row["agent"]) is str and 0 < len(row["agent"]) <= 80, "invalid agent label")
+    _require(type(row["task_id"]) is str and 0 < len(row["task_id"]) <= 80, "invalid task identity")
+    for key in ("trial", "seed"):
+        _require(type(row[key]) is int and 0 <= row[key] <= 2**53-1, "invalid trial or seed")
+    _require(type(row["tau2"]) is dict, "recorded reward fields must be an object")
+    _require(row["termination_reason"] == "user_stop", "unsupported episode terminal")
+    calls = row["tool_calls"]
+    _require(type(calls) is list and len(calls) <= MAX_RECORDED_CALLS, "unsupported tool call list")
+    for call in calls:
+        _object(call, CALL_FIELDS)
+        _identifier(call["name"])
+        _require(type(call["arguments"]) is dict, "call arguments must be an object")
+        _require(type(call["error"]) is bool, "tool call requires an explicit boolean error flag")
+
+
+def arguments_sha256(arguments: dict) -> str:
+    """SHA-256 of the canonical JSON of one call's arguments (sorted keys, compact, ASCII)."""
+    return hashlib.sha256(_canonical(arguments)).hexdigest()
+
+
+def adapt_call_record(row: dict) -> dict:
+    """Convert one recorded tool-call sequence; reject unsupported rows atomically.
+
+    The source has no tool outputs and no native call IDs. So each call gets a
+    positional ID (``call-000``, ``call-001``, ...), and its ``tool_finished``
+    digest is the SHA-256 of the call's canonical arguments, not of a result:
+    in this profile a changed digest means changed arguments. The recorded error
+    flag becomes the tool status. Reward fields are never interpreted.
+    """
+    _validate_call_record(row)
+    run = "tau2-" + row["simulation_id"]
+    scope = {"actor": "assistant", "step": "conversation"}
+    events = []
+
+    def add(kind, **fields):
+        events.append(dict(v=1, seq=len(events), run=run, type=kind, **fields))
+
+    add("run_started")
+    add("step_started", **scope)
+    for index, call in enumerate(row["tool_calls"]):
+        call_id = f"call-{index:03d}"
+        add("tool_started", **scope, call=call_id, tool=call["name"])
+        add("tool_finished", **scope, call=call_id, status="error" if call["error"] else "ok",
+            digest=arguments_sha256(call["arguments"]))
+    add("step_finished", **scope, status="ok")
+    add("run_finished", status="completed")
+    losses = [
+        {"path": "/agent", "reason": "retained in adapter provenance; no native field in the v1 trace"},
+        {"path": "/simulation_id", "reason": "prefixed with tau2- as the run identifier"},
+        {"path": "/tau2", "reason": "recorded reward fields; not interpreted and not part of the trace"},
+    ]
+    for key in ("seed", "task_id", "termination_reason", "trial"):
+        losses.append({"path": "/" + key,
+                       "reason": "retained in adapter provenance; no native field in the v1 trace"})
+    for index in range(len(row["tool_calls"])):
+        prefix = f"/tool_calls/{index}"
+        losses.append({"path": prefix + "/arguments",
+                       "reason": "canonical JSON hashed into the tool_finished digest; values omitted"})
+        losses.append({"path": prefix + "/error", "reason": "true maps to tool status error, false to ok"})
+    return {
+        "adapter": CALLS_PROFILE, "events": events,
+        "provenance": {
+            "input_sha256": hashlib.sha256(_canonical(row)).hexdigest(),
+            "identity": {key: row[key] for key in ("simulation_id", "agent", "task_id", "trial", "seed")},
+            "source_terminal": row["termination_reason"],
+            "not_in_source": ["dialogue text", "tool outputs", "native call identifiers", "token usage"],
+        },
+        "losses": sorted(losses, key=lambda entry: entry["path"]),
+        "derived": {"v": 1, "seq": "emitted event order", "run": "tau2- plus the simulation id",
+                    "actor": "assistant", "step": "conversation",
+                    "call": "position in the recorded call order (call-000, call-001, ...)",
+                    "digest": "SHA-256 of the call's canonical JSON arguments, not of a tool result",
+                    "step_status": "closed episode scope only",
+                    "run_status": "recorded conversation boundary only",
+                    "usage": "unreported; replay v1's zero aggregate means no usage was recorded"},
     }
 
 

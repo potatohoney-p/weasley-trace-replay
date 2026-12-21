@@ -35,4 +35,5 @@ coverage of arbitrary concurrent executions.
 - [Before/after comparison across the per-step pending count `3fc5f52`](perf-pending-index-2026-12/README.md)
 - [Selective append staging experiment](append-staging.md)
 - [Historical tau2 episode compatibility and its revalidation](tau2-compatibility.md)
+- [100 recorded tau2-bench airline episodes: replay, resume and two-agent comparison](tau2-airline.md) (recorded third-party data)
 - [Unit-test coverage and static checks](coverage.md)

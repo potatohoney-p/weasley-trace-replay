@@ -30,6 +30,31 @@ The excerpt is example and test data. The built wheel contains only the
 `weasley_trace_replay` package (see `[tool.setuptools.packages.find]` in
 [`pyproject.toml`](pyproject.toml)), so the excerpt is not shipped in it.
 
+## tau2-bench airline trajectory excerpt (bundled data)
+
+| Item | Value |
+| --- | --- |
+| Files in this repository | [`examples/tau2-airline/episodes.jsonl`](examples/tau2-airline/episodes.jsonl) |
+| Copied from | [weasley-agent-bench](https://github.com/potatohoney-p/weasley-agent-bench) commit `a64728bb3bcdf79d09af58c999e6de5530d2462a`, `bench/data/tau2-airline/`, unmodified |
+| Upstream project | [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench) |
+| Upstream commit | `05736c27219b769d0be507574dd3135010916644` |
+| Upstream files | `data/tau2/results/final/gpt-4.1-2025-04-14_airline_default_gpt-4.1-2025-04-14_4trials.json` and `data/tau2/results/final/o4-mini-2025-04-16_airline_default_gpt-4.1-2025-04-14_4trials.json` |
+| Copyright | `Copyright (c) 2025 Sierra Research` |
+| License | MIT; the full text, byte-identical to upstream `LICENSE` at that commit, is in [`examples/tau2-airline/LICENSE`](examples/tau2-airline/LICENSE) |
+
+The file is an excerpt of those two result files made in weasley-agent-bench:
+trial 0 of the 50 airline tasks for each of the two recorded agents, keeping
+IDs, seed, termination reason, the assistant's tool calls (name, arguments,
+error flag) and the recorded reward fields. Dialogue text, tool outputs, costs,
+usage and timestamps were dropped there. The copy, its pinned digest, the
+upstream file hashes and the write-tool list are recorded in
+[`examples/tau2-airline/provenance.json`](examples/tau2-airline/provenance.json);
+`python -m demos.tau2_airline` verifies the pinned digest before use.
+`demos/tau2_airline.py` also lists the names of the six airline tools that
+write to the database, taken from tau2-bench's
+`src/tau2/domains/airline/tools.py`; no tau2-bench source code is included.
+The excerpt is example and test data and is not in the built wheel.
+
 ## Referenced projects (not bundled)
 
 Two synthetic adapters document lifecycle semantics of the owner's sibling

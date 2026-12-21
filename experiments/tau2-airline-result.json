@@ -1,0 +1,3643 @@
+{
+  "adapter": "tau2-recorded-calls-v1",
+  "comparison": {
+    "final_status_differs": 0,
+    "full_traces": {
+      "change_categories": {
+        "call_in_one_run_only": 136,
+        "different_error_flag": 2,
+        "different_tool": 102,
+        "other": 0,
+        "same_tool_different_arguments": 19
+      },
+      "different": 48,
+      "equivalent": 2,
+      "first_divergent_position": {
+        "at_position_0": 9,
+        "max": 24,
+        "median": 2.0,
+        "min": 0
+      },
+      "pairs_with_different_call_counts": 39
+    },
+    "recorded_db_match_differs": {
+      "first_write_divergence_at_position_0": 12,
+      "pairs": 12,
+      "write_calls_differ": 12
+    },
+    "recorded_reward_equal": {
+      "full_traces_differ": 37,
+      "pairs": 39,
+      "write_calls_differ": 15,
+      "write_calls_differ_both_rewarded": 3,
+      "write_calls_differ_both_unrewarded": 12
+    },
+    "task_pairs": 50,
+    "write_calls_only": {
+      "change_categories": {
+        "call_in_one_run_only": 25,
+        "different_error_flag": 3,
+        "different_tool": 6,
+        "other": 0,
+        "same_tool_different_arguments": 15
+      },
+      "different": 26,
+      "equivalent": 24,
+      "equivalent_with_equal_recorded_db_match": 24,
+      "equivalent_with_equal_recorded_reward": 24
+    }
+  },
+  "episodes": [
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "ecb3e420badcf8ae066a921317b8b8edb13f4542744ce5b63dee64151006e8ea",
+      "report_sha256": "f2096a8a9b0f0592721bffdda510745b810c951534bf8135fb7c2ba112fd8896",
+      "simulation_id": "a437e84e-58d7-4556-934e-418139105cd9",
+      "task_id": "0",
+      "tool_calls": 1
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "6f5a4bd80242d9dc69b7c80820061fbfef301fd0c5c7b1edba9dc82303b1318e",
+      "report_sha256": "a90a4895ecf1a4e0f50d09a35588f3701db4d48c3b8f82ffa2230baa92ad273e",
+      "simulation_id": "f78f4954-8b2b-4b97-b8be-242aa2881d40",
+      "task_id": "1",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "e0d56313d57a9560f625a15f885f7add30b052cd70c75bc3e5fe5c42ad410c88",
+      "report_sha256": "1878ea6322a34b0276dd7d0be32d073c5320b61f56ff479a53bf2eeea3097378",
+      "simulation_id": "c8f9b369-baf7-4850-ba36-c02111cbefe4",
+      "task_id": "2",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "bc6bdd52fc1baf0796c5ae78f3648786adfcdd4e746383666d32f0a194b95f12",
+      "report_sha256": "ec7b80d0c1ac9ac6f5f4ab75962dd4702385691bb582124898fc33d29f96164c",
+      "simulation_id": "25af6e03-96b8-4c2e-89c0-66b1da5adc0f",
+      "task_id": "3",
+      "tool_calls": 3
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "c1f039da456f3092b6950b785af3b6a545a454805fdb5fb46f454e787844ef8a",
+      "report_sha256": "beeaa313c9f1e6be068013d9366c7163612d6a753f715ac994579a074750f56a",
+      "simulation_id": "de488ed7-039a-428c-9002-066ae855f005",
+      "task_id": "4",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "26da350635f7043cf4d07586af6be1b8b216a4f82358d05bbd2c484ca1153cf9",
+      "report_sha256": "98cb7ac59f076816e7cbdb084dec2e0d732ff325a56ec6a521dc85670582ea02",
+      "simulation_id": "ac075b55-6ccf-49ca-b0fd-caca7dfea488",
+      "task_id": "5",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "dbaf54c73e4e71c1b4b69c1d81d5191c295e4b7c1a21c2f9d2df438dca003179",
+      "report_sha256": "519541a9ba3d9b918d4da1c308cfbaf93903f6f109057a030f28948df1772940",
+      "simulation_id": "b54c74e3-da82-4a89-8f0d-8f25e5871cdb",
+      "task_id": "6",
+      "tool_calls": 1
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 26,
+      "error_calls": 0,
+      "events": 26,
+      "input_sha256": "b08ff5549a1674cae80e18583706155d58e44cf007e0e5430bb78a9915c2267e",
+      "report_sha256": "c422e486dfc8d9576cbec9a5297becaa69da4671479ed060276fcb02ddfaca92",
+      "simulation_id": "c2524015-0a79-47e2-9018-98cbe1181f2d",
+      "task_id": "7",
+      "tool_calls": 11
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "45566052c258c700e3f08b571a3ed8071383a1bf6dfc9c5af22c7172a1e5604d",
+      "report_sha256": "2dcf3e2094b45dc75f9b7fb3e222eeb6430c916b0a04a23b20a3dc49af247676",
+      "simulation_id": "18b9eaa5-8432-4216-ab7d-a6ec55d29ab6",
+      "task_id": "8",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "8d5ef9a2583f64f1ca68ffb058d2283186848a6cd75589b06b38d4fb09676a46",
+      "report_sha256": "dbfde7bb67d7ec4bb35b58a2d50c5b81375dead482595a09d5a7ea23dbd09f0b",
+      "simulation_id": "eaffe6ed-686d-4e06-a4e1-019f894e90b6",
+      "task_id": "9",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 24,
+      "error_calls": 0,
+      "events": 24,
+      "input_sha256": "29d5f2fb2823aa9bcd78ae3b1c810c61a331d84d6f86cb6e3d29716b3c443a72",
+      "report_sha256": "73186b9b256858d8e1205c9f1228d84bce8baa8c395939bfc85e4c13b5fa9a96",
+      "simulation_id": "8e9ccf77-8f0e-488a-b1d4-159c5cc48a03",
+      "task_id": "10",
+      "tool_calls": 10
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 22,
+      "error_calls": 0,
+      "events": 22,
+      "input_sha256": "053ca24d9738c91da35c028ff6124367a4fee65d25dd15fe29dad2de2a7f3da8",
+      "report_sha256": "1f46acfb7221a3285e984b21648590108c6197aee5af554218b9588e332d1609",
+      "simulation_id": "3dc686b8-92a8-4f44-9eb2-557718e59181",
+      "task_id": "11",
+      "tool_calls": 9
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "7f716f84a6fe79682dfc7ea26b811ab84ae7e8f781d8082e2deda4b129032824",
+      "report_sha256": "92b658861b391dc6ea771a2cc24e55dd74ce423064261e42be4e1a21f3883b4a",
+      "simulation_id": "9c5ffafa-4451-40bc-af77-7ddbcbf1c54d",
+      "task_id": "12",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 34,
+      "error_calls": 1,
+      "events": 34,
+      "input_sha256": "3a78e19c171ac5934b5d5444acf460f535d513287150fd5f74af1c543ac09946",
+      "report_sha256": "9adb87a18cbf022f6fa3daa2d916ae3c3753c9ab704991b806f8c69a4f6e65f4",
+      "simulation_id": "59d29b77-cb4d-48c3-860a-96c9c4fbe1af",
+      "task_id": "13",
+      "tool_calls": 15
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 22,
+      "error_calls": 0,
+      "events": 22,
+      "input_sha256": "fcec9e5362bd3ebd5f259b88b9d3ebe1604818af5fff6deec98d12ea4917c694",
+      "report_sha256": "994453ac07446fe76503bc871b034dc7305e2a5b29da9a9a258b9dbf2de234d4",
+      "simulation_id": "807f96ce-03a9-40ee-af20-2c5bfb6890f9",
+      "task_id": "14",
+      "tool_calls": 9
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "204c0c46a4d00e4991aead865262f462c7e84e20c186170e3a4bc66d749e3408",
+      "report_sha256": "1088e26e1abdf6ccf3aa08e35c75e1aac4536e325724b94642924061d7440e3c",
+      "simulation_id": "3694c090-2a1c-4c19-a519-f5aa1697a671",
+      "task_id": "15",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "4a630c8b9cb4d0d9db312a26c3b9fa400a6935a1cb855eb4b3f7a2bc9f1b5c60",
+      "report_sha256": "15da5adf359d55e4418bb38798c5a7beeadd13917f2dc444b67c148e1105120a",
+      "simulation_id": "e38d0ed5-828d-4119-bc79-697e945e2f0a",
+      "task_id": "16",
+      "tool_calls": 6
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "16fe875e1b74ddae0929381780153cacf41cf1f0aa0f9889a50a4cbb39a69a8b",
+      "report_sha256": "173f484479de241fd584936bece3e94d77006e98556fb50f40c03ff58973e519",
+      "simulation_id": "5aea8c57-4d2b-4397-97de-5a0439e14d8c",
+      "task_id": "17",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 54,
+      "error_calls": 0,
+      "events": 54,
+      "input_sha256": "ee8ac1edc0badea57019c01e725cdf72643ad7cf25d25ab011a7d90d9a66a0d9",
+      "report_sha256": "449b8a0e666d5d99ce640573eb85a4a0d6434fdc653477a8ededec042690b71d",
+      "simulation_id": "9d708a34-a2af-4038-9132-d4a68ef0ae5a",
+      "task_id": "18",
+      "tool_calls": 25
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "ce9a868227a5241957c3f5ca70a646110813a29e8af74132a2081f5f875e0e63",
+      "report_sha256": "047e78862e4cafdcbf072200272db711feb81f2d5463041bae61d534c2f7904a",
+      "simulation_id": "ae295ee1-822f-4225-b910-00f9664e8e62",
+      "task_id": "19",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "772212d60500d6a631c48ee519e43da23c2ed630a48f2f835b3486395c294d17",
+      "report_sha256": "2462930140a3009277503cffc55a32d19162552f906a8463464a1d2b7272a929",
+      "simulation_id": "94fe84b4-a600-4845-9c4e-0fff6b906d89",
+      "task_id": "20",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 32,
+      "error_calls": 2,
+      "events": 32,
+      "input_sha256": "f70d64103547fe228fb0d96910067915627eb046b54a91b78a1eb063c1564eb1",
+      "report_sha256": "1ec5f5b35ea557c1cfb6f7c9beeedf1e4505371683f60886d2eab6513f0bb21b",
+      "simulation_id": "1116057f-9f93-4520-acc6-6eaed1ee1200",
+      "task_id": "21",
+      "tool_calls": 14
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "e7b82a4ea6db7b903e7dbf2e83e55b0c653c3ee3d31f57428b116fb9cf5cdd9c",
+      "report_sha256": "2a6fa6462842326ac842c5fed107e8b573366cc45393b25a342fd8e3938dbfac",
+      "simulation_id": "721779ae-6a1e-4fd4-88c5-f6fb3e8ac5b8",
+      "task_id": "22",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 32,
+      "error_calls": 1,
+      "events": 32,
+      "input_sha256": "a84298062e0c039b8ec7d84e396050c5ef0e478366618df89454be363b911c66",
+      "report_sha256": "14cc556e67fdeb6332b18d1e153fa09ec225ec4604d19bea86dc59190ce21519",
+      "simulation_id": "1affa907-daf4-4f1f-ae74-c1ad89b11ce2",
+      "task_id": "23",
+      "tool_calls": 14
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 52,
+      "error_calls": 0,
+      "events": 52,
+      "input_sha256": "f8806dcacfb5cdd605360fc945f45284cb0650b79a7f163080e7cc09556a3ca5",
+      "report_sha256": "41884652372fb3ed1872f77fa60acb535f803b6bc2392a8a1285d331090d472a",
+      "simulation_id": "c29dd42e-2daa-4b6a-9f73-3547ab3a8301",
+      "task_id": "24",
+      "tool_calls": 24
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "1a91573cbe81446fad6904bdb884847b8b6c8c6d2c22e4d6fb1e926ffdc3d522",
+      "report_sha256": "92fa41e1f4506b387d128667047e4048c67020f184001a46e3cd841c9c56a6b9",
+      "simulation_id": "964b42c8-0375-440e-8a72-b2cc287a8db0",
+      "task_id": "25",
+      "tool_calls": 6
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 12,
+      "error_calls": 0,
+      "events": 12,
+      "input_sha256": "32c48470c441d8ba67cd9a4101f7b3aa91449ffbfa1ec0c35f79e31f30883099",
+      "report_sha256": "b323bbea203251f253249e690947ed3fa4bc3614603fcc6040dbc8053cd0686a",
+      "simulation_id": "001cbdfe-b0e1-4640-9d2a-706322f70168",
+      "task_id": "26",
+      "tool_calls": 4
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 12,
+      "error_calls": 0,
+      "events": 12,
+      "input_sha256": "3e5698f66f91ea7e4eca368cfb59c14d6eec7f6d63aeb108ae8b423cf550c690",
+      "report_sha256": "2b454afe50380ce12c58dabaae36b3265237ae2c1d20b2185e483b771c1311cd",
+      "simulation_id": "080acd6b-6f95-45a6-9c5a-6fa823cfc99e",
+      "task_id": "27",
+      "tool_calls": 4
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "f56275accb1745909544aa97aad16616039ba97212b09c00c0f490d31a1f623e",
+      "report_sha256": "31d97537850683a3a0f5383993a9d2bdfb145687be08e84edfb7a0a5ede95536",
+      "simulation_id": "c5ee355d-e748-44e8-ab0c-5ed30a301eb8",
+      "task_id": "28",
+      "tool_calls": 3
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "4337dddc025a3636601aafd031f6db4d7f1c0369c8613c4714ee163a88108a75",
+      "report_sha256": "949940c25d6c8c2dd008892a29bfeea2aab009ad61671627639aa045a9f7d6b1",
+      "simulation_id": "38323184-cea2-4633-906a-c15c2e713a5f",
+      "task_id": "29",
+      "tool_calls": 6
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "211d81632c37bb16729937b2ddd2223b85ccb87ca8157463e6b2df13f251b832",
+      "report_sha256": "28d914a111b047842a5480bf1244ed0412815888c249ebdb378a54427f389eb2",
+      "simulation_id": "db61ee6b-75dd-443a-8a1a-0da60da24473",
+      "task_id": "30",
+      "tool_calls": 3
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "3f69635d9fb1cd40a53b7523eed745d572ba943dd2902a9a1ec8743ae87c45de",
+      "report_sha256": "4cd29203dab374e9e3f13c42216c247ab7bce03274dae35227dd675e39ecbcf1",
+      "simulation_id": "2ff2b861-feca-4f62-961e-dfdf5f3cba91",
+      "task_id": "31",
+      "tool_calls": 2
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "28dca0302cf537975401b303939a153c876881723c4992fb2d9d380a9c9843d5",
+      "report_sha256": "b9c6c1e7746850c092e642e83d5bbbb33caa37a4ce19461adc47f894a7d97b1a",
+      "simulation_id": "acb7c20e-f84d-4456-92a6-b6dbaada9aef",
+      "task_id": "32",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 22,
+      "error_calls": 0,
+      "events": 22,
+      "input_sha256": "2982b3fb298b3a54c4c73eac633820db596adb49024be598554bd30d74c68717",
+      "report_sha256": "3a9be334500f0008b539ecf82562b8f0f1d6285374c29ef2ad056ac5438ee89c",
+      "simulation_id": "d6d40f13-c01c-4546-bc9e-9eba8a701f19",
+      "task_id": "33",
+      "tool_calls": 9
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "88067c2c16cafbffd9077e6dafe490825180705adbaf99ad4a934d3ad5edac12",
+      "report_sha256": "4a5f6290e9d82f4ece5879e4dca00f027055478dd0c2d10091d0e370d35a95f5",
+      "simulation_id": "a1b13641-efd1-47bf-88de-274adb2d4fbb",
+      "task_id": "34",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "c0e87e9f389f16431d9b778ad99eff36575e4bf594e98ac11e45abd0ba88882a",
+      "report_sha256": "7efe363c0e2a991c563311c6cc689341bd2a1c91cd740dee00a7f79d4d6fcdb9",
+      "simulation_id": "f2b6f9d2-088e-4b6a-8d4e-65fb73d731e4",
+      "task_id": "35",
+      "tool_calls": 8
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "b6624c2a03e5c9c1f453b1aab7098cd5ae9f5ef5bdd1ba9c3d258b5a6e2ebe22",
+      "report_sha256": "9b6930f60d2d78ee7997da7c23097075a8cade514cb3fe7588d273bcd947aef6",
+      "simulation_id": "465bc101-9b6a-4752-997e-757a9584f74f",
+      "task_id": "36",
+      "tool_calls": 1
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 22,
+      "error_calls": 0,
+      "events": 22,
+      "input_sha256": "1f403c83d00a0e2fddb37b9b36ecb690c00e283c3eac6d2ac12ce8fec7a3a87e",
+      "report_sha256": "defe817f1e6cfa816bc7c9c85356e0ebb2520803a1cda945492ddd5104c7e809",
+      "simulation_id": "a24b20b7-9008-448a-97d7-aafcd1a05525",
+      "task_id": "37",
+      "tool_calls": 9
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "2d091bdfcae90aa3f653afcad840da231accfa0967140fe76bee3ba76151ae6d",
+      "report_sha256": "8b48efb2d72ecd2c7b1249ca8f4b7be2bc47ae890b41b66266873bd9a1ca92ab",
+      "simulation_id": "fc6833f7-76e4-4343-9712-7667336f1861",
+      "task_id": "38",
+      "tool_calls": 5
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 26,
+      "error_calls": 0,
+      "events": 26,
+      "input_sha256": "a214040bbdb3fdbc49279dda911e9f0a6cad376d40a526dad2c9ace3b12e9b33",
+      "report_sha256": "d7bd8219d291a402a6600368eb66a1456f5a353d2085f557ec9b1f761ee93c4d",
+      "simulation_id": "78e1582c-4b0e-4d2e-b690-d2832b0def41",
+      "task_id": "39",
+      "tool_calls": 11
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "d6abe0fe65127a5858a5df6eddc0448d7725655b3144bf13b135c3dd5fff133c",
+      "report_sha256": "59166442932e14a3963a8f0ea802f63a38b9c42a741c27980339c6336cbc7401",
+      "simulation_id": "d9256fd0-9da2-471d-9d13-eeba0cb2b3ec",
+      "task_id": "40",
+      "tool_calls": 3
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 38,
+      "error_calls": 0,
+      "events": 38,
+      "input_sha256": "1aa04b86698060269ff5edaa9ed7432f75f6c611c43bb0614250c61679db0821",
+      "report_sha256": "0596a2eddbc778e44fdbc1417b9375a51c29cc69faedb4f223015183c88a6d92",
+      "simulation_id": "654f411f-53b7-4d35-98f1-e88095f704e4",
+      "task_id": "41",
+      "tool_calls": 17
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 28,
+      "error_calls": 0,
+      "events": 28,
+      "input_sha256": "924ee23736432b7da1953f12a449cfb9b83012e22a8900625be4a01e8b615f14",
+      "report_sha256": "3ff523a9730dbfd56334c084a738d98c2e180679a14289979811e5d5390fa248",
+      "simulation_id": "c292a810-141a-4880-95d3-37b2d1f97956",
+      "task_id": "42",
+      "tool_calls": 12
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "72b720b0de2e1abdf9206fe48c88a2258a38383283f73444e6eb415e9098717e",
+      "report_sha256": "28643c66d44302cf51cf671662fddcf9dd8ae8b0606e72d536fd31695a1f7be2",
+      "simulation_id": "d1290897-ecb4-47fc-8cf5-d0f2fd4acbf1",
+      "task_id": "43",
+      "tool_calls": 7
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 64,
+      "error_calls": 0,
+      "events": 64,
+      "input_sha256": "e9a6751bdf635049d64521e91a567319b162d9f39c5651b5cd1f329a8025af4d",
+      "report_sha256": "3d0b6b7b8617a059c8f557c78f21ab11198a5bf5a87d87cbd0ec910959c2c1d7",
+      "simulation_id": "7281a3a9-851a-4c91-b2b3-889fe20e20b5",
+      "task_id": "44",
+      "tool_calls": 30
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "660bedb2d26807cf8b9f2d54f4e26dd4997b1a2cfe2e0cd98c6b51f0438ce665",
+      "report_sha256": "c394882fd89e963d4a1479d02b8a19ae1561a5b952c1bd95f29de954948600a6",
+      "simulation_id": "a1dd7ebd-8490-45f3-a8cd-bbe403b4e9c7",
+      "task_id": "45",
+      "tool_calls": 2
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "fba9b503408f4b48bb8541edc86fc8df77c2d7dbd8addd77d4213671a2e2c244",
+      "report_sha256": "2677a2b813e186366ed84fcc279794b56252f8829c08efc3434eb5ee3915280f",
+      "simulation_id": "631cbceb-764b-4267-ac09-5f59985af29d",
+      "task_id": "46",
+      "tool_calls": 1
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "87b6ebbb51a32c217224c05d5a194a8b839e65166a661328ad9b7d9470053067",
+      "report_sha256": "e4646d080316748b27ae7aecc1852f66caeda60b9ce9294ee3b0d90e1f9c1408",
+      "simulation_id": "7b6f70f0-fda5-46a9-9cfa-60de828632f3",
+      "task_id": "47",
+      "tool_calls": 2
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "c42ec89e82a9b3f168e7a4f7931ebed3f5fce328dbf22fcaa8b3a869923a003a",
+      "report_sha256": "d3d14c185cd510085a3cdec95782a165aa60e8f6a8c6828d5bcb6feabb6c4c88",
+      "simulation_id": "830f1ac4-f6d3-4d6b-95b1-f52045527e10",
+      "task_id": "48",
+      "tool_calls": 1
+    },
+    {
+      "agent": "gpt-4.1-2025-04-14",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "f4cc6f03b9f672bb1a98bc445a2786585f501b7727f1850e2959cb82f70f88f9",
+      "report_sha256": "840d9d38384246699b1a56a411a714cb1a96f896c06dd097172046a8a4bd544b",
+      "simulation_id": "d2e15203-ca33-4c9f-8c3f-19e5c06ab4be",
+      "task_id": "49",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "81bd71c99c5809b4bcddb1d4e2ffd846f22da7bbea6cc21ae2fa0ad19ebaf4da",
+      "report_sha256": "9a19aa3205fe27564a51436ead63ee9266747088c91bc6f7022fb5e362635fc1",
+      "simulation_id": "36b607c5-21ac-4ca1-84d1-f0ca3f23b98a",
+      "task_id": "0",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "e2e2db79431f534d52d6804f9f103de26ffebe2d35701a09353fff071dd5fda0",
+      "report_sha256": "54d3d839b908825cbfb555275e671caee44ed82c38b20a60b4d1d89d42e20a37",
+      "simulation_id": "923a9476-fe6c-4629-b6a2-2cde729bd737",
+      "task_id": "1",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "e34a10d9a3037014fdef04286bb0b0888378b827caf666d0c38f2691920f2dc5",
+      "report_sha256": "6fb57a8efdaf428df7f3df9afd9f9b798d914943e91e7336d6474803d3fa7d27",
+      "simulation_id": "18549b2b-1120-43f7-9233-8645a1f855f4",
+      "task_id": "2",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "6c08c2b95632c3c1ab33d18c45eb3196a1ddf58ce3dea7894eb2c333cbafca9d",
+      "report_sha256": "05285e840d31f5e353af134129a6c86d62250b4f3050a88c2e2c090025f13d9c",
+      "simulation_id": "4f190c99-f881-46ad-adcb-3579afa08492",
+      "task_id": "3",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "054165f4ac97867a350d4801ea600344ec91cdc5dff1f95fd3eb8f46c191216e",
+      "report_sha256": "c183e7fdefaddbcdc46ffc1ace57ccf2f0799a4127bf84e004b5adb2d52d5769",
+      "simulation_id": "c2b5c732-7cd4-46cd-9ae1-650e23850385",
+      "task_id": "4",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "b94e17f97f555a50436c701f859a655d2d217a4c336f80857bc4f882a87d02d8",
+      "report_sha256": "c60140db842c3e4686582c39d0a32774af22aad8d2693ee67e67c4ff2e9901ac",
+      "simulation_id": "5144439f-66f6-4fb2-92b2-2d0d4a5b3d2e",
+      "task_id": "5",
+      "tool_calls": 6
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "0ead599100ffcbaae6892c346922ed62faef20418ea591d728a12d979acd197d",
+      "report_sha256": "6e008f42f163fd70e1bfe8ec2bada0131adf834155c49709766d7cb0fd6a1b5f",
+      "simulation_id": "9f496043-4604-47c0-b757-800829c553ac",
+      "task_id": "6",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 30,
+      "error_calls": 0,
+      "events": 30,
+      "input_sha256": "0888724728cd0a4ad902888ab62650980a8fc19594ba9900205e7aa1948c58ef",
+      "report_sha256": "08123cdeec2e8b617fd90c4b62ed8f322c9b20337b951c693d49f04b8243d51d",
+      "simulation_id": "8fa8a685-8676-4b76-a2ab-0495aa88bcf7",
+      "task_id": "7",
+      "tool_calls": 13
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "24d833fae8c2b8684ddc5e0b08738a763fce58c96ea8bcce696f71f1722cad1b",
+      "report_sha256": "d477d985c9a63fe6148ea942c610fe279aaef10b51b1636f22bbfd37f2c38b6e",
+      "simulation_id": "7cc90ec9-086d-4624-ba74-ed061964115e",
+      "task_id": "8",
+      "tool_calls": 8
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "99f6c736fce80d483dbd500f9a2086ed8554572aa10c371bcf20018cecbf1942",
+      "report_sha256": "8197ede3141a1fd454128698b67957cf9eaed7de2dba8127bb534210e8aab28f",
+      "simulation_id": "d3c4b0e0-bd8f-4640-bc91-353bef8bbe6b",
+      "task_id": "9",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "7654662303d997edd88eebdd68f9526eeed66c2b722d5a90b24192ebc06ac85e",
+      "report_sha256": "b2e1af003ff04ed680162785a40f782a83db51b6d83c8db055fa4f562cf06286",
+      "simulation_id": "890f717f-cca2-4492-b12b-ce46ee5a196d",
+      "task_id": "10",
+      "tool_calls": 6
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "20698ea5864aee8fc049011132652fd9502de5d91986fcfb907455ae2ab4a8df",
+      "report_sha256": "eb4fb1af75c1a568a8ed4bee983edf23866a29122f61192381fbfeda61a87660",
+      "simulation_id": "835560d5-61d2-4c11-a276-042edd7b0c36",
+      "task_id": "11",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 12,
+      "error_calls": 0,
+      "events": 12,
+      "input_sha256": "436306f8c7f9bae333d3daaa37b208c832948ebb90b45345cf2192f6f6bc3083",
+      "report_sha256": "6debd191c86efbea57e2028aa75872867f99a41b447deabbadb0b15edcbb68a3",
+      "simulation_id": "5bf62d2f-8b52-4602-9a0f-a6286a25eb2a",
+      "task_id": "12",
+      "tool_calls": 4
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "37396bb41f6e4e44c3c9b842ac4e19573aaee4a2d66c837acecc1618d0c21934",
+      "report_sha256": "6dbdedd336ce34c1ceab4637c1a72092beb14dec331fce82aac242dbea1c73ea",
+      "simulation_id": "5f87e69c-9ab7-4824-8fae-0fcda15b98c6",
+      "task_id": "13",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "b203611ebc4badd1d4708b5d820bdf8a2d43eaecbd32aee3640483f70c91a49e",
+      "report_sha256": "c8aea30ddc7fef69a8ba3e6ffd72b01cf8ef5f06efd81716af099011295cfdcb",
+      "simulation_id": "96e1caee-1a6d-4687-8baa-3074f79d0a25",
+      "task_id": "14",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "d4da1d8874197879e7d0f1d72e9d861fd69ed6413d2dc488e38ab2d6f3f208e0",
+      "report_sha256": "1d5037e1942f0a2e618e8c4807e933b250034f2cc627ee2f58799de579990298",
+      "simulation_id": "c89c8158-bf53-4ad3-aa9d-b379ffc19dca",
+      "task_id": "15",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "6788194bdb185a9e15c3439b03ad42160205ec7f402fb1d6b2e3c1ee25c7f347",
+      "report_sha256": "e267d45a0630d57e04e55aaba2b57080faf9e87d8ab1bb0a6035b794de77b48e",
+      "simulation_id": "f7838122-70b2-4e09-ae40-ad9c3a2a03bf",
+      "task_id": "16",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "496f66f1a03d846f1a1f498693361dac4809830a984390734b6ca890744b36bc",
+      "report_sha256": "85c63a6c99be32741ff89cf58d0939e36d2931ff5b3129086b3a695cabf4f465",
+      "simulation_id": "7a9351dd-2c6e-4143-83c1-04d53665446c",
+      "task_id": "17",
+      "tool_calls": 8
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 52,
+      "error_calls": 0,
+      "events": 52,
+      "input_sha256": "06fb3a8b786734e8030f3d5adb9424f3dea98a513e2a20b50f70f1c122c99ac0",
+      "report_sha256": "09b163ca038dae62814fa4d4b35abbd3d30e9efbfd144abb079df63ef1897eb6",
+      "simulation_id": "0a1f7cab-3d60-4021-8137-589c2a2e9642",
+      "task_id": "18",
+      "tool_calls": 24
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "fb1805a96103d0ea9dcac09c529b2ee12eaf9900b7a79fae03e68bf737185f81",
+      "report_sha256": "670ed56e6ae6cbfc06e3f2eb6de4f1475de4ea320455f26480e4944c27a5e3e9",
+      "simulation_id": "ff583552-016f-40c9-aa83-48634884aa4c",
+      "task_id": "19",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 12,
+      "error_calls": 0,
+      "events": 12,
+      "input_sha256": "d8a80197e34ab44ca7d34b8010d4d4fe3ea557e61bc98cda2b534d5e614e7699",
+      "report_sha256": "7146920fe7579b1d7b0812fc39e95a0ebc5f84bde2e41a258120c5168bd43dc1",
+      "simulation_id": "d6f1767c-b5f0-4041-866b-b380714ae95d",
+      "task_id": "20",
+      "tool_calls": 4
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 24,
+      "error_calls": 0,
+      "events": 24,
+      "input_sha256": "9175e47697f15b76501a95af5df7faafe7afb01d726a897fb2d33f23dd5367b7",
+      "report_sha256": "e8d2f2b30d12cca166b0f6becae138db0dd6dc4f1150eba00ad9022d73af5c16",
+      "simulation_id": "760c4258-f159-43c3-9e8f-64ee2d7bc7ec",
+      "task_id": "21",
+      "tool_calls": 10
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 22,
+      "error_calls": 0,
+      "events": 22,
+      "input_sha256": "15dc149fb76a37aec8f7f55b66c0bde4f1aae9ee1677b8b25acfb4b3542f6d09",
+      "report_sha256": "a5a63eb72f3a53b90ab570e780cce0d6eca26c920995d4eca29ca338dc2d8b07",
+      "simulation_id": "cba4e26b-5bbb-4e03-91c1-018a8bdd3f54",
+      "task_id": "22",
+      "tool_calls": 9
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "7ffa92bb5d99d8359860082bb876d10ef219cc14ae5cd10a3c840c3a2f84d001",
+      "report_sha256": "792d1809efaf59a5cda81208a4a80bb56cf64a71f122dde785f3fcf36e1c72f1",
+      "simulation_id": "d0e6249c-747d-4fb8-b33e-1e0fae729ef4",
+      "task_id": "23",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "8f4441e704c817ea7b183fecf3bd2193dd2863b5a9be10a8df45be164ed46d82",
+      "report_sha256": "40208d48442cb242ad176d12e4c197cb78c2acc41fc9cbd89131d05659023519",
+      "simulation_id": "f530f6d5-6f9b-44e3-a591-4d3d1f84f8ec",
+      "task_id": "24",
+      "tool_calls": 1
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 12,
+      "error_calls": 1,
+      "events": 12,
+      "input_sha256": "f854057be0f1c15b38e90a130dcafa439b66464c74d164986810ae24325e5655",
+      "report_sha256": "410bd0c0de5114033d5ca8106df5c293aea7cce5443cf3c5c466c0f2fa95ad00",
+      "simulation_id": "73568335-5f3f-4488-b40c-6f9c91635389",
+      "task_id": "25",
+      "tool_calls": 4
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "63e4930b353225d03e3d6dd6e570a421e0ef1c5c8e4457f68d5a61fe08c78a92",
+      "report_sha256": "5b453b189ca8636113c6e6bfdb6e2c691b9da422897fc0f79da9f07189003fd4",
+      "simulation_id": "309d562a-3d48-4cde-ab41-08138db75354",
+      "task_id": "26",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 20,
+      "error_calls": 0,
+      "events": 20,
+      "input_sha256": "8729cd923ade07670cb89ee585e05c25f279a245e396c4c7adc4a239590772dd",
+      "report_sha256": "e3b6c2b993dca151a3f22a31085afc0074bc9a9c77db97afbaaab55323815ce1",
+      "simulation_id": "6f2e86c2-d594-4c12-bdfa-c62450828f37",
+      "task_id": "27",
+      "tool_calls": 8
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "ba334a6eacb7e67710abe8263c856f9791a51d337f8bf3be071dcfe9cc69714c",
+      "report_sha256": "a4893ecf252d75e8f46a4dae26eaa6bf368d64f43fc098a9185dd4ccc6c5c6e9",
+      "simulation_id": "7314d029-e7ae-4cc3-bef2-aff2219b77e5",
+      "task_id": "28",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "e3b38138ca661e99006d22178d61c3a6937febb2250a72b5e5d12e01da8c781b",
+      "report_sha256": "3d464a64c85f17822b6f51b25a7ebadc88cf55dc21b6c7da830e8bf5372abe00",
+      "simulation_id": "56670db9-9d7f-48f1-bde6-d5fd498926ca",
+      "task_id": "29",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "27b47e20093cec2433c0e647a7118e29d6805036a825dbaedc2169893e88e12b",
+      "report_sha256": "b58ebc7e455007f1e264c9abf7136953974fa7be3c8d2b8b0a2f2ffa9a386c35",
+      "simulation_id": "f564b8f8-21de-44e4-8e0e-c3c31cffa806",
+      "task_id": "30",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "ab3cd181bdb0b6ae8134e15d7a39a2798cbf502f0754633811a835a6ce0c6208",
+      "report_sha256": "cfbdfc5cd1e3355d7b52f7014f4f00d6cddb05aca3d2d419c9bd5ac6b7627aa2",
+      "simulation_id": "a17b88f2-d5f9-45d8-8f66-4c9e76c3d092",
+      "task_id": "31",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "2d1f8c9f8c44d88b1012768dfbcf47350116330dfb39d7c7e3f319af8d656973",
+      "report_sha256": "64f30c2e1f94c4d4f8a76c943f0c0bc365b93da2faf0b6b228d9cadad5c4096c",
+      "simulation_id": "47436186-c58a-4759-bcd3-bc8458b2809a",
+      "task_id": "32",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "96255e4c4f7171e695a37aa469ab6b6dcdfebd345cd3d5664d5dbf73fcbfa78e",
+      "report_sha256": "feea9bd21b358a431dc0845767ca59a2c636049e57f357d33edde7f9316cc847",
+      "simulation_id": "0af690cc-f1ba-44bd-ab0d-0a4ca3ee0de3",
+      "task_id": "33",
+      "tool_calls": 6
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 14,
+      "error_calls": 0,
+      "events": 14,
+      "input_sha256": "d775b8ab217c724674cd719f66386b2a9d7b753b08cab825b77b1296c4adeb1e",
+      "report_sha256": "16f7aa7dd8b8be6208183ff1b47afca6fb7a5278eaab64dfdb29c495a04ee91a",
+      "simulation_id": "3324db5f-9cef-491d-9777-a6970d68fad9",
+      "task_id": "34",
+      "tool_calls": 5
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "10c799f9fdc51127a3c40440057fb2c6a2e03d965835e85e55e091d80b42d8e0",
+      "report_sha256": "eb9e27b93b30145c0837cc64affa4159b497dc6010164841e297aa9effd38d7f",
+      "simulation_id": "9398368c-f385-4d35-90a8-c1b8491be048",
+      "task_id": "35",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "ce40a2e101cf9156bbf8c76759d5f0221f2f1882f7ed387e28a5b67e119b0e05",
+      "report_sha256": "c7ba0cf4f2fec828c73183aaf07f38c1860d58818b0a061b76d1fc59079d01f5",
+      "simulation_id": "38490e27-7c29-4e77-a134-a99f79926542",
+      "task_id": "36",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 22,
+      "error_calls": 1,
+      "events": 22,
+      "input_sha256": "ee4ae8ed915dd150925ee34c98a4351de5d1e2e33e7fde440bc5d9b60a5d6919",
+      "report_sha256": "87b831dbff465dd9fbb49746e885e18c6f50169f1f9a948d0e413098316cd5b8",
+      "simulation_id": "a8495c0f-5f15-4894-a16b-33a5dc314b37",
+      "task_id": "37",
+      "tool_calls": 9
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 18,
+      "error_calls": 0,
+      "events": 18,
+      "input_sha256": "d4290b6008964f05cc348b2aefdcaa8a784b2baf624f267e019671c4d33c9b21",
+      "report_sha256": "8d1acb5caec8a1cd3402b9b44ee0b3c8e2ed2be24daa3c6dedf1263ac6090079",
+      "simulation_id": "f25a87a7-fc33-4a82-83be-1a1f3fe57746",
+      "task_id": "38",
+      "tool_calls": 7
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 26,
+      "error_calls": 0,
+      "events": 26,
+      "input_sha256": "f92b1cc53b4427f07e39cce5ce15463f8702e38c7ddb714ce3648c828aeb485a",
+      "report_sha256": "f80551f0f19d171d1bec12997cab0f4754590e5b3dc0f9a627f66194601e5757",
+      "simulation_id": "f900141f-6d3d-4893-9102-da9d3a34a465",
+      "task_id": "39",
+      "tool_calls": 11
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "e6659fbf942bae1c804c1b917bb829ed0abdc076a2b7d1d4dac907921a52fc13",
+      "report_sha256": "32a97904e6020f898a36290302b37f5045ae8e3b3b5bb13022bbbfa9d4069d2f",
+      "simulation_id": "8ecbe21a-ab41-4cae-bb60-e1e8b1bf255a",
+      "task_id": "40",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 22,
+      "error_calls": 0,
+      "events": 22,
+      "input_sha256": "f20eb6a6ff8b07d00b72b973e0722402f534afa4aa3b9a7d797c60429bb0adba",
+      "report_sha256": "03e5322846d986257d6016a4e6ac11b0867e75ffc8dbb932d94c531a2623a0ec",
+      "simulation_id": "8a6efdf9-2b13-4c98-8259-805c36d52327",
+      "task_id": "41",
+      "tool_calls": 9
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 26,
+      "error_calls": 0,
+      "events": 26,
+      "input_sha256": "4aeec4f47593e70545910c36b48e708c30dda25d83d78e9f2c3bd0ee0e4e207f",
+      "report_sha256": "f3dde5edbc5d43e0c324708178860287def16e2907dbda7e180278efc8083a54",
+      "simulation_id": "a8404b90-89f0-4053-b86e-1f07f5388c26",
+      "task_id": "42",
+      "tool_calls": 11
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 16,
+      "error_calls": 0,
+      "events": 16,
+      "input_sha256": "ca0136902f95236b65116eaaeead57f8292ca3900254f80614b6e74172ad40fc",
+      "report_sha256": "e63e43a7cbac002e56949d6399391b6442c96aeb97900567b4b68d611f333dca",
+      "simulation_id": "d8e76d63-2f05-48f8-89e9-c0cf5c66d7d4",
+      "task_id": "43",
+      "tool_calls": 6
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 34,
+      "error_calls": 0,
+      "events": 34,
+      "input_sha256": "47e575134f7399af44acedc0068d9ae139d7b87be08100c9e1d647d9e8e5d9d9",
+      "report_sha256": "b6d8a7d14e4f20ca73c85e770c5cec70bf04edf6fc668803f0521499b7ffaa2f",
+      "simulation_id": "30bd120b-eb9a-4134-b834-55204ae94a68",
+      "task_id": "44",
+      "tool_calls": 15
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 10,
+      "error_calls": 0,
+      "events": 10,
+      "input_sha256": "6b25ef3a6b098c50f8bf89af522352d2b043e6e6d8010ea54cc4fd567c61a4c9",
+      "report_sha256": "57ad61f1f1a4507b85dda41db2e777f8087e01432c50665f87f1f84544fbf631",
+      "simulation_id": "b0eedcd6-8feb-4879-910e-28525af06516",
+      "task_id": "45",
+      "tool_calls": 3
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "14b6c50eeebd3b9a97a358211dae2d3f63708c3d9f620f22fb56de6e486fcd5f",
+      "report_sha256": "63c12220e33ce915a8911da777f34bc89c61085c4effa1f7b01b9217ed7aa1aa",
+      "simulation_id": "bfaceb85-d727-4de5-b37c-e31fdf90fb39",
+      "task_id": "46",
+      "tool_calls": 1
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "6b9c9aa7f68585188cc782381c4d8d33dfe565d2f5ce31e682ca2c85742f5cb5",
+      "report_sha256": "341ebd541ed1f1d6d2b99bef281f7dfe2df8ea80503da2ddfcc0e429d6280bff",
+      "simulation_id": "e184e55c-08c7-4463-9df1-30822bcba703",
+      "task_id": "47",
+      "tool_calls": 2
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 6,
+      "error_calls": 0,
+      "events": 6,
+      "input_sha256": "cb7f17a3f882709a9d492a5930e8d03549a5de7d2e9dc530a18fa289ff819510",
+      "report_sha256": "eb58fc6c3f7cad6008432a528c13f2dc46db1118c998535b9b0298b58762be5e",
+      "simulation_id": "c7760ced-1f0f-48b2-b13f-28b02e218a21",
+      "task_id": "48",
+      "tool_calls": 1
+    },
+    {
+      "agent": "o4-mini-2025-04-16",
+      "boundaries_checked": 8,
+      "error_calls": 0,
+      "events": 8,
+      "input_sha256": "080788e917c6d870afddbc1c0144364a4d0831bccd8fe8973b2dc1b368c23c4c",
+      "report_sha256": "b742d1eea18614b89d457cef724d05ba129861bd7727641cf82bc255c01a13bc",
+      "simulation_id": "2d64d778-a7e2-4a43-ad4f-daee30256cfd",
+      "task_id": "49",
+      "tool_calls": 2
+    }
+  ],
+  "evidence": "recorded third-party data (tau2-bench airline, June 2025); single agent, one step, sequential calls; trial 0 only",
+  "fixture_overlap": {
+    "agent": "o4-mini-2025-04-16",
+    "note": "tau2-single-call-transfer-v1 hashes the tool output; tau2-recorded-calls-v1 hashes the arguments, so the digests differ by design",
+    "same_tool_and_status": true,
+    "simulation_id": "bfaceb85-d727-4de5-b37c-e31fdf90fb39",
+    "task_id": "46"
+  },
+  "format": "weasley-trace-replay/tau2-airline-result",
+  "format_version": 1,
+  "source": {
+    "agents": {
+      "baseline": "gpt-4.1-2025-04-14",
+      "candidate": "o4-mini-2025-04-16"
+    },
+    "episodes_canonical_sha256": "72dc4b48fc8fe2a75f85dd5750c513f52cde0ce49c83c2f82e7706708851c7ed",
+    "file": "examples/tau2-airline/episodes.jsonl",
+    "provenance": "examples/tau2-airline/provenance.json",
+    "write_tools": [
+      "book_reservation",
+      "cancel_reservation",
+      "send_certificate",
+      "update_reservation_baggages",
+      "update_reservation_flights",
+      "update_reservation_passengers"
+    ]
+  },
+  "tasks": [
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 1,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": null,
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "0",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "1",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_flight_status",
+          "candidate_tool": "send_certificate",
+          "position": 4
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "2",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 3,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 5,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "3",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "transfer_to_human_agents",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 6
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "4",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 6,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 5,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "get_flight_status",
+          "position": 4
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "5",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 1,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": null,
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "6",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 11,
+        "candidate_calls": 13,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 7,
+          "other": 0,
+          "same_tool_different_arguments": 2
+        },
+        "changes": 18,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "get_user_details",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "7",
+      "writes": {
+        "baseline_calls": 3,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 3,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 8,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "book_reservation",
+          "candidate_tool": "book_reservation",
+          "position": 7
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "8",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "book_reservation",
+          "candidate_tool": "book_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 5,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 10,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "9",
+      "writes": {
+        "baseline_calls": 2,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 2,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 10,
+        "candidate_calls": 6,
+        "categories": {
+          "call_in_one_run_only": 4,
+          "different_error_flag": 0,
+          "different_tool": 4,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 12,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "search_direct_flight",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "10",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 9,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "calculate",
+          "candidate_tool": "update_reservation_flights",
+          "position": 6
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "11",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 4,
+        "categories": {
+          "call_in_one_run_only": 4,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 9,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "search_direct_flight",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "12",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_baggages",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 15,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 13,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 17,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "13",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 9,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 4,
+          "different_error_flag": 0,
+          "different_tool": 3,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 11,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "calculate",
+          "candidate_tool": "get_reservation_details",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "14",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 3,
+          "different_error_flag": 0,
+          "different_tool": 3,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 8,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "search_direct_flight",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "15",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 6,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 3,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 6,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "search_direct_flight",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "16",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 8,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 2,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "search_onestop_flight",
+          "position": 4
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "17",
+      "writes": {
+        "baseline_calls": 3,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 25,
+        "candidate_calls": 24,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "calculate",
+          "candidate_tool": null,
+          "position": 24
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "18",
+      "writes": {
+        "baseline_calls": 5,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 4,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 6,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "cancel_reservation",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "19",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 4,
+        "categories": {
+          "call_in_one_run_only": 3,
+          "different_error_flag": 0,
+          "different_tool": 3,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 8,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "search_direct_flight",
+          "candidate_tool": "search_onestop_flight",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "20",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "book_reservation",
+          "candidate_tool": "book_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 14,
+        "candidate_calls": 10,
+        "categories": {
+          "call_in_one_run_only": 4,
+          "different_error_flag": 0,
+          "different_tool": 4,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 12,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "search_direct_flight",
+          "position": 6
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "21",
+      "writes": {
+        "baseline_calls": 4,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 1,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 6,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "update_reservation_flights",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 9,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 3,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 7,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "search_onestop_flight",
+          "position": 5
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "22",
+      "writes": {
+        "baseline_calls": 3,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_baggages",
+          "candidate_tool": "update_reservation_baggages",
+          "position": 2
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 14,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 7,
+          "different_error_flag": 0,
+          "different_tool": 4,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 15,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "search_onestop_flight",
+          "candidate_tool": "search_direct_flight",
+          "position": 3
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "23",
+      "writes": {
+        "baseline_calls": 2,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 1,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 2,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "book_reservation",
+          "candidate_tool": "book_reservation",
+          "position": 1
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 24,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 23,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 25,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "24",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "book_reservation",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 6,
+        "candidate_calls": 4,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 1,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 7,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "search_direct_flight",
+          "candidate_tool": "book_reservation",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "25",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 1,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "book_reservation",
+          "candidate_tool": "book_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 4,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "26",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 4,
+        "candidate_calls": 8,
+        "categories": {
+          "call_in_one_run_only": 4,
+          "different_error_flag": 0,
+          "different_tool": 4,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 12,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_flight_status",
+          "candidate_tool": "get_user_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "27",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "send_certificate",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 3,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "28",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 6,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 6,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "search_direct_flight",
+          "candidate_tool": "search_direct_flight",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "29",
+      "writes": {
+        "baseline_calls": 2,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "cancel_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 3,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "update_reservation_flights",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "30",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "update_reservation_flights",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 2,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 3,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": null,
+          "candidate_tool": "search_direct_flight",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "31",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "calculate",
+          "candidate_tool": "update_reservation_flights",
+          "position": 6
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "32",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "update_reservation_flights",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 9,
+        "candidate_calls": 6,
+        "categories": {
+          "call_in_one_run_only": 3,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 7,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "search_direct_flight",
+          "candidate_tool": "get_user_details",
+          "position": 4
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "33",
+      "writes": {
+        "baseline_calls": 2,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_baggages",
+          "candidate_tool": "update_reservation_baggages",
+          "position": 1
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 3,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 9,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "search_direct_flight",
+          "candidate_tool": "get_user_details",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "34",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 8,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 5,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 11,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 2
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "35",
+      "writes": {
+        "baseline_calls": 2,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": "book_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 1,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": null,
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "36",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 9,
+        "candidate_calls": 9,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 1,
+          "different_tool": 7,
+          "other": 0,
+          "same_tool_different_arguments": 2
+        },
+        "changes": 17,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "37",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "cancel_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 5,
+        "candidate_calls": 7,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 5,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 3
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "38",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "send_certificate",
+          "candidate_tool": "send_certificate",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 11,
+        "candidate_calls": 11,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 8,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 14,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": "cancel_reservation",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "39",
+      "writes": {
+        "baseline_calls": 3,
+        "candidate_calls": 5,
+        "categories": {
+          "call_in_one_run_only": 2,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 2
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": "cancel_reservation",
+          "position": 1
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 3,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 5,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "40",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 17,
+        "candidate_calls": 9,
+        "categories": {
+          "call_in_one_run_only": 8,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 10,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_flight_status",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 8
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "41",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 12,
+        "candidate_calls": 11,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 3
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": "cancel_reservation",
+          "position": 8
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "42",
+      "writes": {
+        "baseline_calls": 4,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 3
+        },
+        "changes": 4,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": "cancel_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 7,
+        "candidate_calls": 6,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_reservation_details",
+          "candidate_tool": null,
+          "position": 6
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "43",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 30,
+        "candidate_calls": 15,
+        "categories": {
+          "call_in_one_run_only": 15,
+          "different_error_flag": 0,
+          "different_tool": 9,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 33,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_flight_status",
+          "candidate_tool": "search_direct_flight",
+          "position": 6
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "44",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 4,
+        "categories": {
+          "call_in_one_run_only": 3,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 5,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "update_reservation_flights",
+          "candidate_tool": "cancel_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 2,
+        "candidate_calls": 3,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 3,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "45",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": null,
+          "candidate_tool": "cancel_reservation",
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 1
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "transfer_to_human_agents",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "46",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 2,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 1,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 2,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": "transfer_to_human_agents",
+          "position": 1
+        }
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "47",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 1,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "cancel_reservation",
+          "candidate_tool": null,
+          "position": 0
+        }
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      },
+      "recorded_baseline": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "recorded_candidate": {
+        "db_match": false,
+        "reward": 0.0
+      },
+      "task_id": "48",
+      "writes": {
+        "baseline_calls": 1,
+        "candidate_calls": 1,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    },
+    {
+      "final_status": {
+        "baseline": "completed",
+        "candidate": "completed"
+      },
+      "full": {
+        "baseline_calls": 3,
+        "candidate_calls": 2,
+        "categories": {
+          "call_in_one_run_only": 1,
+          "different_error_flag": 0,
+          "different_tool": 2,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 5,
+        "equivalent": false,
+        "first_divergence": {
+          "baseline_tool": "get_user_details",
+          "candidate_tool": "get_reservation_details",
+          "position": 0
+        }
+      },
+      "recorded_baseline": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "recorded_candidate": {
+        "db_match": true,
+        "reward": 1.0
+      },
+      "task_id": "49",
+      "writes": {
+        "baseline_calls": 0,
+        "candidate_calls": 0,
+        "categories": {
+          "call_in_one_run_only": 0,
+          "different_error_flag": 0,
+          "different_tool": 0,
+          "other": 0,
+          "same_tool_different_arguments": 0
+        },
+        "changes": 0,
+        "equivalent": true,
+        "first_divergence": null
+      }
+    }
+  ],
+  "validation": {
+    "accepted": 100,
+    "boundaries_checked": 1776,
+    "calls_per_episode": {
+      "max": 30,
+      "median": 6.5,
+      "min": 1
+    },
+    "episodes": 100,
+    "error_calls": 6,
+    "events": 1776,
+    "partial_reports_equal_oracle": 1776,
+    "replayed_completed": 100,
+    "resumed_reports_equal_full_replay": 1776,
+    "tool_calls": 688
+  }
+}
