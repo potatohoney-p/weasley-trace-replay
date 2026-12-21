@@ -1,5 +1,6 @@
 """Synthetic lossless export, failure, ownership and bounded-query checks."""
 import copy
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -213,3 +214,16 @@ class IncrementalReportTests(unittest.TestCase):
         changed[-1]['counts']['steps'] += 1
         with self.assertRaises(ValueError):
             materialize(changed)
+
+
+class ExportProvenanceTests(unittest.TestCase):
+    def test_source_hashes_do_not_depend_on_checkout_line_endings(self):
+        from demos.incremental_export import source_sha256
+        text = 'first line\nsecond line\n'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'lf.py').write_bytes(text.encode('utf-8'))
+            (root / 'crlf.py').write_bytes(text.replace('\n', '\r\n').encode('utf-8'))
+            hashes = source_sha256(root, ['lf.py', 'crlf.py'])
+        expected = hashlib.sha256(text.encode('utf-8')).hexdigest()
+        self.assertEqual(hashes, {'lf.py': expected, 'crlf.py': expected})

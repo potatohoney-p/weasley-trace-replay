@@ -19,6 +19,13 @@ def measure(operation):
         tracemalloc.stop()
 
 
+def source_sha256(root, paths):
+    # Hash newline-normalized text like the other demos, so a CRLF checkout
+    # (core.autocrlf on Windows) records the same identity as the git blob.
+    return {p: hashlib.sha256((root/p).read_text(encoding='utf-8').encode('utf-8')).hexdigest()
+            for p in paths}
+
+
 def main():
     if not __debug__:
         raise RuntimeError('run validation with assertions enabled')
@@ -70,7 +77,7 @@ def main():
     print(json.dumps(dict(scope='Synthetic export-only traced Python allocation; not RSS/native memory or timing.',
         exclusions='Input construction, database ingestion, expected-report oracle and warm-up occur before measurement.',
         python=platform.python_version(), platform=platform.platform(),
-        source_sha256={p:hashlib.sha256((root/p).read_bytes()).hexdigest() for p in paths},
+        source_sha256=source_sha256(root, paths),
         samples=samples), indent=2))
 
 
