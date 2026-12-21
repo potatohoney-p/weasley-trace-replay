@@ -30,6 +30,14 @@ Optional local installation: `python -m pip install --no-deps .` provides the
 `weasley-trace-replay` command. Installation may fetch the build backend;
 the commands above work directly from the checkout without installation.
 
+## What a comparison does and does not establish
+
+Observational equivalence requires stable actor/step/call identifiers and compares
+only recorded evidence. It does not prove unrecorded side effects are equivalent,
+validate model reasoning, or replace a real tokenizer. Checkpoints are opaque
+digests; the tool does not restore application state from them. A failed tool can
+be handled inside a successful step; a failed step cannot end a completed run.
+
 ## Verified snapshots and incremental replay
 
 ```sh

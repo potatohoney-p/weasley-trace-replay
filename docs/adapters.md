@@ -5,6 +5,10 @@ There is no general importer or automatic sanitizer. Three narrow, opt-in
 adapters convert specific inputs into that contract, each with explicit loss
 and derived-field declarations. None of them captures live runtime traces.
 
+Prompt text, tool arguments, raw results, URLs, and free-form metadata are
+forbidden fields, but identifiers and hashes can still disclose information.
+Review any future real trace before sharing it.
+
 ## Historical tau2 episode adapter
 
 ```sh
