@@ -293,9 +293,8 @@ history map before it is applied, which the replay cost table above shows.
 - [docs/design.md](docs/design.md): contract v1, lifecycle rules and the
   snapshot trust boundary.
 - [experiments/README.md](experiments/README.md): the experiments and
-  measurement records; [ROADMAP.md](ROADMAP.md),
-  [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
-  [SECURITY.md](SECURITY.md).
+  measurement records; [ROADMAP.md](ROADMAP.md), [SECURITY.md](SECURITY.md),
+  [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
 
 ## Limitations
 
