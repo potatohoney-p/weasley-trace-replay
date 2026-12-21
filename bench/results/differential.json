@@ -1,10 +1,10 @@
 {
   "provenance": {
     "command": "python -m bench",
-    "generated_at_utc": "2026-12-21T12:14:24+00:00",
+    "generated_at_utc": "2026-12-21T16:03:03+00:00",
     "git": {
       "changed_paths": [],
-      "commit": "7ee731f3608103fa64d7dfa397f9e21a7caea76a",
+      "commit": "e778a0f4a108976aebc4609ee466a5658c2b8f63",
       "dirty": false
     },
     "host": {
@@ -19,14 +19,14 @@
       "system": "Darwin"
     },
     "load_average_at_end": [
-      3.67,
-      5.49,
-      5.81
+      1.85,
+      1.54,
+      1.68
     ],
     "load_average_at_start": [
-      4.97,
-      5.89,
-      5.96
+      1.5,
+      1.46,
+      1.66
     ],
     "seed": 20261221
   },
