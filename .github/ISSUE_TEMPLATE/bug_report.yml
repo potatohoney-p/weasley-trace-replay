@@ -1,0 +1,66 @@
+name: Bug report
+description: A command or library call that does not behave as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a synthetic or minimized trace. Do not paste traces, snapshots, identifiers or digests taken from a production or private system.
+
+        For a suspected vulnerability, follow the [security policy](https://github.com/potatohoney-p/weasley-trace-replay/security/policy) instead of opening a public issue.
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or library call
+      description: Exactly what you ran, from the repository root or with the installed `weasley-trace-replay` command.
+      placeholder: python -m weasley_trace_replay diff baseline.jsonl candidate.jsonl --allow-partial
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What happened, and what did you expect?
+      description: >-
+        Include the exit code and the output. The CLI error is content-free on purpose; if it prints
+        `invalid_or_unreadable_trace`, the library call `replay(read_events(path), allow_partial=True)`
+        raises a `TraceError` that names the line or event (never its content).
+    validations:
+      required: true
+  - type: textarea
+    id: trace
+    attributes:
+      label: Minimal trace
+      description: The smallest JSONL trace that reproduces the problem, plus the snapshot or policy file if the command uses one.
+      render: json
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      description: Output of `python --version`.
+      placeholder: Python 3.11.9
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Commit or version
+      description: Output of `git rev-parse --short HEAD`, or the commit an installed wheel was built from.
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system and shell
+      placeholder: Windows 11, PowerShell 5.1
+    validations:
+      required: true
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Trace data
+      options:
+        - label: The inputs above are synthetic or minimized and contain no production or private data.
+          required: true

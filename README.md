@@ -294,7 +294,8 @@ history map before it is applied, which the replay cost table above shows.
   snapshot trust boundary.
 - [experiments/README.md](experiments/README.md): the experiments and
   measurement records; [ROADMAP.md](ROADMAP.md),
-  [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md).
+  [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md),
+  [SECURITY.md](SECURITY.md).
 
 ## Limitations
 

@@ -60,4 +60,8 @@ compare timing only within one session on one host.
 - Commit subjects follow Conventional Commits (`fix:`, `feat:`, `docs:` ...),
   and the body explains why.
 - Do not attach private or production traces to issues. A minimized synthetic
-  trace that reproduces the problem is enough.
+  trace that reproduces the problem is enough; the
+  [bug report form](.github/ISSUE_TEMPLATE/bug_report.yml) asks for it, with
+  the command and the Python version.
+- Report a suspected vulnerability as [SECURITY.md](SECURITY.md) describes,
+  not in a public issue.

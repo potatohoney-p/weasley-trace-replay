@@ -39,6 +39,10 @@ Added
 - `docs/usage.md`, `docs/adapters.md`, `CONTRIBUTING.md`, this changelog, a
   `Makefile`, and package metadata (readme, authors, URLs, classifiers, SPDX
   license expression).
+- `SECURITY.md` (reporting route, supported version, and a scope centred on
+  parsing untrusted traces, snapshots and policies), and a bug report issue
+  form that asks for the command, the Python version and a minimal synthetic
+  trace.
 
 Fixed
 
