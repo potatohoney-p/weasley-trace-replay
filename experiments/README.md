@@ -32,6 +32,7 @@ coverage of arbitrary concurrent executions.
 - [Replay scaling protocol and current result](scaling.md)
 - [Exact on-disk history and its resource protocol](history-storage.md)
 - [Before/after comparison across the selective-staging change `62b02b2`](perf-refresh-2026-12/README.md)
+- [Before/after comparison across the per-step pending count `3fc5f52`](perf-pending-index-2026-12/README.md)
 - [Selective append staging experiment](append-staging.md)
 - [Historical tau2 episode compatibility and its revalidation](tau2-compatibility.md)
 - [Unit-test coverage and static checks](coverage.md)
