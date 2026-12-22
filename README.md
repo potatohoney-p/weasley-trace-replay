@@ -240,8 +240,8 @@ The trace contract (event types, fields, lifecycle rules) is specified in
    statuses, SHA-256 digests and token counts only. Unknown fields, duplicate
    JSON keys and non-finite numbers are rejected, and CLI errors never echo
    input. *Tradeoff:* runtime logs need an adapter that projects them into the
-   contract, and a change in prompt text, or in tool arguments the adapter does
-   not digest, is invisible to replay.
+   contract, and a change confined to prompt text, or to tool arguments the
+   adapter does not digest, is invisible to replay.
 2. **Compare reconstructed observations, not traces.** `diff` compares per-call
    outcomes and result digests, per-step checkpoint sequences, aggregate usage
    and unfinished work, and ignores run identity and cross-actor order.
