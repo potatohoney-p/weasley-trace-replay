@@ -140,7 +140,7 @@ Replay is still superlinear in history size: 3.68 µs per event at 130 events,
 12.80 µs at 32,770 (log-log slope 1.562 between the two largest sizes). Until
 commit `3fc5f52`, the step-finish check scanned every recorded tool call; the
 profile at `7ee731f` put 62.5% of profiled replay time at 32,770 events there,
-with a slope of 1.741. It now reads a per-step count of running calls. In a
+with a slope of 1.741 ([results at `8bc9ac6`](https://github.com/potatohoney-p/weasley-trace-replay/blob/8bc9ac6/bench/RESULTS.md)). It now reads a per-step count of running calls. In a
 same-session comparison (n = 10 per commit, non-overlapping ranges), median
 replay of 32,770 events went from 738 ms to 388 ms
 ([experiments/perf-pending-index-2026-12](experiments/perf-pending-index-2026-12/README.md)).
@@ -240,8 +240,8 @@ The trace contract (event types, fields, lifecycle rules) is specified in
    statuses, SHA-256 digests and token counts only. Unknown fields, duplicate
    JSON keys and non-finite numbers are rejected, and CLI errors never echo
    input. *Tradeoff:* runtime logs need an adapter that projects them into the
-   contract, and a change that lives only in prompt text or tool arguments is
-   invisible to replay.
+   contract, and a change in prompt text, or in tool arguments the adapter does
+   not digest, is invisible to replay.
 2. **Compare reconstructed observations, not traces.** `diff` compares per-call
    outcomes and result digests, per-step checkpoint sequences, aggregate usage
    and unfinished work, and ignores run identity and cross-actor order.
