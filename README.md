@@ -344,6 +344,15 @@ history map before it is applied, which the replay cost table above shows.
   coverage.py and ruff on GitHub Actions. Rates in the benchmark use the Wilson
   score interval.
 
+## How this was built
+
+AI coding agents were used in building this project. The first implementation
+(PR #1, October 2026) was opened from a `codex/` branch, and every December 2026
+commit carries a `Co-Authored-By: Claude` trailer. Each result in
+[bench/RESULTS.md](bench/RESULTS.md) records the commit, environment and command
+that produced it, so it can be re-checked independently of how the code was
+written.
+
 ## License
 
 [MIT](LICENSE), Copyright (c) 2026 potatohoney-p. Third-party material keeps
